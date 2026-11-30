@@ -64,7 +64,7 @@ dict(
   ('O que está incluído na elaboração do PBA?', p('O que será feito e o valor ficam combinados por escrito antes de começar. O serviço inclui:') + ATUACAO + FORA, 'cta'),
   ('Qual a diferença entre projeto de interiores e projeto para Vigilância Sanitária?',
    p('Um projeto de interiores define estética, mobiliário e ambientação. Um projeto para Vigilância Sanitária é um documento técnico: demonstra que a atividade pretendida cabe no imóvel, com ambientes, fluxos, acessibilidade, acabamentos e instalações compatíveis com os requisitos sanitários da atividade.')
-   + p('As duas atividades são complementares e cada uma exige conhecimentos próprios. Por isso, o projeto sanitário pode ser feito em parceria com o profissional que assina os interiores. A área da saúde tem normas e rotinas específicas (controle de infecção, fluxo de pacientes e de materiais), e é aí que o conhecimento específico em arquitetura da saúde faz diferença.')),
+   + p('As duas atividades são complementares e cada uma exige conhecimentos próprios. Por isso, o projeto sanitário pode ser feito em parceria com o profissional que assina os interiores. A área da saúde tem normas e rotinas específicas (controle de infecção, fluxo de pacientes e de materiais).')),
   ('Como funciona o atendimento remoto?',
    ol(['<strong>Primeiro contato.</strong> Você informa o tipo de estabelecimento, a cidade e a situação atual (vai abrir, já tem planta, recebeu exigência).',
        '<strong>Diagnóstico.</strong> Eu avalio o projeto, a atividade, os CNAEs, o imóvel e os procedimentos para indicar o que provavelmente será necessário.',
@@ -90,7 +90,7 @@ dict(
  title='LTA para Vigilância Sanitária em São Paulo | Regulariza Saúde',
  desc='Projeto, documentação técnica e protocolo para a avaliação físico-funcional (LTA/DCFF) de estabelecimentos de saúde em São Paulo. Atendimento remoto.',
  h1='Laudo Técnico de Avaliação (LTA) para Vigilância Sanitária em São Paulo',
- nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. A Regulariza Saúde elabora o projeto e a documentação técnica e faz o protocolo do pedido; a emissão do LTA é sempre do órgão sanitário.',
+ nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. O Regulariza Saúde elabora o projeto e a documentação técnica e faz o protocolo do pedido; a emissão do LTA é sempre do órgão sanitário.',
  cta1='Solicitar orçamento para LTA/DCFF', cta_mid='Descubra quais documentos podem ser necessários', cta_mid_btn='Veja os documentos do caso', cta_end='Solicitar orçamento para LTA ou DCFF',
  msg='Olá! Preciso de orientação e orçamento para projeto, documentação e protocolo de LTA ou DCFF de um estabelecimento de saúde. Gostaria de entender os documentos e as etapas necessários.\n\nCidade/UF: ',
  service='Projeto, documentação técnica e protocolo para avaliação físico-funcional (LTA/DCFF)',
@@ -104,7 +104,7 @@ dict(
    p('Segundo a Prefeitura de São Paulo, desde a Portaria SMS/COVISA 404/2024 (publicada em junho de 2024) o LTA foi substituído pela Declaração de Conformidade Físico Funcional (DCFF). Ela acompanha os pedidos de licença de funcionamento sanitária inicial, de alteração de endereço e de ampliação de atividades que alterem a estrutura física.')
    + p('Para o pedido, a Prefeitura lista a DCFF, a ART ou o RRT do profissional de engenharia ou arquitetura responsável pelo projeto físico e o Memorial Descritivo de Atividades. O Regulariza Saúde elabora o projeto, o RRT e os memoriais, organiza a documentação e faz o protocolo do pedido. Quem assina cada documento e como o envio é feito são confirmados com a Vigilância Sanitária antes de começar.')),
   ('Qual a diferença entre LTA e PBA?',
-   p('<strong>São coisas diferentes e não são sinônimos.</strong> O LTA é uma decisão da Vigilância Sanitária. O Projeto Básico de Arquitetura (PBA) é um conjunto de documentos técnicos de projeto, elaborado por profissional habilitado. Em São Paulo, o projeto e os documentos técnicos são a base que o órgão sanitário avalia; o resultado dessa avaliação é o que o órgão formaliza.')
+   p('<strong>LTA e PBA são coisas diferentes.</strong> O LTA é uma decisão da Vigilância Sanitária. O Projeto Básico de Arquitetura (PBA) é um conjunto de documentos técnicos de projeto, elaborado por profissional habilitado. Em São Paulo, o projeto e os documentos técnicos são a base que o órgão sanitário avalia; o resultado dessa avaliação é o que o órgão formaliza.')
    + p('Cada órgão pode ter exigências próprias sobre a forma de apresentar o projeto. Por isso, a nomenclatura e os documentos pedidos devem ser confirmados no município do estabelecimento antes de começar.')),
   ('Quem emite o LTA e quem elabora o projeto e a documentação?',
    p('<strong>Quem emite o LTA</strong> é a Vigilância Sanitária competente. Nenhum arquiteto ou escritório emite o LTA nem pode antecipar o seu resultado.')
@@ -115,7 +115,7 @@ dict(
    + p('<strong>Os municípios não seguem, necessariamente, o mesmo fluxo de protocolo ou os mesmos documentos.</strong> A capital, por exemplo, adota a DCFF. Antes de começar, eu levanto com a Vigilância Sanitária do seu município como o pedido deve ser feito.'), 'cta'),
   ('Quais documentos podem ser necessários?',
    p('Depende da atividade, do porte e do município. Na capital, os documentos da DCFF estão na seção acima. Nos demais municípios, eles seguem a portaria estadual e a orientação do órgão local.')
-   + p('Além deles, normalmente precisamos de planta ou levantamento do imóvel, fotos e a descrição das atividades e procedimentos.')),
+   + p('Além deles, normalmente preciso de planta ou levantamento do imóvel, fotos e a descrição das atividades e procedimentos.')),
   ('Como funciona o trabalho até a primeira manifestação da VISA?',
    ol(['Diagnóstico da atividade, do imóvel e do município.', 'Proposta por escrito, com o que será feito e as condições comerciais.', 'Elaboração do projeto, dos memoriais e do RRT, como combinado na proposta.', 'Organização da documentação e protocolo do pedido na Vigilância Sanitária.', 'Acompanhamento até a primeira manifestação do órgão sanitário, incluído no serviço.'])
    + p('A primeira manifestação, o prazo de análise e a decisão são da Vigilância Sanitária. O que acontece depois (novas rodadas de ajuste, por exemplo) é tratado conforme o que a proposta definir.') + FORA),
@@ -124,7 +124,7 @@ dict(
   ('Quem pode elaborar o LTA?', 'O LTA é emitido pela Vigilância Sanitária competente, e não elaborado por arquiteto ou engenheiro. O projeto e a documentação técnica que o órgão avalia são elaborados por profissional habilitado, com ART ou RRT.'),
   ('Quais documentos são necessários?', 'Depende da atividade e do município. Na capital, a Prefeitura de São Paulo lista a DCFF, a ART ou o RRT do responsável pelo projeto físico e o Memorial Descritivo de Atividades. Nos outros municípios, confirme com a Vigilância Sanitária local.'),
   ('Como solicitar a avaliação?', 'O pedido é feito junto à Vigilância Sanitária do município, pelo canal que ela definir. Eu preparo o projeto e a documentação e faço o protocolo. Como o procedimento muda de município para município, levanto o caminho correto antes de começar.'),
-  ('Qual o prazo de análise?', 'O prazo de análise é do órgão sanitário e varia. Por isso, não prometemos prazos de aprovação. O prazo de elaboração do projeto é combinado na proposta.'),
+  ('Qual o prazo de análise?', 'O prazo de análise é do órgão sanitário e varia. Por isso, não prometo prazos de aprovação. O prazo de elaboração do projeto é combinado na proposta.'),
   ('É necessário elaborar novo projeto para uma reforma?', 'Depende. Na capital paulista, a DCFF acompanha pedidos de ampliação de atividades que alterem a estrutura física do estabelecimento. Em outros municípios, a regra pode ser diferente. Em reformas, eu avalio o que muda no layout e nas atividades para indicar se é preciso apresentar projeto novo ou atualizado.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Projeto para Vigilância Sanitária em Minas Gerais', '/projeto-arquitetonico-vigilancia-sanitaria-mg/')],
@@ -397,7 +397,7 @@ def render(pg):
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
 <aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>{toc}</ol>{wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral")}</div></aside></div>
-<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendemos o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
+<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
 {wa_link("btn btn-primary floating-cta", "Solicitar avaliação", pg, "flutuante").replace('<a ', '<a aria-label="Solicitar avaliação pelo WhatsApp" ', 1)}
