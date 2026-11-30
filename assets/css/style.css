@@ -443,6 +443,16 @@ p,li,summary{text-wrap:pretty}
 .nav>.btn-primary{background:transparent;color:var(--rs-ink);border-color:var(--rs-ink)}
 .nav>.btn-primary:hover{background:var(--rs-ink);color:var(--rs-paper);border-color:var(--rs-ink)}
 .hero-side{display:grid;gap:28px;align-content:center}
-.hero-photo{margin:0}
-.hero-photo img{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 24%;border-radius:22px;box-shadow:var(--ring);background:var(--rs-sand)}
-@media(max-width:720px){.consent{top:auto;bottom:12px}.hero-photo img{height:190px}}
+@media(max-width:720px){.consent{top:auto;bottom:12px}}
+/* Planta baixa esquemática do hero */
+.hero-plan{margin:0;padding:16px;border-radius:22px;background:linear-gradient(180deg,#FAF8F3,var(--rs-paper));box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);border:1px solid var(--rs-stone-faint)}
+.plan{display:block;width:100%;height:auto}
+.plan .w{stroke:var(--rs-ink);stroke-width:2;stroke-linecap:square;fill:none}
+.plan .w.o{stroke-width:4;stroke-linejoin:miter}
+.plan .r{fill:none}.plan .r.wet{fill:var(--rs-sand);opacity:.6}.plan .r.tech{fill:var(--rs-sand);opacity:.35}
+.plan .gap{fill:#FAF8F3}
+.plan .d{stroke:var(--rs-mid);stroke-width:1;fill:none}
+.plan .f{fill:none;stroke:var(--rs-stone);stroke-width:1.2}
+.plan .flow{stroke:var(--rs-terra);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.plan .arrow,.plan .entry{stroke:var(--rs-terra);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plan text{font:500 8.5px Poppins,system-ui,sans-serif;letter-spacing:.08em;fill:var(--rs-mid);text-anchor:middle}
