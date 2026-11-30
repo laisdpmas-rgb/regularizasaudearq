@@ -16,8 +16,8 @@ def T(x, y):
     return (y, W0 - x)
 
 
-C = dict(bg='#FAF8F5', wall='#454443', hatchbg='#F3F1ED', hatch='#ABA79F',
-         clin='#EFEEEB', circ='#F4F2EE', recep='#F2EDE5', serv='#EBE9E5',
+C = dict(bg='#FAF8F5', wall='#454443', hatchbg='#F3F1ED', hatch='#C2BEB6',
+         clin='#EFEEEB', circ='#F4F2EE', recep='#EFE6D8', serv='#EBE9E5',
          furn='#D6D4D0', furn_s='#ABA9A4', wood='#DCC8A8', wood_s='#B9A07D',
          sand='#E8DFCF', sand_s='#CBBDA5', green='#86A881', green_d='#5F8A5A',
          ink='#3A3938', mute='#8A8884', white='#FFFFFF')
@@ -64,6 +64,10 @@ def chair(cx, cy, ang):
     a('<rect x="32" y="-12" width="50" height="24" rx="6"/>')
     a(f'<rect x="-48" y="-24" width="30" height="5" rx="2.5" fill="{C["sand"]}"/>')
     a(f'<rect x="-48" y="19" width="30" height="5" rx="2.5" fill="{C["sand"]}"/>')
+    a(f'<path d="M-58,-12 H-12 M-58,0 H-12 M-58,12 H-12" stroke="{C["furn_s"]}" stroke-width="0.5" opacity="0.7"/>')
+    a(f'<path d="M-82,0 C-82,-24 -100,-30 -112,-30" fill="none" stroke="{C["furn_s"]}" stroke-width="1.2"/>')
+    a(f'<ellipse cx="-114" cy="-30" rx="9" ry="6" fill="{C["white"]}" stroke="{C["furn_s"]}" stroke-width="0.8"/>')
+    a(f'<rect x="-4" y="22" width="30" height="12" rx="3" fill="{C["white"]}" stroke="{C["furn_s"]}" stroke-width="0.7"/>')
     a('</g>')
 
 
@@ -96,9 +100,10 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB[0]} {VB[1]} {VB[2]} {VB
 a('<title>Planta baixa humanizada</title>')
 a(f'''<defs>
 <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="{C['hatchbg']}"/><line x1="0" y1="0" x2="0" y2="5" stroke="{C['hatch']}" stroke-width="0.9"/></pattern>
-<pattern id="tile" width="44.85" height="44.85" patternUnits="userSpaceOnUse"><path d="M44.85 0V44.85M0 44.85H44.85" fill="none" stroke="#000" stroke-opacity="0.045" stroke-width="0.6"/></pattern>
-<pattern id="plank" width="40" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H40" stroke="#B9A98F" stroke-opacity="0.28" stroke-width="0.6"/><path d="M20 0V13" stroke="#B9A98F" stroke-opacity="0.18" stroke-width="0.5"/></pattern>
+<pattern id="tile" width="53.8" height="53.8" patternUnits="userSpaceOnUse"><path d="M53.8 0V53.8M0 53.8H53.8" fill="none" stroke="#000" stroke-opacity="0.045" stroke-width="0.6"/></pattern>
+<pattern id="plank" width="120" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H120M0 13H120" stroke="#B39F82" stroke-opacity="0.2" stroke-width="0.6"/><path d="M30 0V13M90 13V26" stroke="#B39F82" stroke-opacity="0.15" stroke-width="0.5"/></pattern>
 <pattern id="grain" width="30" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H30" stroke="#B9A07D" stroke-opacity="0.35" stroke-width="0.5"/></pattern>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#5b5448" flood-opacity="0.16"/></filter>
 </defs>''')
 R(VB[0], VB[1], VB[0]+VB[2], VB[1]+VB[3], C['bg'], extra='')
 
@@ -128,7 +133,8 @@ floor([(424, 905), (433, 905), (433, 962), (424, 962)], C['serv'])
 floor([(188.5, 972), (522, 972), (522, 1210), (188.5, 1210)], C['recep'], 'plank')           # Recepcao
 R(188.5, 1210, 514, 1232.5, C['bg'])                                                         # soleira / vitrine
 
-# 3) mobiliario fixo e moveis -------------------------------------------------
+# 3) mobiliario
+a('<g filter="url(#sh)">')
 # WC PNE
 R(267, 238, 287, 252, C['furn'], C['furn_s'], 0.8, 3)
 a(f'<ellipse cx="277" cy="268" rx="15" ry="17" fill="{C["furn"]}" stroke="{C["furn_s"]}" stroke-width="0.8"/>')
@@ -201,6 +207,7 @@ for y0 in (974, 1054, 1134):
 for py in (982, 998, 1053, 1090, 1125, 1178, 1197):
     plant(516.5, py, 5.5)
 
+a('</g>')
 # 4) paredes macicas (poche escuro) -------------------------------------------
 for r in [(322, 223, 331, 420), (305, 222, 331, 230), (272, 420, 331, 428), (331, 420, 341, 469),
           (331, 549, 341, 560), (275, 560, 581, 568), (275, 560, 284, 636), (275, 719, 284, 760),
@@ -289,5 +296,15 @@ for i, t in enumerate(('0', '1', '2 m')):
     a(f'<text x="{bx+i*PXM}" y="{by+19}" text-anchor="middle" font-size="8" fill="{C["ink"]}">{t}</text>')
 a(f'<text x="{bx}" y="{by-8}" font-size="7.5" letter-spacing="1" fill="{C["mute"]}">ESCALA GRÁFICA (APROX.)</text>')
 
+rooms=[('Consultório I','13,58'),('Consultório II','9,15'),('Recepção','9,91'),('Circulação','6,38'),('WC PNE','3,15'),('Copa','2,10'),('DML','1,35')]
+qx,qy=560,505
+a(f'<text x="{qx}" y="{qy}" font-size="9" font-weight="600" letter-spacing="1.6" fill="{C["ink"]}">QUADRO DE ÁREAS</text>')
+for i,(n,v) in enumerate(rooms):
+    col,row=divmod(i,4)
+    x=qx+col*190; y=qy+18+row*14
+    a(f'<text x="{x}" y="{y}" font-size="8.5" fill="{C["mute"]}">{n}</text><text x="{x+150}" y="{y}" text-anchor="end" font-size="8.5" fill="{C["ink"]}">{v} m²</text>')
+tot=sum(float(v.replace(',','.')) for _,v in rooms)
+a(f'<line x1="{qx+190}" y1="{qy+18+3*14+6}" x2="{qx+340}" y2="{qy+18+3*14+6}" stroke="{C["ink"]}" stroke-width="0.5"/>')
+a(f'<text x="{qx+190}" y="{qy+18+3*14+18}" font-size="8.5" font-weight="600" fill="{C["ink"]}">Total</text><text x="{qx+340}" y="{qy+18+3*14+18}" text-anchor="end" font-size="8.5" font-weight="600" fill="{C["ink"]}">{tot:.2f} m²</text>'.replace('.',',',1) if False else f'<text x="{qx+190}" y="{qy+18+3*14+18}" font-size="8.5" font-weight="600" fill="{C["ink"]}">Total</text><text x="{qx+340}" y="{qy+18+3*14+18}" text-anchor="end" font-size="8.5" font-weight="600" fill="{C["ink"]}">{f"{tot:.2f}".replace(".",",")} m²</text>')
 a('</svg>')
 print('\n'.join(o))

@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -30 1330 640" width="1330" height="640" font-family="Inter, Helvetica, Arial, sans-serif">
 <title>Planta baixa humanizada</title>
 <defs>
-<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F1ED"/><line x1="0" y1="0" x2="0" y2="5" stroke="#ABA79F" stroke-width="0.9"/></pattern>
-<pattern id="tile" width="44.85" height="44.85" patternUnits="userSpaceOnUse"><path d="M44.85 0V44.85M0 44.85H44.85" fill="none" stroke="#000" stroke-opacity="0.045" stroke-width="0.6"/></pattern>
-<pattern id="plank" width="40" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H40" stroke="#B9A98F" stroke-opacity="0.28" stroke-width="0.6"/><path d="M20 0V13" stroke="#B9A98F" stroke-opacity="0.18" stroke-width="0.5"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F1ED"/><line x1="0" y1="0" x2="0" y2="5" stroke="#C2BEB6" stroke-width="0.9"/></pattern>
+<pattern id="tile" width="53.8" height="53.8" patternUnits="userSpaceOnUse"><path d="M53.8 0V53.8M0 53.8H53.8" fill="none" stroke="#000" stroke-opacity="0.045" stroke-width="0.6"/></pattern>
+<pattern id="plank" width="120" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H120M0 13H120" stroke="#B39F82" stroke-opacity="0.2" stroke-width="0.6"/><path d="M30 0V13M90 13V26" stroke="#B39F82" stroke-opacity="0.15" stroke-width="0.5"/></pattern>
 <pattern id="grain" width="30" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H30" stroke="#B9A07D" stroke-opacity="0.35" stroke-width="0.5"/></pattern>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#5b5448" flood-opacity="0.16"/></filter>
 </defs>
 <rect x="10" y="-30" width="1330" height="640" rx="0" fill="#FAF8F5" stroke="none" stroke-width="0.8" />
 <g transform="matrix(0,-1,1,0,0,620)">
@@ -26,9 +27,10 @@
 <polygon points="433,842 522,842 522,962 433,962" fill="url(#tile)" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="275,905 284,905 284,962 275,962" fill="#EBE9E5" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="424,905 433,905 433,962 424,962" fill="#EBE9E5" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
-<polygon points="188.5,972 522,972 522,1210 188.5,1210" fill="#F2EDE5" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="188.5,972 522,972 522,1210 188.5,1210" fill="#EFE6D8" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="188.5,972 522,972 522,1210 188.5,1210" fill="url(#plank)" stroke="none" stroke-width="0.8" stroke-linejoin="round" />
 <rect x="188.5" y="1210" width="325.5" height="22.5" rx="0" fill="#FAF8F5" stroke="none" stroke-width="0.8" />
+<g filter="url(#sh)">
 <rect x="267" y="238" width="20" height="14" rx="3" fill="#D6D4D0" stroke="#ABA9A4" stroke-width="0.8" />
 <ellipse cx="277" cy="268" rx="15" ry="17" fill="#D6D4D0" stroke="#ABA9A4" stroke-width="0.8"/>
 <ellipse cx="277" cy="268" rx="9.5" ry="11.5" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.6"/>
@@ -54,6 +56,10 @@
 <rect x="32" y="-12" width="50" height="24" rx="6"/>
 <rect x="-48" y="-24" width="30" height="5" rx="2.5" fill="#E8DFCF"/>
 <rect x="-48" y="19" width="30" height="5" rx="2.5" fill="#E8DFCF"/>
+<path d="M-58,-12 H-12 M-58,0 H-12 M-58,12 H-12" stroke="#ABA9A4" stroke-width="0.5" opacity="0.7"/>
+<path d="M-82,0 C-82,-24 -100,-30 -112,-30" fill="none" stroke="#ABA9A4" stroke-width="1.2"/>
+<ellipse cx="-114" cy="-30" rx="9" ry="6" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.8"/>
+<rect x="-4" y="22" width="30" height="12" rx="3" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.7"/>
 </g>
 <g transform="translate(472,190) rotate(43)"><rect x="-15.0" y="-18.0" width="30" height="36" rx="5" fill="#D6D4D0" stroke="#ABA9A4" stroke-width="0.8"/><circle r="6" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.7"/></g>
 <circle cx="522" cy="207" r="10" fill="#E8DFCF" stroke="#CBBDA5" stroke-width="0.8"/>
@@ -80,6 +86,10 @@
 <rect x="32" y="-12" width="50" height="24" rx="6"/>
 <rect x="-48" y="-24" width="30" height="5" rx="2.5" fill="#E8DFCF"/>
 <rect x="-48" y="19" width="30" height="5" rx="2.5" fill="#E8DFCF"/>
+<path d="M-58,-12 H-12 M-58,0 H-12 M-58,12 H-12" stroke="#ABA9A4" stroke-width="0.5" opacity="0.7"/>
+<path d="M-82,0 C-82,-24 -100,-30 -112,-30" fill="none" stroke="#ABA9A4" stroke-width="1.2"/>
+<ellipse cx="-114" cy="-30" rx="9" ry="6" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.8"/>
+<rect x="-4" y="22" width="30" height="12" rx="3" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.7"/>
 </g>
 <g transform="translate(405,622) rotate(0)"><rect x="-15.0" y="-15.0" width="30" height="30" rx="5" fill="#D6D4D0" stroke="#ABA9A4" stroke-width="0.8"/><circle r="6" fill="#FFFFFF" stroke="#ABA9A4" stroke-width="0.7"/></g>
 <circle cx="482" cy="583" r="10" fill="#E8DFCF" stroke="#CBBDA5" stroke-width="0.8"/>
@@ -160,6 +170,7 @@
 <circle cx="514.9622195154554" cy="1194.7201466754736" r="2.475" fill="#5F8A5A" stroke="none" stroke-width="0.8"/>
 <circle cx="518.1930690571455" cy="1194.8329704275816" r="2.475" fill="#5F8A5A" stroke="none" stroke-width="0.8"/>
 <circle cx="516.5" cy="1197" r="1.54" fill="#A9C7A3" stroke="none" stroke-width="0.8"/>
+</g>
 <rect x="322" y="223" width="9" height="197" rx="0" fill="#454443" stroke="none" stroke-width="0.8" />
 <rect x="305" y="222" width="26" height="8" rx="0" fill="#454443" stroke="none" stroke-width="0.8" />
 <rect x="272" y="420" width="59" height="8" rx="0" fill="#454443" stroke="none" stroke-width="0.8" />
@@ -236,4 +247,14 @@
 <text x="1149.7" y="539" text-anchor="middle" font-size="8" fill="#3A3938">1</text>
 <text x="1239.4" y="539" text-anchor="middle" font-size="8" fill="#3A3938">2 m</text>
 <text x="1060" y="512" font-size="7.5" letter-spacing="1" fill="#8A8884">ESCALA GRÁFICA (APROX.)</text>
+<text x="560" y="505" font-size="9" font-weight="600" letter-spacing="1.6" fill="#3A3938">QUADRO DE ÁREAS</text>
+<text x="560" y="523" font-size="8.5" fill="#8A8884">Consultório I</text><text x="710" y="523" text-anchor="end" font-size="8.5" fill="#3A3938">13,58 m²</text>
+<text x="560" y="537" font-size="8.5" fill="#8A8884">Consultório II</text><text x="710" y="537" text-anchor="end" font-size="8.5" fill="#3A3938">9,15 m²</text>
+<text x="560" y="551" font-size="8.5" fill="#8A8884">Recepção</text><text x="710" y="551" text-anchor="end" font-size="8.5" fill="#3A3938">9,91 m²</text>
+<text x="560" y="565" font-size="8.5" fill="#8A8884">Circulação</text><text x="710" y="565" text-anchor="end" font-size="8.5" fill="#3A3938">6,38 m²</text>
+<text x="750" y="523" font-size="8.5" fill="#8A8884">WC PNE</text><text x="900" y="523" text-anchor="end" font-size="8.5" fill="#3A3938">3,15 m²</text>
+<text x="750" y="537" font-size="8.5" fill="#8A8884">Copa</text><text x="900" y="537" text-anchor="end" font-size="8.5" fill="#3A3938">2,10 m²</text>
+<text x="750" y="551" font-size="8.5" fill="#8A8884">DML</text><text x="900" y="551" text-anchor="end" font-size="8.5" fill="#3A3938">1,35 m²</text>
+<line x1="750" y1="571" x2="900" y2="571" stroke="#3A3938" stroke-width="0.5"/>
+<text x="750" y="583" font-size="8.5" font-weight="600" fill="#3A3938">Total</text><text x="900" y="583" text-anchor="end" font-size="8.5" font-weight="600" fill="#3A3938">45,62 m²</text>
 </svg>
