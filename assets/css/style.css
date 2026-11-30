@@ -14,21 +14,21 @@
 
 /* 1 — TOKENS ------------------------------------------------------------ */
 :root{
-  --rs-ink:#25292D;        /* marca, títulos, fundos escuros */
-  --rs-graphite:#14171A;   /* texto corrido */
-  --rs-mid:#565E65;        /* texto secundário, bordas de campo */
-  --rs-paper:#F3F3F1;      /* fundo principal */
-  --rs-sand:#DADBD7;       /* faixas e cartões */
-  --rs-stone:#A3A8AB;      /* filetes decorativos (nunca texto) */
-  --rs-terra:#C98A1B;      /* acento: 1 CTA por dobra */
-  --rs-terra-dark:#B07616;
+  --rs-ink:#0F2E6B;        /* marca, títulos, fundos escuros */
+  --rs-graphite:#0B1A3A;   /* texto corrido */
+  --rs-mid:#4A5C7D;        /* texto secundário, bordas de campo */
+  --rs-paper:#F5F6F2;      /* fundo principal */
+  --rs-sand:#DDE3EC;       /* faixas e cartões */
+  --rs-stone:#A3B1C8;      /* filetes decorativos (nunca texto) */
+  --rs-terra:#D2A06A;      /* acento: 1 CTA por dobra */
+  --rs-terra-dark:#BE8C55;
   --rs-error:#8A2D1D;
-  --rs-on-accent:#14171A;
-  --rs-glass:rgba(243,243,241,.95);
-  --rs-stone-faint:rgba(163,168,171,.35);
-  --rs-shadow:rgba(20,23,26,.25);
-  --rs-shadow-strong:rgba(20,23,26,.3);
-  --rs-paper-tint:rgba(243,243,241,.14);
+  --rs-on-accent:#0B1A3A;
+  --rs-glass:rgba(245,246,242,.95);
+  --rs-stone-faint:rgba(163,177,200,.35);
+  --rs-shadow:rgba(11,26,58,.25);
+  --rs-shadow-strong:rgba(11,26,58,.3);
+  --rs-paper-tint:rgba(245,246,242,.14);
   --head:"Poppins",system-ui,sans-serif;
   --body:"Source Sans 3",system-ui,sans-serif;
   --max:1120px;
@@ -339,7 +339,7 @@ p,li,summary{text-wrap:pretty}
 
 /* 8 — REFINO VISUAL (high-end-visual-design, adaptado à identidade) ------
    Mantém paleta e fontes; muda forma, respiro e movimento. */
-:root{--ease:cubic-bezier(.32,.72,0,1);--ring:0 0 0 3px rgba(163,168,171,.10),0 0 0 7px var(--rs-stone-faint)}
+:root{--ease:cubic-bezier(.32,.72,0,1);--ring:0 0 0 3px rgba(163,177,200,.10),0 0 0 7px var(--rs-stone-faint)}
 .btn,.problem,.service,.hero-index a,.navlinks a,.text-link{transition-timing-function:var(--ease);transition-duration:.5s}
 /* Nav em ilha flutuante */
 .topbar{background:transparent;border:0;backdrop-filter:none;padding-top:14px;pointer-events:none}
@@ -353,16 +353,16 @@ p,li,summary{text-wrap:pretty}
 .btn-outline:hover{background:var(--rs-sand)}
 /* Eyebrow em pill */
 .eyebrow{display:inline-block;padding:5px 13px;border:1px solid var(--rs-stone);border-radius:999px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.4}
-.feature-band .eyebrow{border-color:rgba(163,168,171,.4)}
+.feature-band .eyebrow{border-color:rgba(163,177,200,.4)}
 /* Cartões com bezel duplo */
 .problem-list,.service-grid{gap:20px}
-.problem,.service,.form{border:1px solid var(--rs-stone-faint);border-radius:22px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#F8F8F6,var(--rs-paper))}
+.problem,.service,.form{border:1px solid var(--rs-stone-faint);border-radius:22px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#FAFBF8,var(--rs-paper))}
 .problem:hover,.service:hover{border-color:var(--rs-stone);transform:translateY(-3px)}
 .service p,.problem p.problem-note,.step p,.audience p{font-size:1rem}
 .deadline-note,.nugget{border-radius:18px}
 .field input,.field select,.field textarea{border-radius:12px}
 .about-photo img{border-radius:28px;box-shadow:var(--ring)}
-.cta-section .form{box-shadow:0 0 0 4px rgba(243,243,241,.5),0 0 0 7px var(--rs-stone-faint)}
+.cta-section .form{box-shadow:0 0 0 4px rgba(245,246,242,.5),0 0 0 7px var(--rs-stone-faint)}
 /* Faixa de segmentos em pills */
 .segment-strip{border:0;background:transparent;padding:6px 0 26px}
 .segment-inner i{display:none}
@@ -393,7 +393,7 @@ p,li,summary{text-wrap:pretty}
   .page-main .wrap{width:100%}
   .page-main .cta-band{border-radius:22px;margin:48px 0 0}
   .page-aside{display:block;position:sticky;top:110px;margin-top:72px}
-  .aside-card{padding:26px 24px;border:1px solid var(--rs-stone-faint);border-radius:22px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#F8F8F6,var(--rs-paper))}
+  .aside-card{padding:26px 24px;border:1px solid var(--rs-stone-faint);border-radius:22px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#FAFBF8,var(--rs-paper))}
   .aside-title{margin:0 0 10px;font-family:var(--head);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rs-mid)}
   .aside-card ol{list-style:none;margin:0 0 22px;padding:0;counter-reset:t}
   .aside-card li{counter-increment:t;border-top:1px solid var(--rs-stone-faint)}
@@ -405,7 +405,7 @@ p,li,summary{text-wrap:pretty}
 /* Paleta Concreto + âmbar: âmbar só como preenchimento com texto grafite (2,6:1 sobre papel, nunca em texto) */
 .service-highlight{border-color:var(--rs-terra);color:var(--rs-ink)!important}
 .aside-card li a:hover{color:var(--rs-ink);text-decoration:underline;text-underline-offset:4px}
-.hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:rgba(20,23,26,.12)}
+.hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:rgba(11,26,58,.12)}
 .page-main .wrap{width:100%}
 /* 9 — COREOGRAFIA (high-end-visual-design): só transform e opacity */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
@@ -429,3 +429,8 @@ p,li,summary{text-wrap:pretty}
   .navlinks.open>:nth-child(4){animation-delay:180ms}.navlinks.open>:nth-child(5){animation-delay:240ms}.navlinks.open>:nth-child(6){animation-delay:300ms}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+/* Paleta Planta e carvalho. O carvalho só como preenchimento (2,2:1 sobre o papel); sobre azul-planta dá 5,5:1 */
+.btn-accent{padding:16px 30px;font-size:.92rem;box-shadow:0 12px 26px -14px rgba(15,46,107,.55)}
+.btn-accent:hover{box-shadow:0 16px 30px -14px rgba(15,46,107,.6)}
+.hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:var(--rs-ink);color:var(--rs-paper)}
+.feature-band .btn-accent{box-shadow:none}
