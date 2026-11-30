@@ -443,9 +443,6 @@ p,li,summary{text-wrap:pretty}
 .nav>.btn-primary:hover{background:var(--rs-ink);color:var(--rs-paper);border-color:var(--rs-ink)}
 .hero-side{display:grid;gap:28px;align-content:center}
 @media(max-width:720px){.consent{top:auto;bottom:12px}}
-/* Croqui do hero */
-.hero-plan{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--ring);border:1px solid var(--rs-stone-faint);background:var(--rs-lift)}
-.hero-plan img{display:block;width:100%;height:auto}
 /* Estados desabilitados */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
 .field input:disabled,.field select:disabled,.field textarea:disabled{background:var(--rs-sand);color:var(--rs-mid);cursor:not-allowed}
