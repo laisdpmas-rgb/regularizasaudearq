@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero-index a:hover{transform:translateX(8px)}
 .hero-index span{font-size:.875rem;letter-spacing:.14em;color:var(--rs-mid);min-width:26px}
 .hero-copy{font-size:1.25rem;max-width:520px;color:var(--rs-mid)}
-.hero-cred{font-family:var(--head);font-size:.875rem;letter-spacing:.03em;color:var(--rs-mid);margin:22px 0 0}
+.hero-cred{font-family:var(--body);font-size:.9375rem;letter-spacing:.01em;color:var(--rs-mid);margin:22px 0 0}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 25px}
 .micro-note{font-size:.875rem;color:var(--rs-mid);display:flex;gap:9px;align-items:center}
 .micro-note:before{content:'';width:27px;height:1px;background:var(--rs-ink);display:inline-block}
