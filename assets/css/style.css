@@ -339,7 +339,7 @@ p,li,summary{text-wrap:pretty}
 
 /* 8 — REFINO VISUAL (high-end-visual-design, adaptado à identidade) ------
    Mantém paleta e fontes; muda forma, respiro e movimento. */
-:root{--ease:cubic-bezier(.32,.72,0,1);--ring:0 0 0 4px rgba(163,168,171,.12),0 0 0 7px var(--rs-stone-faint)}
+:root{--ease:cubic-bezier(.32,.72,0,1);--ring:0 0 0 3px rgba(163,168,171,.10),0 0 0 7px var(--rs-stone-faint)}
 .btn,.problem,.service,.hero-index a,.navlinks a,.text-link{transition-timing-function:var(--ease);transition-duration:.5s}
 /* Nav em ilha flutuante */
 .topbar{background:transparent;border:0;backdrop-filter:none;padding-top:14px;pointer-events:none}
@@ -406,3 +406,4 @@ p,li,summary{text-wrap:pretty}
 .service-highlight{border-color:var(--rs-terra);color:var(--rs-ink)!important}
 .aside-card li a:hover{color:var(--rs-ink);text-decoration:underline;text-underline-offset:4px}
 .hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:rgba(20,23,26,.12)}
+.page-main .wrap{width:100%}
