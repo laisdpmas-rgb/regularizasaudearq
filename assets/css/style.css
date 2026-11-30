@@ -16,13 +16,17 @@
 :root{
   --rs-ink:#2F3B2E;        /* marca, títulos, fundos escuros */
   --rs-graphite:#1F221C;   /* texto corrido */
-  --rs-mid:#565C4E;        /* texto secundário, bordas de campo */
+  --rs-mid:#484E42;        /* texto secundário (AAA 7,5:1 no papel), bordas de campo */
   --rs-paper:#F3F0E8;      /* fundo principal */
   --rs-sand:#E4DFD3;       /* faixas e cartões */
   --rs-stone:#BDB5A3;      /* filetes decorativos (nunca texto) */
   --rs-terra:#A9482A;      /* acento: 1 CTA por dobra */
   --rs-terra-dark:#8F3C22;
   --rs-error:#8A2D1D;
+  --rs-ok:#2E6B3A;         /* sucesso (5,6:1 no papel) */
+  --rs-warn:#7A5200;       /* alerta (6,1:1 no papel) */
+  --rs-focus:var(--rs-ink);   /* anel de foco */
+  --rs-ring-faint:rgba(189,181,163,.10);
   --rs-on-accent:#FBF8F2;
   --rs-glass:rgba(243,240,232,.95);
   --rs-lift:#F8F6F0;          /* topo dos cards */
@@ -46,7 +50,7 @@ body{margin:0;background:var(--rs-paper);color:var(--rs-graphite);font-family:va
 a{color:inherit}
 button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--rs-ink);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--rs-focus);outline-offset:3px}
 .consent :focus-visible,.feature-band :focus-visible,.footer :focus-visible{outline-color:var(--rs-paper)}
 .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -266,7 +270,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-col
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*:before,*:after{transition:none!important;animation:none!important}
+  *,*:before,*:after{animation:none!important;transition-property:color,background-color,border-color,opacity,box-shadow!important;transition-duration:.15s!important}
 }
 
 h1,h2,h3{text-wrap:balance}
@@ -303,7 +307,7 @@ p,li,summary{text-wrap:pretty}
 .prose-section{padding:56px 0 8px}
 .prose{max-width:60ch}
 .prose h2{font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;margin:0 0 18px}
-.prose h3{font-size:1.125rem;margin:34px 0 10px}
+.prose h3{font-size:1.375rem;line-height:1.25;margin:34px 0 10px}
 .prose p,.prose li{font-size:1rem}
 .prose ul,.prose ol{padding-left:1.25em;margin:0 0 18px}
 .prose li{margin:.45em 0}
@@ -342,7 +346,7 @@ p,li,summary{text-wrap:pretty}
 
 /* 8 — REFINO VISUAL (high-end-visual-design, adaptado à identidade) ------
    Mantém paleta e fontes; muda forma, respiro e movimento. */
-:root{--ease:cubic-bezier(.32,.72,0,1);--sh-float:0 14px 40px -16px var(--rs-shadow);--ring:0 0 0 3px rgba(189,181,163,.10),0 0 0 7px var(--rs-stone-faint)}
+:root{--ease:cubic-bezier(.32,.72,0,1);--sh-float:0 14px 40px -16px var(--rs-shadow);--ring:0 0 0 3px var(--rs-ring-faint),0 0 0 7px var(--rs-stone-faint)}
 .btn,.problem,.service,.hero-index a,.navlinks a,.text-link{transition-timing-function:var(--ease);transition-duration:.5s}
 /* Nav em ilha flutuante */
 .topbar{background:transparent;border:0;backdrop-filter:none;padding-top:14px;pointer-events:none}
@@ -446,3 +450,9 @@ p,li,summary{text-wrap:pretty}
 /* Estados desabilitados */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
 .field input:disabled,.field select:disabled,.field textarea:disabled{background:var(--rs-sand);color:var(--rs-mid);cursor:not-allowed}
+
+/* cabeçalho da página de privacidade */
+.legal-nav{display:flex;gap:22px;margin-left:auto;font-size:.9375rem}
+.legal-nav a{color:var(--rs-ink);text-decoration:none;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.legal-nav a:hover{text-decoration:underline}
+@media(max-width:560px){.legal-nav{gap:14px}.legal-nav a:nth-child(n+2){display:none}.topbar .brand-by{display:none}}
