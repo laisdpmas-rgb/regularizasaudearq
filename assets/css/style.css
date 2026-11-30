@@ -385,3 +385,20 @@ p,li,summary{text-wrap:pretty}
 @media(max-width:400px){.btn,.nav .btn,.floating-cta{font-size:.84rem}}
 .legal .back{display:inline-flex;align-items:center;min-height:44px}.crumbs a{min-width:44px;justify-content:center}
 @media(min-width:721px){.section.prose-section{padding:72px 0 8px}.page-hero{padding:72px 0 48px}}
+/* Páginas internas: coluna lateral fixa com índice e contato */
+.page-body{display:block}
+.page-aside{display:none}
+@media(min-width:1000px){
+  .page-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:72px;align-items:start}
+  .page-main .wrap{width:100%}
+  .page-main .cta-band{border-radius:22px;margin:48px 0 0}
+  .page-aside{display:block;position:sticky;top:110px;margin-top:72px}
+  .aside-card{padding:26px 24px;border:1px solid var(--rs-stone-faint);border-radius:22px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#F8F6F0,var(--rs-paper))}
+  .aside-title{margin:0 0 10px;font-family:var(--head);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rs-mid)}
+  .aside-card ol{list-style:none;margin:0 0 22px;padding:0;counter-reset:t}
+  .aside-card li{counter-increment:t;border-top:1px solid var(--rs-stone-faint)}
+  .aside-card li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;font-size:.94rem;line-height:1.35;text-decoration:none;color:var(--rs-ink)}
+  .aside-card li a:before{content:counter(t,decimal-leading-zero);font-family:var(--head);font-size:.72rem;color:var(--rs-mid)}
+  .aside-card li a:hover{color:var(--rs-terra)}
+  .aside-card .btn{width:100%}
+}

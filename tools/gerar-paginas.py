@@ -4,7 +4,7 @@
 Uso (na raiz do repositório):  python3 tools/gerar-paginas.py
 O número de WhatsApp vem de assets/js/config.js (única fonte). Nada aqui é publicado por si só.
 """
-import json, re
+import json, re, unicodedata
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -318,6 +318,10 @@ dict(
 ]
 
 # ---------------------------------------------------------------------------------------------
+def slug(t):
+    t = unicodedata.normalize('NFD', re.sub('<[^>]+>', '', t)).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:48]
+
 def wa_url(msg): return f'https://wa.me/{WA}?text=' + quote(msg, safe='')
 
 def wa_link(cls, label, pg, loc):
@@ -347,9 +351,10 @@ def render(pg):
     secs = []
     for i, s in enumerate(pg['sections']):
         h2, body = s[0], s[1]
-        secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">{h2}</h2>{body}</div></div></section>')
+        secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif" id="{slug(h2)}">{h2}</h2>{body}</div></div></section>')
         if len(s) > 2 and s[2] == 'cta':
             secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}.</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", pg["cta_mid"]), pg, "meio")}</div></section>')
+    toc = ''.join(f'<li><a href="#{slug(x[0])}">{x[0]}</a></li>' for x in pg['sections']) + '<li><a href="#faq">Perguntas frequentes</a></li>'
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in pg['faq'])
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
     sources = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in pg['sources'])
@@ -386,9 +391,12 @@ def render(pg):
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
 <p class="micro-note">Atendimento remoto em todo o Brasil.</p>
 </div></section>
+<div class="wrap page-body"><div class="page-main">
 {''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
+</div>
+<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>{toc}</ol>{wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral")}</div></aside></div>
 <section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendemos o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
