@@ -366,7 +366,7 @@ def render(pg):
   <meta name="description" content="{escape(pg['desc'])}">
   <link rel="canonical" href="{url}">
   <meta name="robots" content="{pg.get('robots', 'index,follow,max-image-preview:large')}">
-  <meta name="theme-color" content="#F3F0E8">
+  <meta name="theme-color" content="#F3F3F1">
   <meta name="author" content="Laís Abreu Arquitetura">
   <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
   <meta property="og:title" content="{escape(pg['title'])}"><meta property="og:description" content="{escape(pg['desc'])}">
