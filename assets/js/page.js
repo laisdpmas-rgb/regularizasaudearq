@@ -19,3 +19,14 @@
     document.querySelectorAll('.page-hero, .hero, #contato, #avaliacao, .footer').forEach(function (el) { io.observe(el); });
   }
 })();
+
+// Entrada suave ao rolar (IntersectionObserver; sem JS ou com "reduzir movimento" o conteúdo aparece direto).
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.section-head, .problem, .service, .step, .audience, .about-photo, .about-copy, .faq-list, .form, .prose, .aside-card, .deadline-note');
+  var vh = window.innerHeight;
+  els.forEach(function (el, i) { if (el.getBoundingClientRect().top > vh) { el.classList.add('reveal'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); } });
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
