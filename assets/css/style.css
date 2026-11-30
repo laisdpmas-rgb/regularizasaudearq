@@ -384,3 +384,4 @@ p,li,summary{text-wrap:pretty}
 .eyebrow{font-size:.78rem}
 @media(max-width:400px){.btn,.nav .btn,.floating-cta{font-size:.84rem}}
 .legal .back{display:inline-flex;align-items:center;min-height:44px}.crumbs a{min-width:44px;justify-content:center}
+@media(min-width:721px){.section.prose-section{padding:72px 0 8px}.page-hero{padding:72px 0 48px}}
