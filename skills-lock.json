@@ -8,6 +8,13 @@
       "skillPath": "skills/soft-skill/SKILL.md",
       "computedHash": "35d686a6100bce47b3391e57ff69b3c5f77635728fafbd664109fbb6923f41f1"
     },
+    "imagegen-frontend-web": {
+      "source": "Leonxlnx/imagegen-skills",
+      "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "sourceType": "github",
+      "skillPath": "skills/imagegen-frontend-web/SKILL.md",
+      "computedHash": "5494a06e7bd76130ffad8d1f36d26fe28cdd53f3ba27f2f9f4525e487dc1b1bd"
+    },
     "ui-ux-design-pro": {
       "source": "saifyxpro/ui-ux-design-pro-skill",
       "commit": "3c24c74446e37634d33332e77db4445e2a9cac5b",
