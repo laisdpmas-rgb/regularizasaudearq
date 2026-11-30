@@ -16,7 +16,7 @@
 :root{
   --rs-ink:#2F3B2E;        /* marca, títulos, fundos escuros */
   --rs-graphite:#1F221C;   /* texto corrido */
-  --rs-mid:#5E6355;        /* texto secundário, bordas de campo */
+  --rs-mid:#565C4E;        /* texto secundário, bordas de campo */
   --rs-paper:#F3F0E8;      /* fundo principal */
   --rs-sand:#E4DFD3;       /* faixas e cartões */
   --rs-stone:#BDB5A3;      /* filetes decorativos (nunca texto) */
@@ -402,7 +402,7 @@ p,li,summary{text-wrap:pretty}
   .aside-card li a:hover{color:var(--rs-terra)}
   .aside-card .btn{width:100%}
 }
-/* Paleta Concreto + âmbar: âmbar só como preenchimento com texto grafite (2,6:1 sobre papel, nunca em texto) */
+/* Detalhes de destaque */
 .service-highlight{border-color:var(--rs-terra);color:var(--rs-ink)!important}
 .aside-card li a:hover{color:var(--rs-ink);text-decoration:underline;text-underline-offset:4px}
 .hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:rgba(31,34,28,.12)}
@@ -429,8 +429,13 @@ p,li,summary{text-wrap:pretty}
   .navlinks.open>:nth-child(4){animation-delay:180ms}.navlinks.open>:nth-child(5){animation-delay:240ms}.navlinks.open>:nth-child(6){animation-delay:300ms}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-/* Paleta Planta e carvalho. O carvalho só como preenchimento (2,2:1 sobre o papel); sobre azul-planta dá 5,5:1 */
+/* Botão principal: maior, com sombra suave */
 .btn-accent{padding:16px 30px;font-size:.92rem;box-shadow:0 12px 26px -14px rgba(47,59,46,.55)}
 .btn-accent:hover{box-shadow:0 16px 30px -14px rgba(47,59,46,.6)}
 .hero-actions .btn-accent:after,.partner .btn:after,.form-submit:after{background:var(--rs-ink);color:var(--rs-paper)}
 .feature-band .btn-accent{box-shadow:none}
+/* Correções de acessibilidade e telas de 320px */
+.skip-link{z-index:60}
+.consent{box-sizing:border-box;max-width:calc(100vw - 24px)}
+.consent-actions{flex-wrap:wrap}
+@media(max-width:360px){.btn,.nav .btn,.floating-cta{white-space:normal}}

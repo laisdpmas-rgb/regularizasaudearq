@@ -27,6 +27,8 @@
   var vh = window.innerHeight;
   els.forEach(function (el, i) { if (el.getBoundingClientRect().top > vh) { el.classList.add('reveal'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); } });
   document.documentElement.classList.add('js-reveal');
+  // Quem navega por teclado nunca cai em um bloco ainda invisível.
+  document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.reveal'); if (r) r.classList.add('in'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 })();
