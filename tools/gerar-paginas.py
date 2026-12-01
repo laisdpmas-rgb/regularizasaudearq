@@ -435,7 +435,7 @@ def render(pg):
 <h1 class="serif">{pg['h1']}</h1>
 <p class="nugget">{pg['nugget']}</p>
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
-<p class="micro-note">{pg.get("micro", "Atendimento remoto em todo o Brasil.")}</p>
+<p class="micro-note">{pg.get("micro", "Atendimento em todo o Brasil.")}</p>
 </div></section>{lp_form(pg) if pg.get('form') else ''}
 <div class="wrap page-body{' page-body-solo' if pg.get('form') else ''}"><div class="page-main">
 {''.join(secs)}
