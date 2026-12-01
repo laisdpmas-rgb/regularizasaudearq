@@ -4,7 +4,7 @@
 Uso (na raiz do repositório):  python3 tools/gerar-paginas.py
 O número de WhatsApp vem de assets/js/config.js (única fonte). Nada aqui é publicado por si só.
 """
-import json, re
+import json, re, unicodedata
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -48,7 +48,7 @@ dict(
  desc='Elaboração de PBA, Memorial Descritivo Sanitário, RRT e documentação para Vigilância Sanitária de clínicas e consultórios. Solicite uma avaliação.',
  h1='Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária',
  nugget='O Projeto Básico de Arquitetura (PBA) reúne os documentos técnicos de arquitetura (desenhos e memorial descritivo) que a Vigilância Sanitária pode pedir para avaliar a estrutura física, os ambientes e os fluxos de um estabelecimento de saúde. Se ele é exigido, e em que formato, varia conforme a atividade, o risco e o município ou estado.',
- cta1='Solicitar avaliação do meu projeto', cta_mid='Entenda o que seu estabelecimento precisa', cta_mid_btn='Veja o que o seu caso precisa', cta_end='Solicitar avaliação do meu projeto',
+ cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Entenda o que seu estabelecimento precisa', cta_mid_btn='Ver o que o meu caso precisa', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Gostaria de uma avaliação e orçamento para elaboração de Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária.\n\nCidade/UF: ',
  service='Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária',
  service_desc='Elaboração ou adequação do Projeto Básico de Arquitetura, memoriais descritivos e documentação técnica para avaliação pela Vigilância Sanitária.',
@@ -64,7 +64,7 @@ dict(
   ('O que está incluído na elaboração do PBA?', p('O que será feito e o valor ficam combinados por escrito antes de começar. O serviço inclui:') + ATUACAO + FORA, 'cta'),
   ('Qual a diferença entre projeto de interiores e projeto para Vigilância Sanitária?',
    p('Um projeto de interiores define estética, mobiliário e ambientação. Um projeto para Vigilância Sanitária é um documento técnico: demonstra que a atividade pretendida cabe no imóvel, com ambientes, fluxos, acessibilidade, acabamentos e instalações compatíveis com os requisitos sanitários da atividade.')
-   + p('As duas atividades são complementares e cada uma exige conhecimentos próprios. Por isso, o projeto sanitário pode ser feito em parceria com o profissional que assina os interiores. A área da saúde tem normas e rotinas específicas (controle de infecção, fluxo de pacientes e de materiais), e é aí que o conhecimento específico em arquitetura da saúde faz diferença.')),
+   + p('As duas atividades são complementares e cada uma exige conhecimentos próprios. Por isso, o projeto sanitário pode ser feito em parceria com o profissional que assina os interiores. A área da saúde tem normas e rotinas específicas (controle de infecção, fluxo de pacientes e de materiais).')),
   ('Como funciona o atendimento remoto?',
    ol(['<strong>Primeiro contato.</strong> Você informa o tipo de estabelecimento, a cidade e a situação atual (vai abrir, já tem planta, recebeu exigência).',
        '<strong>Diagnóstico.</strong> Eu avalio o projeto, a atividade, os CNAEs, o imóvel e os procedimentos para indicar o que provavelmente será necessário.',
@@ -78,7 +78,7 @@ dict(
   ('Toda clínica precisa de PBA?', 'Não necessariamente. A exigência depende do enquadramento da atividade (que considera o CNAE e os procedimentos realizados) e das regras da Vigilância Sanitária do município ou do estado. Por isso o primeiro passo é o diagnóstico do seu caso.'),
   ('Quem pode elaborar um PBA?', 'É um projeto de arquitetura e engenharia, que deve ser assinado por profissional habilitado, com a responsabilidade técnica registrada em RRT (arquitetos, no CAU) ou ART (engenheiros, no CREA). Os órgãos de Minas Gerais e de São Paulo (capital) pedem esse registro. Confirme sempre a exigência da Vigilância Sanitária local.'),
   ('Posso utilizar a planta arquitetônica existente?', 'Em muitos casos a planta existente é o ponto de partida, mas ela precisa representar o imóvel como ele é e permitir mostrar os ambientes, fluxos e acabamentos que a análise sanitária considera. No diagnóstico eu verifico se ela serve como base ou se será preciso levantar o imóvel novamente.'),
-  ('Quanto custa um projeto para Vigilância Sanitária?', 'Não existe valor único. O custo depende da área, da atividade e dos procedimentos, do estado da documentação, de quais serviços serão contratados (diagnóstico, PBA, resposta a exigências) e do município ou estado. Você recebe uma proposta por escrito depois do diagnóstico do caso. O valor do diagnóstico pode ser abatido se você contratar o PBA. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
+  ('Quanto custa um projeto para Vigilância Sanitária?', 'Não existe valor único. O custo depende da área, da atividade e dos procedimentos, do estado da documentação, de quais serviços serão contratados (diagnóstico, PBA, resposta a exigências) e do município ou estado. Você recebe uma proposta por escrito depois do diagnóstico do caso. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
   ('Quanto tempo demora o processo de aprovação?', 'São dois prazos distintos. O prazo de elaboração do projeto é combinado na proposta. O prazo de análise e a decisão pertencem à Vigilância Sanitária e variam por órgão. Nenhum profissional pode garantir aprovação, prazo de análise ou licença.'),
  ],
  related=[('LTA e avaliação físico-funcional em São Paulo', '/laudo-tecnico-de-avaliacao-lta-sao-paulo/'), ('Projeto para Vigilância Sanitária em Minas Gerais', '/projeto-arquitetonico-vigilancia-sanitaria-mg/'), ('Consultórios e clínicas odontológicas', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
@@ -90,8 +90,8 @@ dict(
  title='LTA para Vigilância Sanitária em São Paulo | Regulariza Saúde',
  desc='Projeto, documentação técnica e protocolo para a avaliação físico-funcional (LTA/DCFF) de estabelecimentos de saúde em São Paulo. Atendimento remoto.',
  h1='Laudo Técnico de Avaliação (LTA) para Vigilância Sanitária em São Paulo',
- nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. A Regulariza Saúde elabora o projeto e a documentação técnica e faz o protocolo do pedido; a emissão do LTA é sempre do órgão sanitário.',
- cta1='Solicitar orçamento para LTA/DCFF', cta_mid='Descubra quais documentos podem ser necessários', cta_mid_btn='Veja os documentos do caso', cta_end='Solicitar orçamento para LTA ou DCFF',
+ nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. O Regulariza Saúde elabora o projeto e a documentação técnica e faz o protocolo do pedido; a emissão do LTA é sempre do órgão sanitário.',
+ cta1='Pedir orçamento do LTA ou DCFF', cta_mid='Descubra quais documentos podem ser necessários', cta_mid_btn='Ver os documentos do caso', cta_end='Pedir orçamento do LTA ou DCFF',
  msg='Olá! Preciso de orientação e orçamento para projeto, documentação e protocolo de LTA ou DCFF de um estabelecimento de saúde. Gostaria de entender os documentos e as etapas necessários.\n\nCidade/UF: ',
  service='Projeto, documentação técnica e protocolo para avaliação físico-funcional (LTA/DCFF)',
  service_desc='Elaboração do projeto arquitetônico, dos memoriais e do RRT, organização da documentação e protocolo do pedido de avaliação físico-funcional (LTA) ou de DCFF na Vigilância Sanitária, com atendimento remoto.',
@@ -104,7 +104,7 @@ dict(
    p('Segundo a Prefeitura de São Paulo, desde a Portaria SMS/COVISA 404/2024 (publicada em junho de 2024) o LTA foi substituído pela Declaração de Conformidade Físico Funcional (DCFF). Ela acompanha os pedidos de licença de funcionamento sanitária inicial, de alteração de endereço e de ampliação de atividades que alterem a estrutura física.')
    + p('Para o pedido, a Prefeitura lista a DCFF, a ART ou o RRT do profissional de engenharia ou arquitetura responsável pelo projeto físico e o Memorial Descritivo de Atividades. O Regulariza Saúde elabora o projeto, o RRT e os memoriais, organiza a documentação e faz o protocolo do pedido. Quem assina cada documento e como o envio é feito são confirmados com a Vigilância Sanitária antes de começar.')),
   ('Qual a diferença entre LTA e PBA?',
-   p('<strong>São coisas diferentes e não são sinônimos.</strong> O LTA é uma decisão da Vigilância Sanitária. O Projeto Básico de Arquitetura (PBA) é um conjunto de documentos técnicos de projeto, elaborado por profissional habilitado. Em São Paulo, o projeto e os documentos técnicos são a base que o órgão sanitário avalia; o resultado dessa avaliação é o que o órgão formaliza.')
+   p('<strong>LTA e PBA são coisas diferentes.</strong> O LTA é uma decisão da Vigilância Sanitária. O Projeto Básico de Arquitetura (PBA) é um conjunto de documentos técnicos de projeto, elaborado por profissional habilitado. Em São Paulo, o projeto e os documentos técnicos são a base que o órgão sanitário avalia; o resultado dessa avaliação é o que o órgão formaliza.')
    + p('Cada órgão pode ter exigências próprias sobre a forma de apresentar o projeto. Por isso, a nomenclatura e os documentos pedidos devem ser confirmados no município do estabelecimento antes de começar.')),
   ('Quem emite o LTA e quem elabora o projeto e a documentação?',
    p('<strong>Quem emite o LTA</strong> é a Vigilância Sanitária competente. Nenhum arquiteto ou escritório emite o LTA nem pode antecipar o seu resultado.')
@@ -115,7 +115,7 @@ dict(
    + p('<strong>Os municípios não seguem, necessariamente, o mesmo fluxo de protocolo ou os mesmos documentos.</strong> A capital, por exemplo, adota a DCFF. Antes de começar, eu levanto com a Vigilância Sanitária do seu município como o pedido deve ser feito.'), 'cta'),
   ('Quais documentos podem ser necessários?',
    p('Depende da atividade, do porte e do município. Na capital, os documentos da DCFF estão na seção acima. Nos demais municípios, eles seguem a portaria estadual e a orientação do órgão local.')
-   + p('Além deles, normalmente precisamos de planta ou levantamento do imóvel, fotos e a descrição das atividades e procedimentos.')),
+   + p('Além deles, normalmente preciso de planta ou levantamento do imóvel, fotos e a descrição das atividades e procedimentos.')),
   ('Como funciona o trabalho até a primeira manifestação da VISA?',
    ol(['Diagnóstico da atividade, do imóvel e do município.', 'Proposta por escrito, com o que será feito e as condições comerciais.', 'Elaboração do projeto, dos memoriais e do RRT, como combinado na proposta.', 'Organização da documentação e protocolo do pedido na Vigilância Sanitária.', 'Acompanhamento até a primeira manifestação do órgão sanitário, incluído no serviço.'])
    + p('A primeira manifestação, o prazo de análise e a decisão são da Vigilância Sanitária. O que acontece depois (novas rodadas de ajuste, por exemplo) é tratado conforme o que a proposta definir.') + FORA),
@@ -124,7 +124,7 @@ dict(
   ('Quem pode elaborar o LTA?', 'O LTA é emitido pela Vigilância Sanitária competente, e não elaborado por arquiteto ou engenheiro. O projeto e a documentação técnica que o órgão avalia são elaborados por profissional habilitado, com ART ou RRT.'),
   ('Quais documentos são necessários?', 'Depende da atividade e do município. Na capital, a Prefeitura de São Paulo lista a DCFF, a ART ou o RRT do responsável pelo projeto físico e o Memorial Descritivo de Atividades. Nos outros municípios, confirme com a Vigilância Sanitária local.'),
   ('Como solicitar a avaliação?', 'O pedido é feito junto à Vigilância Sanitária do município, pelo canal que ela definir. Eu preparo o projeto e a documentação e faço o protocolo. Como o procedimento muda de município para município, levanto o caminho correto antes de começar.'),
-  ('Qual o prazo de análise?', 'O prazo de análise é do órgão sanitário e varia. Por isso, não prometemos prazos de aprovação. O prazo de elaboração do projeto é combinado na proposta.'),
+  ('Qual o prazo de análise?', 'O prazo de análise é do órgão sanitário e varia. Por isso, não prometo prazos de aprovação. O prazo de elaboração do projeto é combinado na proposta.'),
   ('É necessário elaborar novo projeto para uma reforma?', 'Depende. Na capital paulista, a DCFF acompanha pedidos de ampliação de atividades que alterem a estrutura física do estabelecimento. Em outros municípios, a regra pode ser diferente. Em reformas, eu avalio o que muda no layout e nas atividades para indicar se é preciso apresentar projeto novo ou atualizado.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Projeto para Vigilância Sanitária em Minas Gerais', '/projeto-arquitetonico-vigilancia-sanitaria-mg/')],
@@ -137,7 +137,7 @@ dict(
  desc='Elaboração de projetos arquitetônicos e documentação para Vigilância Sanitária em Minas Gerais. Atendimento técnico para clínicas e consultórios.',
  h1='Projeto Arquitetônico para Vigilância Sanitária em Minas Gerais',
  nugget='Em Minas Gerais, a aprovação de projeto arquitetônico pela Vigilância Sanitária Estadual se aplica a estabelecimentos de alto risco (nível de risco III), com algumas atividades dispensadas. Quem aprova o projeto do seu estabelecimento é informado pela Vigilância Sanitária do município, e o pedido estadual é feito no sistema VISA Digital.',
- cta1='Solicitar avaliação para Minas Gerais', cta_mid='Solicite uma avaliação técnica', cta_end='Solicitar avaliação para Minas Gerais',
+ cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Solicite uma avaliação técnica', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Tenho um estabelecimento de saúde em Minas Gerais e preciso de orientação sobre projeto arquitetônico e documentação para Vigilância Sanitária. Gostaria de avaliar meu caso.',
  service='Projeto arquitetônico e documentação para Vigilância Sanitária em Minas Gerais',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para a Vigilância Sanitária em Minas Gerais.',
@@ -176,7 +176,7 @@ dict(
  desc='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas. Avaliação de processamento de materiais, fluxos e requisitos sanitários.',
  h1='Projeto Arquitetônico para Consultórios e Clínicas Odontológicas',
  nugget='A RDC 1002/2025, da Anvisa, passou a regular os serviços que prestam assistência odontológica e classifica os consultórios por estrutura física e equipamentos. Se um consultório precisa apresentar projeto à Vigilância Sanitária depende do enquadramento, da atividade e das regras do órgão local, e o diagnóstico mostra o que vale para o seu caso.',
- cta1='Solicitar avaliação odontológica', cta_mid='Entenda o que seu consultório precisa', cta_mid_btn='Veja o que o consultório precisa', cta_end='Solicitar avaliação odontológica',
+ cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Entenda o que seu consultório precisa', cta_mid_btn='Ver o que o consultório precisa', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Tenho um consultório/clínica odontológica e preciso de orientação sobre projeto arquitetônico e documentação para Vigilância Sanitária.',
  service='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para consultórios e clínicas odontológicas, conforme a RDC 1002/2025 e as regras da Vigilância Sanitária local.',
@@ -213,7 +213,7 @@ dict(
  desc='Projetos arquitetônicos e documentação técnica para clínicas de estética. Avaliação conforme procedimentos realizados e exigências sanitárias.',
  h1='Projeto Arquitetônico para Clínicas de Estética e Procedimentos Estéticos',
  nugget='O enquadramento sanitário de uma clínica de estética depende dos procedimentos realizados, e o licenciamento e a inspeção são, em regra, das vigilâncias sanitárias estaduais, distrital e municipais. A Anvisa reavalia o tema desde setembro de 2026. Por isso, o primeiro passo é conferir os procedimentos e a posição do órgão local.',
- cta1='Solicitar avaliação de estética', cta_mid='Solicite uma avaliação técnica', cta_end='Solicitar avaliação de estética',
+ cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Solicite uma avaliação técnica', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Tenho uma clínica de estética e gostaria de avaliar a necessidade de projeto arquitetônico e documentação para Vigilância Sanitária. Gostaria de informar os procedimentos realizados e receber orientação.',
  service='Projeto arquitetônico e documentação para clínicas de estética',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para clínicas de estética, conforme os procedimentos realizados e as exigências da Vigilância Sanitária local.',
@@ -251,8 +251,8 @@ dict(
  desc='Arquiteto ou designer com projeto de clínica ou consultório? Eu elaboro o PBA a partir do seu projeto, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação.',
  h1='Parceria técnica para arquitetos e designers de interiores',
  nugget='Recebeu o projeto de uma clínica ou consultório e precisa levá-lo à Vigilância Sanitária? Eu elaboro o PBA a partir do seu projeto e aponto o que precisa mudar, para você não perder o cliente nem refazer obra.',
- cta1='Conversar sobre um projeto', cta_mid='Tem um projeto de saúde em mãos', cta_mid_btn='Conversar sobre parceria', cta_end='Conversar sobre parceria técnica',
- msg='Olá! Vim pelo site do Regulariza Saúde ARQ. Sou arquiteto(a) ou designer e gostaria de conversar sobre parceria técnica em um projeto de saúde.\n\nCidade/UF: ',
+ cta1='Conversar sobre parceria técnica', cta_mid='Tem um projeto de saúde em mãos', cta_mid_btn='Conversar sobre parceria', cta_end='Conversar sobre parceria técnica',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Sou arquiteto(a) ou designer e gostaria de conversar sobre parceria técnica em um projeto de saúde.\n\nCidade/UF: ',
  service='Parceria técnica para arquitetos: PBA a partir do projeto existente',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto do arquiteto ou designer, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
  sections=[
@@ -277,7 +277,7 @@ dict(
  faq=[
   ('Preciso refazer o meu projeto?', 'Não necessariamente. Eu parto do projeto que você já tem e aponto o que precisa mudar para atender às normas sanitárias. O que mudar, e como, fica combinado com você.'),
   ('Quem assume a responsabilidade técnica do PBA?', 'Eu. Registro o RRT no CAU em meu nome, porque assumo a responsabilidade técnica pelo PBA.'),
-  ('Posso contratar só o diagnóstico?', 'Sim. O diagnóstico aponta o que precisa mudar antes de elaborar o PBA. Se você contratar o PBA em seguida, o valor do diagnóstico pode ser abatido, nas condições da proposta.'),
+  ('Posso contratar só o diagnóstico?', 'Sim. O diagnóstico aponta o que precisa mudar antes de elaborar o PBA.'),
   ('Quanto custa?', 'O valor é definido por orçamento, depois que eu conheço o projeto, a atividade e o município. Você recebe por escrito, antes de começar.'),
   ('A Vigilância Sanitária pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
   ('Você atende fora da minha cidade?', 'Sim. O atendimento é remoto, em todo o Brasil. O que muda de um município para outro são as exigências do órgão sanitário local, que eu confiro no diagnóstico.'),
@@ -293,7 +293,7 @@ dict(
  h1='PBA para consultórios e clínicas odontológicas',
  nugget='Eu elaboro o Projeto Básico de Arquitetura (PBA) a partir do projeto da sua clínica, com memorial descritivo, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
- msg='Olá! Vim pelo site do Regulariza Saúde ARQ. Tenho um consultório/clínica odontológica e gostaria de um diagnóstico e orçamento para o PBA.\n\nCidade/UF: ',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de um diagnóstico e orçamento para o PBA.\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
  sections=[
@@ -318,15 +318,19 @@ dict(
 ]
 
 # ---------------------------------------------------------------------------------------------
+def slug(t):
+    t = unicodedata.normalize('NFD', re.sub('<[^>]+>', '', t)).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:48]
+
 def wa_url(msg): return f'https://wa.me/{WA}?text=' + quote(msg, safe='')
 
 def wa_link(cls, label, pg, loc):
     return (f'<a class="{cls} whatsapp-link" href="{wa_url(pg["msg"])}" data-message="{escape(pg["msg"])}" '
             f'data-track="{pg["track"]}" data-cta-location="{loc}" target="_blank" rel="noopener noreferrer">{label}</a>')
 
-HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">Solicitar avaliação</a></nav>{cta}</div></header>'''
+HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">Pedir diagnóstico</a></nav>{cta}</div></header>'''
 
-FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">PBA</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">LTA em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
+FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
 def jsonld(pg, url):
     graph = [
@@ -347,9 +351,10 @@ def render(pg):
     secs = []
     for i, s in enumerate(pg['sections']):
         h2, body = s[0], s[1]
-        secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">{h2}</h2>{body}</div></div></section>')
+        secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif" id="{slug(h2)}">{h2}</h2>{body}</div></div></section>')
         if len(s) > 2 and s[2] == 'cta':
             secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}.</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", pg["cta_mid"]), pg, "meio")}</div></section>')
+    toc = ''.join(f'<li><a href="#{slug(x[0])}">{x[0]}</a></li>' for x in pg['sections']) + '<li><a href="#faq">Perguntas frequentes</a></li>'
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in pg['faq'])
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
     sources = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in pg['sources'])
@@ -365,7 +370,7 @@ def render(pg):
   <meta name="author" content="Laís Abreu Arquitetura">
   <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
   <meta property="og:title" content="{escape(pg['title'])}"><meta property="og:description" content="{escape(pg['desc'])}">
-  <meta property="og:url" content="{url}"><meta property="og:site_name" content="Regulariza Saúde ARQ">
+  <meta property="og:url" content="{url}"><meta property="og:site_name" content="Regulariza Saúde">
   <meta property="og:image" content="{SITE}/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Regulariza Saúde — arquitetura que viabiliza a saúde">
   <meta name="twitter:card" content="summary_large_image">
@@ -377,7 +382,7 @@ def render(pg):
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-{HEADER.format(cta=wa_link("btn btn-primary whatsapp-link-header", "Solicitar avaliação", pg, "cabecalho"))}
+{HEADER.format(cta=wa_link("btn btn-primary whatsapp-link-header", "Pedir diagnóstico", pg, "cabecalho"))}
 <main id="conteudo">
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{pg['crumb']}</li></ol></nav>
@@ -386,13 +391,16 @@ def render(pg):
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
 <p class="micro-note">Atendimento remoto em todo o Brasil.</p>
 </div></section>
+<div class="wrap page-body"><div class="page-main">
 {''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
-<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendemos o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
+</div>
+<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>{toc}</ol>{wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral")}</div></aside></div>
+<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
-{wa_link("btn btn-primary floating-cta", "Solicitar avaliação", pg, "flutuante").replace('<a ', '<a aria-label="Solicitar avaliação pelo WhatsApp" ', 1)}
+{wa_link("btn btn-primary floating-cta", "Pedir diagnóstico", pg, "flutuante").replace('<a ', '<a aria-label="Pedir diagnóstico pelo WhatsApp" ', 1)}
 <script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>
 </body>
 </html>
