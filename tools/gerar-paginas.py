@@ -311,6 +311,7 @@ dict(
  ],
  faq=[
   ('Já tenho o projeto da clínica. Você faz o PBA a partir dele?', 'Sim. Eu parto do projeto que você já tem e aponto o que precisa mudar. Como assumo a responsabilidade técnica pelo PBA, registro o RRT no CAU em meu nome.'),
+  ('Não tenho a planta da clínica. E agora?', 'Nesse caso o processo é outro: o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
   ('Preciso de projeto para abrir ou reformar o consultório?', 'A Vigilância Sanitária do seu município ou estado define, conforme o enquadramento da atividade. O diagnóstico confirma se é preciso apresentar projeto e em que formato.'),
   ('Quanto custa?', 'O valor depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
   ('A Vigilância pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
