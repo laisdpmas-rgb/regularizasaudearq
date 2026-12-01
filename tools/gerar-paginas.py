@@ -331,6 +331,8 @@ def wa_link(cls, label, pg, loc):
 
 HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">{short}</a></nav>{cta}</div></header>'''
 
+HEADER_LP = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
+
 FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
 def jsonld(pg, url):
@@ -349,7 +351,7 @@ def jsonld(pg, url):
 
 # Mini-formulário da página de anúncio: só monta a mensagem e abre o WhatsApp (nada vai a servidor), como o da home.
 UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()
-SITUACOES = ['Serviço licenciado antes de 2025', 'Nunca foi regularizado', 'Estou abrindo a clínica', 'Recebi uma exigência da VISA']
+SITUACOES = ['Já tenho licença sanitária, de antes de 2025', 'Nunca regularizei', 'Estou abrindo a clínica', 'Recebi exigência da Vigilância Sanitária']
 PLANTAS = ['Tenho a planta', 'Tenho só um croqui', 'Ainda não tenho']
 LP_SCRIPT = r'''<script>
 (function () {
@@ -365,7 +367,7 @@ LP_SCRIPT = r'''<script>
     if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
     window.open(url, '_blank', 'noopener,noreferrer');
     st.classList.add('success');
-    st.textContent = 'Abrimos o WhatsApp com sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
+    st.textContent = 'Eu abro o WhatsApp com a sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
     var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
   });
 })();
@@ -376,7 +378,7 @@ def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
     return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Enviar a planta e pedir orçamento</h2>'
-            '<p>Preencha os dados. Abrimos o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
+            '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
             '<form class="form" id="leadForm"><div class="form-grid">'
             '<div class="field"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div>'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
@@ -425,7 +427,7 @@ def render(pg):
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-{HEADER.format(cta=wa_link("btn btn-primary whatsapp-link-header", short, pg, "cabecalho"), short=short)}
+{(HEADER_LP if pg.get("form") else HEADER).format(cta=wa_link("btn btn-primary whatsapp-link-header", short, pg, "cabecalho"), short=short)}
 <main id="conteudo">
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{pg['crumb']}</li></ol></nav>
