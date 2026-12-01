@@ -293,7 +293,7 @@ dict(
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultórios e clínicas odontológicas',
  nugget='Eu elaboro o Projeto Básico de Arquitetura (PBA) a partir do projeto da sua clínica, com memorial descritivo, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- cta1='Pedir orçamento pelo WhatsApp', cta_short='Pedir orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir orçamento pelo WhatsApp',
+ cta1='Pedir orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir orçamento pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
@@ -392,7 +392,7 @@ def lp_form(pg):
 
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
-    short = pg.get('cta_short', 'Pedir diagnóstico')  # rótulo curto do botão do cabeçalho, do menu e do botão flutuante
+    short = pg.get('cta_short', 'Orçamento')  # rótulo curto do botão do cabeçalho, do menu e do botão flutuante
     secs = []
     for i, s in enumerate(pg['sections']):
         h2, body = s[0], s[1]
