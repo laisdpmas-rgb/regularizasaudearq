@@ -436,12 +436,12 @@ def render(pg):
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
 <p class="micro-note">{pg.get("micro", "Atendimento remoto em todo o Brasil.")}</p>
 </div></section>{lp_form(pg) if pg.get('form') else ''}
-<div class="wrap page-body"><div class="page-main">
+<div class="wrap page-body{' page-body-solo' if pg.get('form') else ''}"><div class="page-main">
 {''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
-<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>{toc}</ol>{wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral")}</div></aside></div>
+{"" if pg.get("form") else '<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>' + toc + '</ol>' + wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral") + '</div></aside>'}</div>
 <section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
