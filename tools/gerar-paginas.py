@@ -289,9 +289,9 @@ dict(
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
  form=True, final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
- title='PBA para consultório odontológico, RDC 1.002/2025 | Regulariza Saúde',
+ title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- h1='PBA para consultório odontológico, com base na RDC 1.002/2025',
+ h1='PBA para consultório odontológico, com base na RDC 1002/2025',
  nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar e cuido do protocolo.',
  micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
  cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
