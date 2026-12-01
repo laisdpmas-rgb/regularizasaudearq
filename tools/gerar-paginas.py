@@ -293,6 +293,7 @@ dict(
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='Seu consultório odontológico em dia com a Vigilância Sanitária',
  nugget='Eu faço o projeto e a documentação que a Vigilância precisa analisar. Você me manda a planta; eu aponto o que mudar e cuido do protocolo.',
+ micro='Orçamento sem compromisso, por escrito, depois que eu vejo o seu projeto. Atendimento remoto em todo o Brasil.',
  cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
@@ -311,7 +312,7 @@ dict(
  faq=[
   ('Já tenho o projeto da clínica. Você faz o PBA a partir dele?', 'Sim. Eu parto do projeto que você já tem e aponto o que precisa mudar. Como assumo a responsabilidade técnica pelo PBA, registro o RRT no CAU em meu nome.'),
   ('Preciso de projeto para abrir ou reformar o consultório?', 'A Vigilância Sanitária do seu município ou estado define, conforme o enquadramento da atividade. O diagnóstico confirma se é preciso apresentar projeto e em que formato.'),
-  ('Quanto custa?', 'O valor é definido por orçamento, depois que eu conheço o projeto e o município. Você recebe por escrito, antes de começar.'),
+  ('Quanto custa?', 'O valor depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
   ('A Vigilância pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
  ],
  related=[('Guia para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
@@ -377,7 +378,7 @@ def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
 
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
-    return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Enviar a planta e pedir orçamento</h2>'
+    return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Pedir orçamento</h2>'
             '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
             '<form class="form" id="leadForm"><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
@@ -385,7 +386,7 @@ def lp_form(pg):
             f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div>'
             '<div class="field full"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div></div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
-            '<button class="btn btn-accent form-submit" type="submit">Enviar a planta e pedir orçamento</button>'
+            '<button class="btn btn-accent form-submit" type="submit">Pedir orçamento no WhatsApp</button>'
             '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta ou o croqui e as fotos você manda na própria conversa.</p>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form></div></div></section>')
 
@@ -433,7 +434,7 @@ def render(pg):
 <h1 class="serif">{pg['h1']}</h1>
 <p class="nugget">{pg['nugget']}</p>
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
-<p class="micro-note">Atendimento remoto em todo o Brasil.</p>
+<p class="micro-note">{pg.get("micro", "Atendimento remoto em todo o Brasil.")}</p>
 </div></section>{lp_form(pg) if pg.get('form') else ''}
 <div class="wrap page-body"><div class="page-main">
 {''.join(secs)}
