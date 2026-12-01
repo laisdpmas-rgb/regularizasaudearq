@@ -288,12 +288,13 @@ dict(
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
+ form=True, final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
  title='PBA para Consultório e Clínica Odontológica | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultórios e clínicas odontológicas',
  nugget='Eu elaboro o Projeto Básico de Arquitetura (PBA) a partir do projeto da sua clínica, com memorial descritivo, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
- msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de um diagnóstico e orçamento para o PBA.\n\nCidade/UF: ',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de um diagnóstico e orçamento para o PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
  sections=[
@@ -346,6 +347,47 @@ def jsonld(pg, url):
     ]
     return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
 
+# Mini-formulário da página de anúncio: só monta a mensagem e abre o WhatsApp (nada vai a servidor), como o da home.
+UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()
+SITUACOES = ['Serviço licenciado antes de 2025', 'Nunca foi regularizado', 'Estou abrindo a clínica', 'Recebi uma exigência da VISA']
+PLANTAS = ['Tenho a planta', 'Tenho só um croqui', 'Ainda não tenho']
+LP_SCRIPT = r'''<script>
+(function () {
+  var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); st.className = 'form-status'; st.textContent = '';
+    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
+    if (nome) msg.push('Nome: ' + nome);
+    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Planta: ' + d.get('planta'), 'Ref: ODONTO-RDC1002');
+    window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
+    window.rsTrack('%TRACK%', { cta_location: 'formulario' });
+    var url = window.rsWaUrl(msg.join('\n'));
+    if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    st.classList.add('success');
+    st.textContent = 'Abrimos o WhatsApp com sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
+  });
+})();
+</script>'''
+
+def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
+
+def lp_form(pg):
+    opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
+    return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Enviar a planta e pedir orçamento</h2>'
+            '<p>Preencha os dados. Abrimos o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
+            '<form class="form" id="leadForm"><div class="form-grid">'
+            '<div class="field"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div>'
+            '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
+            f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
+            f'<div class="field"><label for="planta">Já tem planta? *</label><select id="planta" name="planta" required>{opts(PLANTAS)}</select></div>'
+            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div></div>'
+            '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
+            '<button class="btn btn-accent form-submit" type="submit">Enviar a planta e pedir orçamento</button>'
+            '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta ou o croqui e as fotos você manda na própria conversa.</p>'
+            '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form></div></div></section>')
+
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
     secs = []
@@ -390,18 +432,18 @@ def render(pg):
 <p class="nugget">{pg['nugget']}</p>
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
 <p class="micro-note">Atendimento remoto em todo o Brasil.</p>
-</div></section>
+</div></section>{lp_form(pg) if pg.get('form') else ''}
 <div class="wrap page-body"><div class="page-main">
 {''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
 <aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>{toc}</ol>{wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral")}</div></aside></div>
-<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
+<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
 {wa_link("btn btn-primary floating-cta", "Pedir diagnóstico", pg, "flutuante").replace('<a ', '<a aria-label="Pedir diagnóstico pelo WhatsApp" ', 1)}
-<script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>
+<script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>{lp_script(pg) if pg.get('form') else ''}
 </body>
 </html>
 '''
