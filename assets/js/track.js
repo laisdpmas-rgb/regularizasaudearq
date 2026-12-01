@@ -58,9 +58,9 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.whatsapp-link'); if (!a) return;
-    var loc = a.getAttribute('data-cta-location') || '';
-    track('click_whatsapp', { cta_location: loc });
-    var t = a.getAttribute('data-track'); if (t) track(t, { cta_location: loc });
+    var loc = a.getAttribute('data-cta-location') || '', label = (a.textContent || '').trim().slice(0, 60); // cta_label: permite comparar "Orçamento" x "Diagnóstico" no GA4
+    track('click_whatsapp', { cta_location: loc, cta_label: label });
+    var t = a.getAttribute('data-track'); if (t) track(t, { cta_location: loc, cta_label: label });
   });
 
   // "Gerenciar cookies" no rodapé: apaga a escolha e mostra o aviso de novo.
