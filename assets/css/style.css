@@ -479,3 +479,7 @@ p,li,summary{text-wrap:pretty}
   .cta-grid{grid-template-columns:1fr;gap:30px}
   .cta-contact{border-left:0;border-top:1px solid var(--rs-stone);padding:22px 0 0}
 }
+
+/* página de anúncio: botão do topo também no celular */
+@media(max-width:900px){.nav-lp>.btn{display:inline-flex;padding:9px 14px;font-size:.8125rem}}
+@media(max-width:360px){.nav-lp .brand-logo{width:124px;height:auto}.nav-lp>.btn{padding:8px 12px;font-size:.75rem}.topbar .nav{padding-left:14px}}

@@ -289,15 +289,16 @@ dict(
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
  form=True, final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
- title='PBA para Consultório e Clínica Odontológica | Regulariza Saúde',
+ title='Consultório odontológico em dia com a Vigilância Sanitária | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- h1='PBA para consultórios e clínicas odontológicas',
- nugget='Eu elaboro o Projeto Básico de Arquitetura (PBA) a partir do projeto da sua clínica, com memorial descritivo, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- cta1='Orçamento', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento', cta_end='Orçamento',
+ h1='Seu consultório odontológico em dia com a Vigilância Sanitária',
+ nugget='Eu faço o projeto e a documentação que a Vigilância precisa analisar. Você me manda a planta; eu aponto o que mudar e cuido do protocolo.',
+ cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
  sections=[
+  ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Eu faço o diagnóstico antes, para reduzir o risco de retrabalho: você sabe o que mudar e em que ordem, e o projeto segue com a documentação que o órgão consegue analisar.')),
   ('O que eu faço pela sua clínica', ATUACAO + FORA),
   ('O que o projeto de uma clínica odontológica costuma tratar',
    p('Cada consultório tem uma realidade própria. Em geral, o projeto considera:')
@@ -309,7 +310,7 @@ dict(
  ],
  faq=[
   ('Já tenho o projeto da clínica. Você faz o PBA a partir dele?', 'Sim. Eu parto do projeto que você já tem e aponto o que precisa mudar. Como assumo a responsabilidade técnica pelo PBA, registro o RRT no CAU em meu nome.'),
-  ('Preciso de projeto para abrir ou reformar o consultório?', 'Depende do enquadramento da atividade e da Vigilância Sanitária do seu município ou estado. O diagnóstico indica se é preciso apresentar projeto e em que formato.'),
+  ('Preciso de projeto para abrir ou reformar o consultório?', 'A Vigilância Sanitária do seu município ou estado define, conforme o enquadramento da atividade. O diagnóstico confirma se é preciso apresentar projeto e em que formato.'),
   ('Quanto custa?', 'O valor é definido por orçamento, depois que eu conheço o projeto e o município. Você recebe por escrito, antes de começar.'),
   ('A Vigilância pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
  ],
@@ -331,7 +332,7 @@ def wa_link(cls, label, pg, loc):
 
 HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">{short}</a></nav>{cta}</div></header>'''
 
-HEADER_LP = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
+HEADER_LP = '''<header class="topbar"><div class="wrap nav nav-lp"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
 
 FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
@@ -352,7 +353,6 @@ def jsonld(pg, url):
 # Mini-formulário da página de anúncio: só monta a mensagem e abre o WhatsApp (nada vai a servidor), como o da home.
 UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()
 SITUACOES = ['Já tenho licença sanitária, de antes de 2025', 'Nunca regularizei', 'Estou abrindo a clínica', 'Recebi exigência da Vigilância Sanitária']
-PLANTAS = ['Tenho a planta', 'Tenho só um croqui', 'Ainda não tenho']
 LP_SCRIPT = r'''<script>
 (function () {
   var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
@@ -360,7 +360,7 @@ LP_SCRIPT = r'''<script>
     e.preventDefault(); st.className = 'form-status'; st.textContent = '';
     var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
     if (nome) msg.push('Nome: ' + nome);
-    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Planta: ' + d.get('planta'), 'Ref: ODONTO-RDC1002');
+    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
     var url = window.rsWaUrl(msg.join('\n'));
@@ -380,11 +380,10 @@ def lp_form(pg):
     return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Enviar a planta e pedir orçamento</h2>'
             '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
             '<form class="form" id="leadForm"><div class="form-grid">'
-            '<div class="field"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div>'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
-            f'<div class="field"><label for="planta">Já tem planta? *</label><select id="planta" name="planta" required>{opts(PLANTAS)}</select></div>'
-            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div></div>'
+            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div>'
+            '<div class="field full"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div></div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Enviar a planta e pedir orçamento</button>'
             '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta ou o croqui e as fotos você manda na própria conversa.</p>'
