@@ -392,7 +392,7 @@ def lp_form(pg):
 
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
-    short = pg.get('cta_short', 'Pedir diagnóstico')  # rótulo curto do botão do cabeçalho, do menu e do botão flutuante
+    short = pg.get('cta_short', 'Pedir orçamento')  # rótulo curto do botão do cabeçalho, do menu e do botão flutuante
     secs = []
     for i, s in enumerate(pg['sections']):
         h2, body = s[0], s[1]
