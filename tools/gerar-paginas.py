@@ -289,9 +289,9 @@ dict(
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
  form=True, final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
- title='PBA para consultório odontológico, RDC 1.002/2025 | Regulariza Saúde',
+ title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- h1='PBA para consultório odontológico, com base na RDC 1.002/2025',
+ h1='PBA para consultório odontológico, com base na RDC 1002/2025',
  nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar e cuido do protocolo.',
  micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
  cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
@@ -311,6 +311,7 @@ dict(
  ],
  faq=[
   ('Já tenho o projeto da clínica. Você faz o PBA a partir dele?', 'Sim. Eu parto do projeto que você já tem e aponto o que precisa mudar. Como assumo a responsabilidade técnica pelo PBA, registro o RRT no CAU em meu nome.'),
+  ('Não tenho a planta da clínica. E agora?', 'Nesse caso o processo é outro: o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
   ('Preciso de projeto para abrir ou reformar o consultório?', 'A Vigilância Sanitária do seu município ou estado define, conforme o enquadramento da atividade. O diagnóstico confirma se é preciso apresentar projeto e em que formato.'),
   ('Quanto custa?', 'O valor depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
   ('A Vigilância pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
