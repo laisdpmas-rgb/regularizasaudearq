@@ -193,7 +193,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-col
 .field input::placeholder,.field textarea::placeholder{color:var(--rs-mid)}
 .privacy{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--rs-mid);margin:18px 0}
 .privacy input{margin-top:4px;accent-color:var(--rs-ink)}
-.privacy a{color:var(--rs-ink)}
+.privacy a{color:var(--rs-ink);display:inline-block;padding:12px 0;margin:-12px 0}
 .form-submit{width:100%}
 .form-status{font-variant-numeric:tabular-nums;font-size:.875rem;margin-top:13px;color:var(--rs-mid)}
 .form-status.error{color:var(--rs-error)}
