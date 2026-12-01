@@ -293,8 +293,8 @@ dict(
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultórios e clínicas odontológicas',
  nugget='Eu elaboro o Projeto Básico de Arquitetura (PBA) a partir do projeto da sua clínica, com memorial descritivo, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
- msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de um diagnóstico e orçamento para o PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
+ cta1='Pedir orçamento pelo WhatsApp', cta_short='Pedir orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Enviar planta pelo WhatsApp', cta_end='Pedir orçamento pelo WhatsApp',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
  sections=[
@@ -329,7 +329,7 @@ def wa_link(cls, label, pg, loc):
     return (f'<a class="{cls} whatsapp-link" href="{wa_url(pg["msg"])}" data-message="{escape(pg["msg"])}" '
             f'data-track="{pg["track"]}" data-cta-location="{loc}" target="_blank" rel="noopener noreferrer">{label}</a>')
 
-HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">Pedir diagnóstico</a></nav>{cta}</div></header>'''
+HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">{short}</a></nav>{cta}</div></header>'''
 
 FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
@@ -390,6 +390,7 @@ def lp_form(pg):
 
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
+    short = pg.get('cta_short', 'Pedir diagnóstico')  # rótulo curto do botão do cabeçalho, do menu e do botão flutuante
     secs = []
     for i, s in enumerate(pg['sections']):
         h2, body = s[0], s[1]
@@ -424,7 +425,7 @@ def render(pg):
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-{HEADER.format(cta=wa_link("btn btn-primary whatsapp-link-header", "Pedir diagnóstico", pg, "cabecalho"))}
+{HEADER.format(cta=wa_link("btn btn-primary whatsapp-link-header", short, pg, "cabecalho"), short=short)}
 <main id="conteudo">
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{pg['crumb']}</li></ol></nav>
@@ -442,7 +443,7 @@ def render(pg):
 <section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER}
-{wa_link("btn btn-primary floating-cta", "Pedir diagnóstico", pg, "flutuante").replace('<a ', '<a aria-label="Pedir diagnóstico pelo WhatsApp" ', 1)}
+{wa_link("btn btn-primary floating-cta", short, pg, "flutuante").replace('<a ', f'<a aria-label="{short} pelo WhatsApp" ', 1)}
 <script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>{lp_script(pg) if pg.get('form') else ''}
 </body>
 </html>
