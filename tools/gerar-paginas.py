@@ -36,7 +36,7 @@ ATUACAO = ul([
     'Memorial Descritivo Sanitário e Memorial de Atividades, conforme a necessidade do processo.',
     'Emissão de RRT referente aos serviços técnicos efetivamente contratados.',
     'Preparação da documentação técnica.',
-    'Protocolo junto à Vigilância Sanitária e acompanhamento até a primeira manifestação do órgão, incluídos no serviço.',
+    'Protocolo junto à Vigilância Sanitária e acompanhamento até a primeira manifestação do órgão, incluídos no serviço. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.',
 ])
 FORA = p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, decoração de interiores sem relação com o projeto sanitário, pagamento ou emissão de taxas públicas em nome do cliente e a resposta às exigências da Vigilância Sanitária, que é um serviço à parte, com valor combinado em proposta. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')
 
@@ -297,7 +297,7 @@ dict(
  cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
- service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
+ service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
  sections=[
   ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Eu faço o diagnóstico antes, para reduzir o risco de retrabalho: você sabe o que mudar e em que ordem, e o projeto segue com a documentação que o órgão consegue analisar.')),
   ('O que eu faço pela sua clínica', ATUACAO + FORA),
@@ -336,7 +336,7 @@ HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="
 
 HEADER_LP = '''<header class="topbar"><div class="wrap nav nav-lp"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
 
-FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento remoto em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
+FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
 def jsonld(pg, url):
     graph = [
@@ -380,7 +380,7 @@ def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
     return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Pedir orçamento</h2>'
-            '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>'
+            '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta e as fotos na conversa.</p>'
             '<form class="form" id="leadForm"><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
@@ -388,7 +388,7 @@ def lp_form(pg):
             '<div class="field full"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div></div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Pedir orçamento no WhatsApp</button>'
-            '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta ou o croqui e as fotos você manda na própria conversa.</p>'
+            '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta e as fotos você manda na própria conversa.</p>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form></div></div></section>')
 
 def render(pg):
