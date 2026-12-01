@@ -336,3 +336,13 @@ p,li,summary{text-wrap:pretty}
 .prose .sources a,.prose .related a,.nugget{overflow-wrap:anywhere}
 .legal p,.legal li{max-width:72ch}
 @media(max-width:400px){.btn{font-size:.76rem;padding:12px 12px;letter-spacing:0}}
+
+/* Página de destino do anúncio (/pba-consultorio-odontologico/): hero enxuto, CTA acima da dobra, sem menu */
+.lp .page-hero{padding:36px 0 32px}
+.lp .page-hero h1{margin-bottom:16px}
+.page-hero .lead{max-width:62ch;margin:0;font-size:1.1rem;line-height:1.55}
+.lp-scope{max-width:62ch;margin:14px 0 0;font-size:.92rem;line-height:1.5;color:var(--rs-mid)}
+.lp-scope strong{color:var(--rs-ink)}
+.lp-author{display:flex;gap:18px;align-items:flex-start;margin:0 0 18px}
+.lp-author img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:2px}
+.lp-author p{margin:0}

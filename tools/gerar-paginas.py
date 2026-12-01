@@ -368,8 +368,128 @@ def render(pg):
 </html>
 '''
 
+# ---------------------------------------------------------------------------------------------
+# Página de destino do anúncio (Google Ads, odontologia): sem menu nem links de navegação, noindex, fora do sitemap.
+LP = dict(slug='pba-consultorio-odontologico', track='click_cta_odontologia',
+          msg='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.\n\nRef: ODONTO-RDC1002')
+LP_REVISADO = 'dezembro de 2026'
+UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split()
+SITUACOES = ['Serviço licenciado antes de 2025', 'Nunca foi regularizado', 'Estou abrindo a clínica', 'Recebi uma exigência da VISA']
+PLANTAS = ['Tenho a planta', 'Tenho só um croqui', 'Ainda não tenho']
+LP_FAQ = [
+ ('Meu PBA antigo ainda vale?', 'Depende. A Anvisa observa que a Vigilância Sanitária local pode dispensar a avaliação de um novo projeto, principalmente em adequações pequenas e de baixo risco sanitário, avaliadas caso a caso. Reformas que mudem fluxos, ambientes ou o tipo de atendimento costumam exigir avaliação. Confirme com a sua Vigilância Sanitária.'),
+ ('Vocês garantem aprovação?', 'Não. Nenhum profissional pode garantir aprovação, prazo de análise ou licença: a análise e a decisão são da Vigilância Sanitária, e o prazo varia por município e estado. O que eu entrego é o projeto e a documentação, com protocolo e acompanhamento até a primeira manifestação do órgão.'),
+ ('Quanto custa?', 'Não existe valor único. O custo depende da área, da atividade, dos procedimentos, do estado da documentação, dos serviços contratados e do município ou estado. Você recebe uma proposta por escrito antes de começar. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
+ ('Quanto tempo leva?', 'São dois prazos distintos. O prazo do meu trabalho é combinado na proposta. O prazo de análise e a decisão pertencem à Vigilância Sanitária e variam por órgão.'),
+ ('O que preciso enviar?', 'Planta ou croqui com medidas, fotos dos ambientes, a lista de equipamentos (autoclave, raio-X) e, se houver, a exigência recebida da Vigilância Sanitária. Se ainda não tem planta, diga na mensagem: eu indico o que precisa ser levantado.'),
+ ('Atende a minha cidade?', 'O atendimento é remoto, em todo o Brasil. Os municípios não têm procedimentos idênticos: antes de preparar a documentação, eu levanto como a Vigilância Sanitária do seu município conduz o processo.'),
+]
+# O formulário só monta a mensagem e abre o WhatsApp (nada é enviado a servidor). Mesmo padrão do formulário da home.
+LP_SCRIPT = r'''<script>
+(function () {
+  var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
+  document.querySelectorAll('[data-track-click]').forEach(function (a) {
+    a.addEventListener('click', function () { window.rsTrack('click_cta_odontologia', { cta_location: a.getAttribute('data-cta-location') || '' }); });
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); st.className = 'form-status'; st.textContent = '';
+    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
+    if (nome) msg.push('Nome: ' + nome);
+    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Planta: ' + d.get('planta'), 'Ref: ODONTO-RDC1002');
+    window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
+    window.rsTrack('click_cta_odontologia', { cta_location: 'formulario' });
+    var url = window.rsWaUrl(msg.join('\n'));
+    if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    st.classList.add('success');
+    st.textContent = 'Abrimos o WhatsApp com sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
+  });
+})();
+</script>'''
+
+def render_lp():
+    url = f'{SITE}/{LP["slug"]}/'
+    opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
+    sec = lambda h2, body: f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">{h2}</h2>{body}</div></div></section>'
+    form = ('<form class="form" id="leadForm"><div class="form-grid">'
+            '<div class="field"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div>'
+            '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
+            f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
+            f'<div class="field"><label for="planta">Já tem planta? *</label><select id="planta" name="planta" required>{opts(PLANTAS)}</select></div>'
+            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div></div>'
+            '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
+            '<button class="btn btn-accent form-submit" type="submit">Enviar a planta e pedir orçamento</button>'
+            '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta ou o croqui e as fotos você manda na própria conversa.</p>'
+            '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form>')
+    faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in LP_FAQ)
+    sources = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in (F_1002, F_NT160))
+    body = (
+      '<section class="page-hero"><div class="wrap">'
+      '<h1 class="serif">Projeto para Vigilância Sanitária de clínica odontológica, com base na RDC 1.002/2025</h1>'
+      '<p class="lead">Diagnóstico remoto da planta, projeto do PBA e protocolo, por arquiteta com pós-graduação em Arquitetura Hospitalar. Você envia a planta e fotos e pede o orçamento.</p>'
+      '<div class="hero-actions"><a class="btn btn-accent" href="#contato" data-track-click data-cta-location="topo">Enviar a planta e pedir orçamento</a></div>'
+      '<p class="micro-note">Atendimento remoto em todo o Brasil. Sem promessa de aprovação: isso é da VISA.</p>'
+      '<p class="lp-scope"><strong>Inclui:</strong> diagnóstico da planta, projeto do PBA, memoriais, RRT, protocolo e acompanhamento até a primeira manifestação da VISA. <strong>Não inclui:</strong> obra, taxas públicas, resposta às exigências (serviço à parte, com valor em proposta), nem aprovação ou prazo de análise, que são da VISA.</p>'
+      '</div></section>'
+      '<section class="section prose-section" id="contato"><div class="wrap"><div class="prose"><h2 class="serif">Enviar a planta e pedir orçamento</h2>'
+      '<p>Preencha os dados. Abrimos o WhatsApp com a mensagem pronta, e você envia a planta ou o croqui e as fotos na conversa.</p>' + form + '</div></div></section>'
+      + sec('Sala de esterilização: o que a RDC 1.002/2025 prevê',
+            p('Muitos profissionais chamam a área de limpeza e esterilização de “CME”. A Anvisa esclarece que a nomenclatura CME (Centro de Material e Esterilização) não se aplica à realidade ambulatorial dos serviços odontológicos: a RDC 1.002/2025 fala em ambientes de processamento de produtos para saúde.')
+            + p('A norma prevê três alternativas de estrutura: bancada setorizada exclusiva dentro da área de assistência, sala única e exclusiva para processamento, ou duas salas (suja e limpa). Consultórios coletivos e centros cirúrgicos odontológicos não podem usar a bancada setorizada. O serviço também pode terceirizar o processamento com empresa regularizada junto à autoridade sanitária, e nesse caso o protocolo precisa estar documentado.')
+            + p('Na elaboração do projeto, eu verifico qual alternativa é viável no seu imóvel e como demonstrá-la nas plantas e no memorial.'))
+      + sec('E o prazo de adequação?',
+            p('Para consultórios já licenciados, a Anvisa informa que os serviços devem se adequar à RDC 1.002/2025 no prazo de 360 dias contado da publicação da norma, inclusive quanto à estrutura física, salvo impossibilidades técnicas analisadas caso a caso. <strong>Confirme a data com a sua Vigilância Sanitária.</strong>'))
+      + sec('Como funciona',
+            ol(['<strong>Você envia</strong> a planta (ou um croqui com medidas) e fotos dos ambientes pelo WhatsApp.',
+                '<strong>Diagnóstico.</strong> Avalio a planta, a atividade e o enquadramento para indicar o que provavelmente será necessário.',
+                '<strong>Proposta por escrito.</strong> Você recebe o que será feito, as condições comerciais e o prazo do meu trabalho.',
+                '<strong>Projeto e documentação.</strong> Elaboro o PBA, os memoriais e o RRT, como combinado na proposta.',
+                '<strong>Protocolo e acompanhamento.</strong> Faço o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária. Responder a exigências é um serviço à parte.']))
+      + sec('O que está incluído no serviço', ATUACAO + FORA)
+      + sec('Para quem é',
+            p('<strong>Faz sentido</strong> se você é dono ou sócio de consultório ou clínica odontológica, está abrindo, reformando, recebeu exigência ou precisa se adequar à RDC 1.002, e pode enviar planta ou croqui e fotos.')
+            + p('<strong>Não faz sentido</strong> se você busca garantia de aprovação ou de prazo (ninguém pode dar), precisa de obra executada ou procura um modelo de PBA pronto.'))
+      + f'<section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>'
+      + '<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>'
+        f'<div class="lp-author"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu, arquiteta e urbanista" width="96" height="120" loading="lazy">{p(AUTOR)}</div>'
+        f'<h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>'
+        + p(f'Conteúdo informativo, revisado em {LP_REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.')
+        + '</div></div></section>'
+      + '<section class="cta-section" id="avaliacao"><div class="wrap cta-final"><h2 class="serif">Pronto para pedir o orçamento?</h2><p>Informe a cidade, a situação e se já tem planta. Eu respondo pelo WhatsApp.</p>'
+        + wa_link('btn btn-accent', 'Pedir orçamento pelo WhatsApp', LP, 'final') + '</div></section>')
+    return f'''<!doctype html>
+<html lang="pt-BR" data-page="odonto-anuncio">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PBA para consultório odontológico | Regulariza Saúde</title>
+  <meta name="description" content="PBA e projeto para a Vigilância Sanitária de consultórios e clínicas odontológicas, com base na RDC 1.002/2025. Atendimento remoto.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#F3F0E8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="lp">
+<a class="skip-link" href="#contato">Pular para o formulário</a>
+<header class="topbar"><div class="wrap nav"><span class="brand"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="Regulariza Saúde" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></span>{wa_link("btn btn-primary whatsapp-link-header", "Pedir orçamento", LP, "cabecalho")}</div></header>
+<main id="conteudo">
+{body}
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><span class="brand"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="Regulariza Saúde" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></span><p>Serviço privado de arquitetura. Não somos a Vigilância Sanitária nem órgão público. Atendimento remoto em todo o Brasil.</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>
+{wa_link("btn btn-primary floating-cta", "Pedir orçamento", LP, "flutuante").replace('<a ', '<a aria-label="Pedir orçamento pelo WhatsApp" ', 1)}
+<script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>
+{LP_SCRIPT}
+</body>
+</html>
+'''
+
 if __name__ == '__main__':
     for pg in PAGES:
         d = ROOT / pg['slug']; d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(render(pg), encoding='utf-8')
         print('gerado', pg['slug'] + '/index.html')
+    d = ROOT / LP['slug']; d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(render_lp(), encoding='utf-8')
+    print('gerado', LP['slug'] + '/index.html (anúncio, noindex)')
