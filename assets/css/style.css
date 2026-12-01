@@ -486,3 +486,6 @@ p,li,summary{text-wrap:pretty}
 
 /* faixa de contato dentro da coluna: recuo interno, para o texto não encostar na borda */
 .page-main .cta-band{padding:28px clamp(20px,3vw,36px)}
+
+/* página de anúncio: sem índice lateral, conteúdo em uma coluna */
+@media(min-width:1000px){.page-body.page-body-solo{grid-template-columns:minmax(0,1fr)}}
