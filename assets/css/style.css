@@ -503,3 +503,7 @@ p,li,summary{text-wrap:pretty}
 .lp-form .form-grid{grid-template-columns:1fr 132px}.lp-form .field.full{grid-column:1/-1}
 .nav-lp>.btn{min-height:44px}
 @media(max-width:820px){.lp-grid{grid-template-columns:1fr;grid-template-areas:"i" "f" "p";row-gap:28px}.lp-hero{padding:24px 0 48px}}
+/* home: situações no topo, cada uma abre o WhatsApp */
+.hero-side-title{margin:0;font-family:var(--head);font-weight:500;font-size:.95rem;color:var(--rs-ink)}
+.hero-index .sit{min-width:0;font-size:1rem;font-weight:400;color:var(--rs-mid);letter-spacing:0;line-height:1.4}
+.hero-index .sit b{display:block;font-size:1.2rem;font-weight:500;color:var(--rs-ink);letter-spacing:-.015em}
