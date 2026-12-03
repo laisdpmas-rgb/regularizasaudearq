@@ -294,17 +294,23 @@ dict(
  h1='PBA para consultório odontológico, com base na RDC 1002/2025',
  nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar e cuido do protocolo.',
  micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
- cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
+ cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta do imóvel e peça a análise', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
  sections=[
   ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Eu faço o diagnóstico antes, para reduzir o risco de retrabalho: você sabe o que mudar e em que ordem, e o projeto segue com a documentação que o órgão consegue analisar.')),
+  ('Antes de fechar o imóvel da clínica, confira se a Vigilância Sanitária pode aceitar o uso',
+   p('Muita clínica descobre as exigências da Vigilância depois de assinar o contrato e começar a obra. Três checagens antes de fechar ajudam a evitar retrabalho:')
+   + ol(['<strong>O imóvel pode receber essa atividade?</strong> Confira o que o condomínio, o contrato e a prefeitura permitem para o seu tipo de serviço. Isso muda de município para município.',
+         '<strong>As instalações aguentam o que o serviço exige?</strong> Hidráulica, elétrica e climatização costumam concentrar as adaptações caras. Vale olhar antes de negociar o aluguel.',
+         '<strong>O seu programa cabe no espaço?</strong> Salas, fluxos e áreas de apoio precisam caber na metragem, conforme a RDC 50 e a legislação local.'])
+   + p('Se o imóvel já passou por essa análise, o risco de surpresa na obra cai. Se não, o diagnóstico mostra o que falta antes de você gastar com reforma.'), 'cta'),
   ('O que eu faço pela sua clínica', ATUACAO + FORA),
   ('O que o projeto de uma clínica odontológica costuma tratar',
    p('Cada consultório tem uma realidade própria. Em geral, o projeto considera:')
    + ul(['<strong>Processamento de produtos para saúde:</strong> onde e como os instrumentais são limpos, desinfetados ou esterilizados, e o fluxo entre área suja e área limpa;', '<strong>Fluxos</strong> de pacientes, profissionais, materiais e resíduos;', '<strong>Ambiente de assistência</strong> e equipamentos, conforme a classe do consultório;', '<strong>Radiologia</strong>, quando houver raio-X;', '<strong>Acessibilidade</strong> e sanitários;', '<strong>Instalações e acabamentos</strong> adequados à limpeza.'])
-   + p('Os ambientes e a estrutura mudam conforme a classe do consultório e os procedimentos. Não há um conjunto de ambientes obrigatório igual para todos, e as regras do órgão sanitário local também contam. Eu confiro isso no diagnóstico.'), 'cta'),
+   + p('Os ambientes e a estrutura mudam conforme a classe do consultório e os procedimentos. Não há um conjunto de ambientes obrigatório igual para todos, e as regras do órgão sanitário local também contam. Eu confiro isso no diagnóstico.')),
   ('Como funciona',
    ol(['Você me conta a cidade, o tipo de consultório e envia o projeto que já tem.', 'Eu faço o diagnóstico e aponto o que precisa mudar.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e a documentação, como combinado na proposta.', 'Eu faço o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária.'])
    + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta. Não há garantia de aprovação nem de prazo, porque a análise e a decisão são do órgão.')),
