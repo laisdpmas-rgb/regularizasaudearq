@@ -29,19 +29,3 @@
   }
 })();
 
-// Entrada suave ao rolar (IntersectionObserver; sem JS ou com "reduzir movimento" o conteúdo aparece direto).
-(function () {
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Roda depois da primeira pintura e lê todas as posições antes de escrever, para não forçar reflow (aviso do PageSpeed).
-  var setup = function () {
-    var els = Array.prototype.slice.call(document.querySelectorAll('.section-head, .problem, .service, .step, .audience, .about-photo, .about-copy, .faq-list, .form, .prose, .aside-card, .deadline-note'));
-    var vh = window.innerHeight, tops = els.map(function (el) { return el.getBoundingClientRect().top; });
-    els.forEach(function (el, i) { if (tops[i] > vh) { el.classList.add('reveal'); el.style.setProperty('--d', (i % 4) * 70 + 'ms'); } });
-    document.documentElement.classList.add('js-reveal');
-    // Quem navega por teclado nunca cai em um bloco ainda invisível.
-    document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.reveal'); if (r) r.classList.add('in'); });
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-  };
-  (window.requestIdleCallback || function (f) { setTimeout(f, 0); })(setup);
-})();
