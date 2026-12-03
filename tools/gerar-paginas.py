@@ -319,6 +319,47 @@ dict(
  related=[('Guia para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
  sources=[F_1002, F_NT160],
 ),
+# ------------------------------------------------------------------ ANÁLISE DO IMÓVEL (busca orgânica e campanha)
+dict(
+ id='imovel-clinica', slug='analise-do-imovel-para-clinica', track='click_cta_imovel_clinica', crumb='Análise do imóvel',
+ form=True, final_p='Informe a cidade, o tipo de serviço e o que você já sabe do imóvel. Na primeira conversa entendo o seu caso e explico como fica a análise.',
+ lp_intro='Olá! Estou avaliando um imóvel para a minha clínica e quero pedir orçamento da análise do imóvel.', lp_ref='IMOVEL-CLINICA',
+ situacoes=['Ainda estou procurando imóvel', 'Já tenho um imóvel em vista', 'Já fechei o imóvel, antes da obra'],
+ title='Análise do imóvel para clínica, antes de fechar | Regulariza Saúde',
+ desc='Antes de fechar o imóvel da clínica, eu analiso o que ele permite e o que precisa mudar para a Vigilância Sanitária, com retorno por escrito.',
+ h1='Análise do imóvel antes de fechar o contrato da clínica',
+ nugget='Você me conta o que o imóvel tem: planta, instalações e regras do condomínio. Eu digo o que dá para aproveitar na sua atividade e o que precisa mudar, com retorno por escrito.',
+ micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, antes de começar.',
+ cta1='Orçamento pelo WhatsApp', cta_short='Orçamento', cta_mid='Envie a planta do imóvel e peça a análise', cta_mid_btn='Orçamento pelo WhatsApp', cta_end='Orçamento pelo WhatsApp',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Estou avaliando um imóvel para a minha clínica e gostaria de pedir orçamento da análise do imóvel.\nRef: IMOVEL-CLINICA\n\nCidade/UF: ',
+ service='Análise do imóvel para clínicas e consultórios',
+ service_desc='Análise, com retorno por escrito, do que um imóvel permite e do que precisa mudar para a atividade de uma clínica ou consultório, antes do contrato, com base nas informações enviadas pelo cliente.',
+ sections=[
+  ('Antes de fechar o imóvel da clínica, confira se a Vigilância Sanitária pode aceitar o uso',
+   p('Muita clínica descobre as exigências da Vigilância depois de assinar o contrato e começar a obra. Três checagens antes de fechar ajudam a evitar retrabalho:')
+   + ol(['<strong>O imóvel pode receber essa atividade?</strong> Pergunte ao condomínio, leia o contrato e consulte a prefeitura sobre o uso permitido para o seu tipo de serviço. Isso muda de município para município.',
+         '<strong>As instalações aguentam o que o serviço exige?</strong> Hidráulica, elétrica e climatização costumam concentrar as adaptações caras. Vale olhar antes de negociar o aluguel.',
+         '<strong>O seu programa cabe no espaço?</strong> Salas, fluxos e áreas de apoio precisam caber na metragem, conforme a RDC 50 e a legislação local.'])
+   + p('Se o imóvel já passou por essa análise, o risco de surpresa na obra cai. Se não, a análise mostra o que falta antes de você gastar com reforma.')),
+  ('Como funciona a análise',
+   ol(['Você me conta a cidade, o tipo de serviço e o que o imóvel tem: planta, fotos, instalações e o que o condomínio permite.',
+       'Eu analiso o que dá para aproveitar na sua atividade e o que precisa mudar.',
+       'Você recebe o retorno por escrito, em mensagem ou PDF curto.',
+       'Você decide com mais segurança se fecha o imóvel. Se fechar e quiser seguir com o PBA, o valor da análise pode ser abatido, nas condições da proposta.'])),
+  ('O que você recebe',
+   ul(['Os pontos favoráveis e os pontos de atenção do imóvel para a sua atividade;', 'As adaptações prováveis, por ordem de peso (pequena, média ou grande), sem valor de obra;', 'O que precisa ser confirmado fora: prefeitura, condomínio e, para as instalações, um engenheiro;', 'Os próximos passos, se fizer sentido seguir com o PBA.'])
+   + p('A análise parte das informações e dos documentos que você enviar. Ela não substitui a consulta de uso na prefeitura, a decisão do condomínio nem a análise da Vigilância Sanitária, e não garante aprovação.'), 'cta'),
+ ],
+ faq=[
+  ('Quanto custa a análise?', 'O valor é definido por orçamento escrito, antes de começar, depois que eu entendo o seu caso. Se você contratar o PBA depois, o valor da análise pode ser abatido, nas condições da proposta.'),
+  ('Que informações preciso enviar?', 'A cidade, o tipo de serviço da clínica, a planta ou fotos do imóvel e o que você já sabe do condomínio e do contrato. Quanto mais você enviar, mais objetivo é o retorno.'),
+  ('A análise garante que a Vigilância vai aprovar?', 'Não. Quem analisa e decide é a Vigilância Sanitária, e o uso do solo é definido pela prefeitura. A análise aponta pontos de atenção e adaptações prováveis, com base no que você enviar.'),
+  ('Posso pedir antes de assinar o contrato?', 'Sim, e é o melhor momento: o retorno ajuda você a decidir se o imóvel serve e a negociar com mais informação.'),
+  ('E se eu já fechei o imóvel?', 'Ainda vale: a análise aponta o que adaptar antes da obra. Nesse caso, o próximo passo costuma ser o diagnóstico e o PBA.'),
+ ],
+ related=[('Guia para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
+ sources=[F_NT160],
+),
 ]
 
 # ---------------------------------------------------------------------------------------------
@@ -360,9 +401,9 @@ LP_SCRIPT = r'''<script>
   var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
   f.addEventListener('submit', function (e) {
     e.preventDefault(); st.className = 'form-status'; st.textContent = '';
-    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
+    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = [%INTRO%, ''];
     if (nome) msg.push('Nome: ' + nome);
-    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
+    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), %REF%);
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
     var url = window.rsWaUrl(msg.join('\n'));
@@ -375,7 +416,10 @@ LP_SCRIPT = r'''<script>
 })();
 </script>'''
 
-def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
+def lp_script(pg):
+    intro = pg.get('lp_intro', 'Olá! Quero pedir orçamento do PBA do meu consultório odontológico.')
+    ref = pg.get('lp_ref', 'ODONTO-RDC1002')
+    return LP_SCRIPT.replace('%TRACK%', pg['track']).replace('%INTRO%', json.dumps(intro, ensure_ascii=False)).replace('%REF%', json.dumps('Ref: ' + ref))
 
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
@@ -384,7 +428,7 @@ def lp_form(pg):
             '<form class="form" id="leadForm"><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
-            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div>'
+            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(pg.get('situacoes', SITUACOES))}</select></div>'
             '<div class="field full"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div></div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Pedir orçamento no WhatsApp</button>'

@@ -61,9 +61,9 @@ Cidade/UF: " data-track="click_cta_pba_odonto" data-cta-location="flutuante" tar
   var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
   f.addEventListener('submit', function (e) {
     e.preventDefault(); st.className = 'form-status'; st.textContent = '';
-    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
+    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ["Olá! Quero pedir orçamento do PBA do meu consultório odontológico.", ''];
     if (nome) msg.push('Nome: ' + nome);
-    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
+    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), "Ref: ODONTO-RDC1002");
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('click_cta_pba_odonto', { cta_location: 'formulario' });
     var url = window.rsWaUrl(msg.join('\n'));
