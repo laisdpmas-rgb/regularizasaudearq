@@ -1,2 +1,7 @@
 https://www.regularizasaudearq.com.br/* https://regularizasaudearq.com.br/:splat 301!
 /tools/* /404.html 404!
+/PRODUCT.md /404.html 404!
+/README.md /404.html 404!
+/skills-lock.json /404.html 404!
+/.agents/* /404.html 404!
+/.claude/* /404.html 404!

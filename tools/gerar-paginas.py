@@ -288,7 +288,8 @@ dict(
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
- form=True, final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
+ form=True, steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e faço o protocolo.'],
+ final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
  title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultório odontológico, com base na RDC 1002/2025',
@@ -337,6 +338,7 @@ HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="
 HEADER_LP = '''<header class="topbar"><div class="wrap nav nav-lp"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
 
 FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
+FOOTER_LP = '''<footer class="footer"><div class="wrap"><div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span><a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
 def jsonld(pg, url):
     graph = [
@@ -365,12 +367,7 @@ LP_SCRIPT = r'''<script>
     msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
-    var url = window.rsWaUrl(msg.join('\n'));
-    if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
-    window.open(url, '_blank', 'noopener,noreferrer');
-    st.classList.add('success');
-    st.textContent = 'Eu abro o WhatsApp com a sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
-    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
+    window.rsAbrirWa(msg.join('\n'), st);
   });
 })();
 </script>'''
@@ -379,9 +376,8 @@ def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
 
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
-    return ('<section class="section prose-section" id="avaliacao"><div class="wrap"><div class="prose"><h2 class="serif">Pedir orçamento</h2>'
-            '<p>Preencha os dados. Eu abro o WhatsApp com a mensagem pronta, e você envia a planta e as fotos na conversa.</p>'
-            '<form class="form" id="leadForm"><div class="form-grid">'
+    return ('<form class="form lp-form" id="leadForm"><h2 class="serif" id="avaliacao">Pedir orçamento</h2>'
+            '<p>Eu abro o WhatsApp com a mensagem pronta. Você envia a planta e as fotos na conversa.</p><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
             f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div>'
@@ -389,7 +385,18 @@ def lp_form(pg):
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Pedir orçamento no WhatsApp</button>'
             '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta e as fotos você manda na própria conversa.</p>'
-            '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form></div></div></section>')
+            '<noscript><p class="form-hint">Sem JavaScript, este formulário não abre o WhatsApp. ' + wa_link('text-link', 'Fale direto pelo WhatsApp', pg, 'formulario-sem-js') + '</p></noscript>'
+            '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form>')
+
+# Primeira tela da página de anúncio: título e texto, formulário ao lado, quem assina e os passos.
+def lp_hero(pg):
+    steps = ''.join(f'<li>{x}</li>' for x in pg['steps'])
+    return ('<section class="page-hero lp-hero"><div class="wrap lp-grid">'
+            f'<div class="lp-intro"><h1 class="serif">{pg["h1"]}</h1><p class="lp-lead">{pg["nugget"]}</p></div>'
+            f'{lp_form(pg)}'
+            '<div class="lp-proof"><div class="lp-cred"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu" width="76" height="76">'
+            '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU A263615-8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
+            f'<ol class="lp-steps">{steps}</ol></div></div></section>')
 
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
@@ -405,6 +412,7 @@ def render(pg):
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
     sources = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in pg['sources'])
     return f'''<!doctype html>
+<!-- Gerado por tools/gerar-paginas.py: edite lá, não aqui. -->
 <html lang="pt-BR" data-page="{pg['id']}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -430,22 +438,22 @@ def render(pg):
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 {(HEADER_LP if pg.get("form") else HEADER).format(cta=wa_link("btn btn-primary whatsapp-link-header", short, pg, "cabecalho"), short=short)}
 <main id="conteudo">
-<section class="page-hero"><div class="wrap">
+{lp_hero(pg) if pg.get('form') else f'''<section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{pg['crumb']}</li></ol></nav>
 <h1 class="serif">{pg['h1']}</h1>
 <p class="nugget">{pg['nugget']}</p>
 <div class="hero-actions">{wa_link("btn btn-accent", pg["cta1"] + "", pg, "topo")}</div>
 <p class="micro-note">{pg.get("micro", "Atendimento em todo o Brasil.")}</p>
-</div></section>{lp_form(pg) if pg.get('form') else ''}
+</div></section>'''}
 <div class="wrap page-body{' page-body-solo' if pg.get('form') else ''}"><div class="page-main">
 {''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
-<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}<h3>Veja também</h3><ul class="related">{related}</ul><h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
+<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}{'' if pg.get('form') else f'<h3>Veja também</h3><ul class="related">{related}</ul>'}<h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
 {"" if pg.get("form") else '<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>' + toc + '</ol>' + wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral") + '</div></aside>'}</div>
 <section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
-{FOOTER}
+{FOOTER_LP if pg.get('form') else FOOTER}
 {wa_link("btn btn-primary floating-cta", short, pg, "flutuante").replace('<a ', f'<a aria-label="{short} pelo WhatsApp" ', 1)}
 <script src="/assets/js/config.js"></script><script src="/assets/js/track.js"></script><script src="/assets/js/page.js"></script>{lp_script(pg) if pg.get('form') else ''}
 </body>
