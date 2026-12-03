@@ -12,6 +12,15 @@
     l.href = window.rsWaUrl(l.getAttribute('data-message') || '');
     l.target = '_blank'; l.rel = 'noopener noreferrer';
   });
+  // Formulários: abre o WhatsApp com a mensagem e deixa no aviso um link de reserva, caso o navegador bloqueie a janela.
+  window.rsAbrirWa = function (msg, st) {
+    var url = window.rsWaUrl(msg);
+    if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    st.className = 'form-status success';
+    st.textContent = 'O WhatsApp abre com a sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
+  };
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
   var fc = document.querySelector('.floating-cta');
   if (fc && 'IntersectionObserver' in window) {

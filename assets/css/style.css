@@ -339,10 +339,9 @@ p,li,summary{text-wrap:pretty}
 .problem-num,.service-num,.step-number,.form-status{font-variant-numeric:tabular-nums}
 .btn:active{transform:translateY(1px)}
 .text-link:active,.link-btn:active{opacity:.7}
-@media(max-width:360px){.btn{white-space:nowrap;padding:12px 14px;font-size:.875rem;letter-spacing:0}.nav .btn,.floating-cta{font-size:.78rem}}
 .prose .sources a,.prose .related a,.nugget{overflow-wrap:anywhere}
 .legal p,.legal li{max-width:72ch}
-@media(max-width:400px){.btn{font-size:.78rem;padding:12px 12px;letter-spacing:0}}
+@media(max-width:400px){.btn{padding:12px;letter-spacing:0}.btn,.nav .btn,.floating-cta{font-size:.875rem}}
 
 /* 8 — REFINO VISUAL (high-end-visual-design, adaptado à identidade) ------
    Mantém paleta e fontes; muda forma, respiro e movimento. */
@@ -386,7 +385,6 @@ p,li,summary{text-wrap:pretty}
 /* Auditoria de acessibilidade: link invisível na faixa escura, textos < 12px */
 .feature-band .text-link{color:var(--rs-paper);text-decoration-color:var(--rs-stone)}
 .feature-band .text-link:hover{text-decoration-color:var(--rs-paper)}
-@media(max-width:400px){.btn,.nav .btn,.floating-cta{font-size:.875rem}}
 .legal .back{display:inline-flex;align-items:center;min-height:44px}.crumbs a{min-width:44px;justify-content:center}
 @media(min-width:721px){.section.prose-section{padding:72px 0 8px}.page-hero{padding:72px 0 48px}}
 /* Páginas internas: coluna lateral fixa com índice e contato */
@@ -446,7 +444,7 @@ p,li,summary{text-wrap:pretty}
 .nav>.btn-primary{background:transparent;color:var(--rs-ink);border-color:var(--rs-ink)}
 .nav>.btn-primary:hover{background:var(--rs-ink);color:var(--rs-paper);border-color:var(--rs-ink)}
 .hero-side{display:grid;gap:28px;align-content:center}
-@media(max-width:720px){.consent{top:auto;bottom:12px}}
+@media(max-width:720px){.consent{top:auto;bottom:12px}body:has(.consent){padding-bottom:192px}}
 /* Estados desabilitados */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
 .field input:disabled,.field select:disabled,.field textarea:disabled{background:var(--rs-sand);color:var(--rs-mid);cursor:not-allowed}

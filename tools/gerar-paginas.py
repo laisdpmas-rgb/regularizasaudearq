@@ -365,12 +365,7 @@ LP_SCRIPT = r'''<script>
     msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
-    var url = window.rsWaUrl(msg.join('\n'));
-    if (!url) { st.className = 'form-status error'; st.textContent = 'Não foi possível preparar o WhatsApp. Use o botão de WhatsApp da página.'; return; }
-    window.open(url, '_blank', 'noopener,noreferrer');
-    st.classList.add('success');
-    st.textContent = 'Eu abro o WhatsApp com a sua mensagem preenchida. Confira os dados e toque em Enviar para concluir. Se nada abrir, ';
-    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'toque aqui para abrir o WhatsApp'; st.append(a, '.');
+    window.rsAbrirWa(msg.join('\n'), st);
   });
 })();
 </script>'''
@@ -389,6 +384,7 @@ def lp_form(pg):
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Pedir orçamento no WhatsApp</button>'
             '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta e as fotos você manda na própria conversa.</p>'
+            '<noscript><p class="form-hint">Sem JavaScript, este formulário não abre o WhatsApp. ' + wa_link('text-link', 'Fale direto pelo WhatsApp', pg, 'formulario-sem-js') + '</p></noscript>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form></div></div></section>')
 
 def render(pg):
@@ -405,6 +401,7 @@ def render(pg):
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
     sources = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{t}</a></li>' for t, u in pg['sources'])
     return f'''<!doctype html>
+<!-- Gerado por tools/gerar-paginas.py: edite lá, não aqui. -->
 <html lang="pt-BR" data-page="{pg['id']}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
