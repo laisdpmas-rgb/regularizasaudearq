@@ -20,6 +20,19 @@ Público principal: donos e gestores de clínicas e consultórios. Depois: arqui
 - Sem curiosidade-isca: a informação útil está no próprio slide. Sem exclamação em série, sem "revolucionário".
 - Não citar clínica ou cliente reais. Não escrever anúncio de cliente médico que viole a publicidade do CFM/CFO.
 
+## Escrever como pessoa, desde o primeiro rascunho
+Texto com cara de IA perde a confiança de quem lê, e aqui o leitor é técnico e desconfiado. Escreva como a Laís explicaria a um cliente em voz alta, em primeira pessoa quando o post for dela.
+- Frase com sujeito e verbo. Troque "a realização do levantamento" por "eu levanto as medidas".
+- Varie o tamanho das frases. Uma curta no meio de duas médias funciona.
+- Prefira o detalhe real a adjetivo: "planta, fotos e medidas" em vez de "uma análise completa e abrangente".
+- Evite: "É importante ressaltar", "Em suma", "No mundo atual", "robusto", "abrangente", "inovador", "solução completa", "garanta já".
+- Evite o molde "não é X, é Y" e a revelação com dois pontos ("A verdade: ..."). Use no máximo uma vez por carrossel, e só se o ponto for esse.
+- Evite listas de três itens por reflexo e travessão em excesso. Máximo de um travessão por legenda.
+- Sem emojis como marcador de seção. Hashtags só no fim, no máximo cinco.
+- Slide não tem título pomposo: diga a coisa. "O que enviar para o diagnóstico", não "Tudo o que você precisa saber sobre o envio de documentos".
+- Releia em voz de fala. Se soar como folder institucional, simplifique.
+Isso é qualidade de texto, não truque contra detector de IA. Esses detectores são pouco confiáveis, e o objetivo é o post soar natural e verdadeiro.
+
 ## Formato de saída
 **Carrossel** (padrão: 6 a 8 slides, 1080x1350, proporção 4:5)
 - Slide 1, capa: promessa de informação, não de resultado. Máximo de 10 palavras.
@@ -46,7 +59,7 @@ Quando o pedido for anúncio: reaproveite o post, mas
 - segmentação e orçamento ficam para `anthropic-skills:anuncios-google-meta`. Confira a política atual de anúncios do Meta para serviços de saúde antes de pagar.
 
 ## Fechamento
-1. Passe o texto por `anthropic-skills:humanizar-texto` (tom, sem cara de IA).
+1. Passe o texto por `anthropic-skills:humanizar-texto` (sem cara de IA) e confira de novo a seção "Escrever como pessoa". A humanização não pode apagar um `[CONFERIR]`, uma ressalva ("varia por município") nem um termo técnico.
 2. Passe por `anthropic-skills:checagem-de-conformidade` (CAU, LGPD, promessa de aprovação). Só então marque o post como "Conformidade OK".
 3. Para montar o visual, use o conector do Canva com o kit de marca do Regulariza Saúde.
 Termine dizendo o que ficou `[CONFERIR]`.
