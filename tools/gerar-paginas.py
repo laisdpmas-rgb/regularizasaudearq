@@ -288,7 +288,8 @@ dict(
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
- form=True, steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
+ form=True, form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
+ steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
  title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
@@ -319,6 +320,48 @@ dict(
  ],
  related=[('Guia para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
  sources=[F_1002, F_NT160],
+),
+dict(
+ id='lp-exigencia', slug='exigencia-vigilancia-sanitaria', track='click_cta_exigencia', crumb='Exigência da Vigilância Sanitária', robots='noindex,follow',
+ form=True, form_abre='Olá! Recebi exigência da Vigilância Sanitária e quero ajuda para responder.', form_ref='EXIGENCIA',
+ form_h2='Enviar minha exigência', form_btn='Enviar minha exigência no WhatsApp', cta_short='Enviar exigência',
+ form_intro='Eu abro o WhatsApp com a mensagem pronta. Você envia a exigência, a planta e as fotos na conversa.',
+ form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
+               ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
+ form_hint='A primeira conversa é sem compromisso. A resposta às exigências é um serviço à parte, com valor combinado em proposta. A decisão é sempre da Vigilância Sanitária: não há garantia de aprovação nem de prazo.',
+ steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto e a documentação para a resposta.'],
+ final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo como posso ajudar.',
+ title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
+ desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica e envio a proposta por escrito.',
+ h1='Recebeu exigência da Vigilância Sanitária? Entenda o que mudar e em que ordem.',
+ nugget='Envie a exigência e a planta pelo WhatsApp. Eu analiso cada ponto, separo o que é de projeto e o que é de documentação, e envio a proposta por escrito.',
+ cta1='Enviar minha exigência no WhatsApp', cta_mid='Envie a exigência que você recebeu', cta_mid_btn='Enviar minha exigência no WhatsApp', cta_end='Enviar minha exigência no WhatsApp',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Recebi exigência da Vigilância Sanitária e quero ajuda para responder.\nRef: EXIGENCIA\n\nCidade/UF: ',
+ service='Resposta técnica às exigências da Vigilância Sanitária',
+ service_desc='Análise das exigências da Vigilância Sanitária e ajuste do projeto arquitetônico e da documentação técnica de clínicas e consultórios para a resposta ao órgão, com atendimento em todo o Brasil.',
+ sections=[
+  ('O que eu faço com a sua exigência', ul([
+     'Leio cada item da exigência junto com a planta e separo o que é de projeto, o que é de documentação e o que depende da obra ou da rotina da clínica.',
+     'Indico o que mudar e em que ordem.',
+     'Ajusto o projeto (PBA) e os memoriais quando a exigência pede.',
+     'Preparo a documentação técnica para a resposta.',
+     'Emito o RRT referente aos serviços técnicos efetivamente contratados.'])
+   + p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, pagamento ou emissão de taxas públicas em nome do cliente e mudanças de rotina ou de operação da clínica. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')),
+  ('Por que olhar a exigência inteira antes de responder',
+   p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
+  ('Como funciona',
+   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Eu analiso cada ponto.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'A resposta é entregue ao órgão no formato que ele pede. Quem faz o protocolo fica combinado na proposta.'])
+   + p('Se o prazo estiver curto, diga isso logo na primeira mensagem. Em alguns casos o órgão aceita pedido de prorrogação: confira no próprio documento ou com a Vigilância Sanitária.')),
+ ],
+ faq=[
+  ('Quanto custa responder às exigências?', 'Depende da quantidade e do tipo de exigência, da área e do município. O valor é definido por orçamento depois que eu vejo a exigência e a planta, e você recebe por escrito antes de começar.'),
+  ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você decidir com segurança.'),
+  ('Você garante que a Vigilância vai aceitar a resposta?', 'Não. A análise e a decisão são sempre da Vigilância Sanitária. O que eu entrego é o projeto e a documentação ajustados a cada ponto da exigência.'),
+  ('Não tenho a planta da clínica. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
+  ('Vou precisar fazer um PBA novo?', 'Depende da exigência. Às vezes basta ajustar o projeto e a documentação; em outros casos o órgão pede o PBA. A análise da exigência mostra qual é o caso.'),
+ ],
+ related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
+ sources=[F_NT160],
 ),
 ]
 
@@ -362,8 +405,9 @@ LP_SCRIPT = r'''<script>
   var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
   f.addEventListener('submit', function (e) {
     e.preventDefault(); st.className = 'form-status'; st.textContent = '';
-    var d = new FormData(f), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
-    msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
+    var d = new FormData(f), msg = [%ABRE%, '', 'Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf')];
+    %SELS%.forEach(function (x) { msg.push(x[1] + ': ' + d.get(x[0])); });
+    msg.push('Ref: ' + %REF%);
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
     window.rsAbrirWa(msg.join('\n'), st);
@@ -371,18 +415,22 @@ LP_SCRIPT = r'''<script>
 })();
 </script>'''
 
-def lp_script(pg): return LP_SCRIPT.replace('%TRACK%', pg['track'])
+def lp_selects(pg): return pg.get('form_selects', [('situacao', 'Situação', SITUACOES)])
+def lp_script(pg):
+    js = lambda v: json.dumps(v, ensure_ascii=False)
+    return (LP_SCRIPT.replace('%TRACK%', pg['track']).replace('%ABRE%', js(pg['form_abre'])).replace('%REF%', js(pg['form_ref']))
+            .replace('%SELS%', js([[i, l] for i, l, _ in lp_selects(pg)])))
 
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
-    return ('<form class="form lp-form" id="leadForm"><h2 class="serif" id="avaliacao">Pedir diagnóstico</h2>'
-            '<p>Eu abro o WhatsApp com a mensagem pronta. Você envia a planta e as fotos na conversa.</p><div class="form-grid">'
+    return ('<form class="form lp-form" id="leadForm"><h2 class="serif" id="avaliacao">' + pg.get('form_h2', 'Pedir diagnóstico') + '</h2>'
+            f'<p>{pg.get("form_intro", "Eu abro o WhatsApp com a mensagem pronta. Você envia a planta e as fotos na conversa.")}</p><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
-            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div></div>'
+            + ''.join(f'<div class="field full"><label for="{i}">{l} *</label><select id="{i}" name="{i}" required>{opts(o)}</select></div>' for i, l, o in lp_selects(pg)) + '</div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
-            '<button class="btn btn-accent form-submit" type="submit">Pedir diagnóstico no WhatsApp</button>'
-            '<p class="form-hint">A primeira conversa é sem compromisso. O diagnóstico técnico é pago, com valor combinado por escrito antes de começar. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar, e manda a planta e as fotos na conversa.</p>'
+            f'<button class="btn btn-accent form-submit" type="submit">{pg.get("form_btn", "Pedir diagnóstico no WhatsApp")}</button>'
+            f'<p class="form-hint">{pg.get("form_hint", "A primeira conversa é sem compromisso. O diagnóstico técnico é pago, com valor combinado por escrito antes de começar. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar, e manda a planta e as fotos na conversa.")}</p>'
             '<noscript><p class="form-hint">Sem JavaScript, este formulário não abre o WhatsApp. ' + wa_link('text-link', 'Fale direto pelo WhatsApp', pg, 'formulario-sem-js') + '</p></noscript>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form>')
 
