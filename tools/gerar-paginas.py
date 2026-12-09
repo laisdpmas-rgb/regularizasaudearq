@@ -362,8 +362,7 @@ LP_SCRIPT = r'''<script>
   var f = document.getElementById('leadForm'), st = document.getElementById('formStatus');
   f.addEventListener('submit', function (e) {
     e.preventDefault(); st.className = 'form-status'; st.textContent = '';
-    var d = new FormData(f), nome = (d.get('nome') || '').trim(), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
-    if (nome) msg.push('Nome: ' + nome);
+    var d = new FormData(f), msg = ['Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', ''];
     msg.push('Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf'), 'Situação: ' + d.get('situacao'), 'Ref: ODONTO-RDC1002');
     window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
@@ -380,11 +379,10 @@ def lp_form(pg):
             '<p>Eu abro o WhatsApp com a mensagem pronta. Você envia a planta e as fotos na conversa.</p><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
-            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div>'
-            '<div class="field full"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" maxlength="80" autocomplete="name"></div></div>'
+            f'<div class="field full"><label for="situacao">Situação *</label><select id="situacao" name="situacao" required>{opts(SITUACOES)}</select></div></div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             '<button class="btn btn-accent form-submit" type="submit">Pedir diagnóstico no WhatsApp</button>'
-            '<p class="form-hint">Ao clicar, o WhatsApp abre com a sua mensagem pronta. Você confere e toca em Enviar. A planta e as fotos você manda na própria conversa. A primeira conversa é sem compromisso; o Diagnóstico Técnico é contratado à parte, com valor combinado por escrito.</p>'
+            '<p class="form-hint">A primeira conversa é sem compromisso. O diagnóstico técnico é pago, com valor combinado por escrito antes de começar. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar, e manda a planta e as fotos na conversa.</p>'
             '<noscript><p class="form-hint">Sem JavaScript, este formulário não abre o WhatsApp. ' + wa_link('text-link', 'Fale direto pelo WhatsApp', pg, 'formulario-sem-js') + '</p></noscript>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form>')
 
