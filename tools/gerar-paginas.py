@@ -290,11 +290,12 @@ dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
  form=True, form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
+ final_h2='Envie a planta e saiba o que muda no seu consultório.',
  final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
  title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultório odontológico, com base na RDC 1002/2025',
- nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar e organizo o protocolo.',
+ nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar, elaboro o PBA e organizo o protocolo.',
  micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
  cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
@@ -330,6 +331,7 @@ dict(
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
  form_hint='A primeira conversa é sem compromisso. A resposta às exigências é um serviço à parte, com valor combinado em proposta. A decisão é sempre da Vigilância Sanitária: não há garantia de aprovação nem de prazo.',
  steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
+ final_h2='Envie a exigência e saiba o que ela pede da sua clínica.',
  final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo como posso ajudar.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
  desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica e envio a proposta por escrito.',
@@ -346,11 +348,11 @@ dict(
      'Ajusto o projeto (PBA) e os memoriais quando a exigência pede.',
      'Preparo a documentação técnica para a resposta.',
      'Emito o RRT referente aos serviços técnicos efetivamente contratados.'])
-   + p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, pagamento ou emissão de taxas públicas em nome do cliente e mudanças de rotina ou de operação da clínica. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')),
+   + p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, pagamento ou emissão de taxas públicas em nome do cliente e documentos que não são de arquitetura, como os de rotina e operação da clínica. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')),
   ('Por que olhar a exigência inteira antes de responder',
    p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
   ('Como funciona',
-   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Eu analiso cada ponto.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no órgão, no formato que ele pede. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.'])
+   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Você recebe por escrito a análise de cada ponto (o que é de projeto, o que é de documentação e o que depende da obra ou da rotina da clínica), o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no órgão, no formato que ele pede. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.'])
    + p('Se o prazo estiver curto, diga isso logo na primeira mensagem. Em alguns casos o órgão aceita pedido de prorrogação: confira no próprio documento ou com a Vigilância Sanitária.')),
  ],
  faq=[
@@ -358,7 +360,7 @@ dict(
   ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você decidir com segurança.'),
   ('Você garante que a Vigilância vai aceitar a resposta?', 'Não. A análise e a decisão são sempre da Vigilância Sanitária. O que eu entrego é o projeto e a documentação ajustados a cada ponto da exigência.'),
   ('Não tenho a planta da clínica. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
-  ('O projeto foi feito por outro arquiteto. Você responde mesmo assim?', 'Sim. Eu analiso o projeto existente junto com a exigência, ajusto o que for preciso e registro o RRT no CAU referente aos serviços que eu executar.'),
+  ('O projeto foi feito por outro arquiteto. Você responde mesmo assim?', 'Sim. Eu analiso o projeto existente junto com a exigência. Quando for preciso alterá-lo, explico na proposta como ficam a autoria e a responsabilidade técnica, e registro o RRT no CAU dos serviços que eu executar.'),
   ('Vou precisar fazer um PBA novo?', 'Depende da exigência. Às vezes basta ajustar o projeto e a documentação; em outros casos o órgão pede o PBA. A análise da exigência mostra qual é o caso.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
@@ -498,7 +500,7 @@ def render(pg):
 <section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}{'' if pg.get('form') else f'<h3>Veja também</h3><ul class="related">{related}</ul>'}<h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
 {"" if pg.get("form") else '<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>' + toc + '</ol>' + wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral") + '</div></aside>'}</div>
-<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">Converse sobre a situação do seu projeto.</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
+<section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">{pg.get('final_h2', 'Converse sobre a situação do seu projeto.')}</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
 </main>
 {FOOTER_LP if pg.get('form') else FOOTER}
 {wa_link("btn btn-primary floating-cta", short, pg, "flutuante").replace('<a ', f'<a aria-label="{short} pelo WhatsApp" ', 1)}
