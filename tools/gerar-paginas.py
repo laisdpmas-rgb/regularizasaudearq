@@ -291,7 +291,7 @@ dict(
  form=True, form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_h2='Envie a planta e saiba o que muda no seu consultório.',
- final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário e indico o melhor caminho.',
+ final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
  title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
  desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
  h1='PBA para consultório odontológico, com base na RDC 1002/2025',
@@ -302,12 +302,12 @@ dict(
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
  sections=[
-  ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Eu faço o diagnóstico antes, para reduzir o risco de retrabalho: você sabe o que mudar e em que ordem, e o projeto segue com a documentação que o órgão consegue analisar.')),
+  ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Com o diagnóstico feito antes, você sabe o que mudar e em que ordem, e corre menos risco de refazer a obra depois.')),
   ('O que eu faço pela sua clínica', ATUACAO + FORA),
   ('O que o projeto de uma clínica odontológica costuma tratar',
-   p('Cada consultório tem uma realidade própria. Em geral, o projeto considera:')
+   p('Cada consultório é diferente, mas em geral o projeto passa por:')
    + ul(['<strong>Processamento de produtos para saúde:</strong> onde e como os instrumentais são limpos, desinfetados ou esterilizados, e o fluxo entre área suja e área limpa;', '<strong>Fluxos</strong> de pacientes, profissionais, materiais e resíduos;', '<strong>Ambiente de assistência</strong> e equipamentos, conforme a classe do consultório;', '<strong>Radiologia</strong>, quando houver raio-X;', '<strong>Acessibilidade</strong> e sanitários;', '<strong>Instalações e acabamentos</strong> adequados à limpeza.'])
-   + p('Os ambientes e a estrutura mudam conforme a classe do consultório e os procedimentos. Não há um conjunto de ambientes obrigatório igual para todos, e as regras do órgão sanitário local também contam. Eu confiro isso no diagnóstico.'), 'cta'),
+   + p('Não existe uma lista de ambientes igual para todos: ela depende da classe do consultório, dos procedimentos e das regras da Vigilância da sua cidade. Eu confiro isso no diagnóstico.'), 'cta'),
   ('Como funciona',
    ol(['Você me conta a cidade, o tipo de consultório e envia o projeto que já tem.', 'Eu faço o diagnóstico e aponto o que precisa mudar.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária.'])
    + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta. Não há garantia de aprovação nem de prazo, porque a análise e a decisão são do órgão.')),
@@ -332,7 +332,7 @@ dict(
  form_hint='A primeira conversa é sem compromisso. A resposta às exigências é um serviço à parte, com valor combinado em proposta. A decisão é sempre da Vigilância Sanitária: não há garantia de aprovação nem de prazo.',
  steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
  final_h2='Envie a exigência e saiba o que ela pede da sua clínica.',
- final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo como posso ajudar.',
+ final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
  desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica e envio a proposta por escrito.',
  h1='Recebeu exigência da Vigilância Sanitária? Entenda o que mudar e em que ordem.',
@@ -347,7 +347,7 @@ dict(
      'Indico o que mudar e em que ordem.',
      'Ajusto o projeto (PBA) e os memoriais quando a exigência pede.',
      'Preparo a documentação técnica para a resposta.',
-     'Emito o RRT referente aos serviços técnicos efetivamente contratados.'])
+     'Registro no CAU o RRT dos serviços que você contratar.'])
    + p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, pagamento ou emissão de taxas públicas em nome do cliente e documentos que não são de arquitetura, como os de rotina e operação da clínica. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')),
   ('Por que olhar a exigência inteira antes de responder',
    p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
@@ -357,7 +357,7 @@ dict(
  ],
  faq=[
   ('Quanto custa responder às exigências?', 'Depende da quantidade e do tipo de exigência, da área e do município. O valor é definido por orçamento depois que eu vejo a exigência e a planta, e você recebe por escrito antes de começar.'),
-  ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você decidir com segurança.'),
+  ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você ver se dá tempo antes de decidir.'),
   ('Você garante que a Vigilância vai aceitar a resposta?', 'Não. A análise e a decisão são sempre da Vigilância Sanitária. O que eu entrego é o projeto e a documentação ajustados a cada ponto da exigência.'),
   ('Não tenho a planta da clínica. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
   ('O projeto foi feito por outro arquiteto. Você responde mesmo assim?', 'Sim. Eu analiso o projeto existente junto com a exigência. Quando for preciso alterá-lo, explico na proposta como ficam a autoria e a responsabilidade técnica, e registro o RRT no CAU dos serviços que eu executar.'),
