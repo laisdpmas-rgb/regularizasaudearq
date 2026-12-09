@@ -329,7 +329,7 @@ dict(
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
  form_hint='A primeira conversa é sem compromisso. A resposta às exigências é um serviço à parte, com valor combinado em proposta. A decisão é sempre da Vigilância Sanitária: não há garantia de aprovação nem de prazo.',
- steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto e a documentação para a resposta.'],
+ steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
  final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo como posso ajudar.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
  desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica e envio a proposta por escrito.',
@@ -350,7 +350,7 @@ dict(
   ('Por que olhar a exigência inteira antes de responder',
    p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
   ('Como funciona',
-   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Eu analiso cada ponto.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'A resposta é entregue ao órgão no formato que ele pede. Quem faz o protocolo fica combinado na proposta.'])
+   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Eu analiso cada ponto.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no órgão, no formato que ele pede. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.'])
    + p('Se o prazo estiver curto, diga isso logo na primeira mensagem. Em alguns casos o órgão aceita pedido de prorrogação: confira no próprio documento ou com a Vigilância Sanitária.')),
  ],
  faq=[
@@ -358,6 +358,7 @@ dict(
   ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você decidir com segurança.'),
   ('Você garante que a Vigilância vai aceitar a resposta?', 'Não. A análise e a decisão são sempre da Vigilância Sanitária. O que eu entrego é o projeto e a documentação ajustados a cada ponto da exigência.'),
   ('Não tenho a planta da clínica. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
+  ('O projeto foi feito por outro arquiteto. Você responde mesmo assim?', 'Sim. Eu analiso o projeto existente junto com a exigência, ajusto o que for preciso e registro o RRT no CAU referente aos serviços que eu executar.'),
   ('Vou precisar fazer um PBA novo?', 'Depende da exigência. Às vezes basta ajustar o projeto e a documentação; em outros casos o órgão pede o PBA. A análise da exigência mostra qual é o caso.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
