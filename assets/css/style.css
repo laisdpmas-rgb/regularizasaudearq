@@ -538,10 +538,13 @@ a.problem{display:block;color:inherit;text-decoration:none}
 @media(max-width:720px){.diag-grid{grid-template-columns:1fr;gap:28px}.checklist{grid-template-columns:1fr}.hero-side{gap:18px}}
 @media(max-width:560px){.problem-list-4{grid-template-columns:1fr}}
 
-/* 10 — Faixa de imagens ilustrativas (2026-12) */
-.ambientes{padding:0 0 clamp(40px,6vw,72px)}
-.ambientes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ambientes-grid figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--rs-sand)}
-.ambientes-grid img{width:100%;height:100%;object-fit:cover;display:block}
-.ambientes-note{margin:10px 0 0;font-size:.8125rem;color:var(--rs-mid)}
-@media(max-width:720px){.ambientes-grid{grid-template-columns:1fr 1fr}.ambientes-grid figure:nth-child(3){display:none}}
+/* 10 — Imagens de projeto nas seções (2026-12) */
+.about-render{margin:40px 0 0}
+.about-render img{display:block;width:100%;height:auto;aspect-ratio:1200/520;object-fit:cover;border-radius:22px}
+@media(max-width:720px){.about-render img{aspect-ratio:4/3}}
+.partner-img{max-width:none}
+.partner-img .partner-copy{max-width:680px}
+.partner-render{margin:32px 0 0;max-width:380px}
+.partner-render img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+@media(min-width:900px){.partner-img{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}.partner-render{margin:0}}
+.cta-section{background-image:linear-gradient(rgba(228,223,211,.93),rgba(228,223,211,.93)),url(/assets/img/ambiente-lounge-neutro-bg.webp);background-size:cover;background-position:center}
