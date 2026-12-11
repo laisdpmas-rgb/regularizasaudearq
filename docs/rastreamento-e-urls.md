@@ -37,3 +37,5 @@ ID do GTM/Google Ads (se quiser), acesso ao Search Console e Google Ads, fotos d
 
 ## Google Ads (cadastro posterior)
 Palavras-chave e negativas conforme briefing; o site não as contém. Não negativar "o que é" indiscriminadamente se a campanha ampla for usada.
+
+Observação: nas páginas internas, `data-service-type` é definido em `SERVICO` (`tools/gerar-paginas.py`). A página LTA SP usa `geral` (só `click_whatsapp`), porque o escopo comercial do LTA ainda não foi confirmado.

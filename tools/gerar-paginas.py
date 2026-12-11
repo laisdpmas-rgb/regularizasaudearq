@@ -375,9 +375,13 @@ def slug(t):
 
 def wa_url(msg): return f'https://wa.me/{WA}?text=' + quote(msg, safe='')
 
+# Tipo de serviço de cada página, para o evento whatsapp_<serviço> (igual à home). LTA fica 'geral': escopo comercial não confirmado.
+SERVICO = {'pba': 'pba', 'mg': 'pba', 'odonto': 'pba', 'estetica': 'pba', 'pba-odonto': 'pba',
+           'arquitetos': 'arquiteto', 'lp-exigencia': 'exigencia', 'lta-sp': 'geral'}
+
 def wa_link(cls, label, pg, loc):
     return (f'<a class="{cls} whatsapp-link" href="{wa_url(pg["msg"])}" data-message="{escape(pg["msg"])}" '
-            f'data-track="{pg["track"]}" data-cta-location="{loc}" target="_blank" rel="noopener noreferrer">{label}</a>')
+            f'data-track="{pg["track"]}" data-cta-location="{loc}" data-service-type="{SERVICO[pg["id"]]}" target="_blank" rel="noopener noreferrer">{label}</a>')
 
 HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">{short}</a></nav>{cta}</div></header>'''
 
@@ -411,7 +415,8 @@ LP_SCRIPT = r'''<script>
     var d = new FormData(f), msg = [%ABRE%, '', 'Cidade/UF: ' + d.get('cidade').trim() + '/' + d.get('uf')];
     %SELS%.forEach(function (x) { msg.push(x[1] + ': ' + d.get(x[0])); });
     msg.push('Ref: ' + %REF%);
-    window.rsTrack('click_whatsapp', { cta_location: 'formulario' });
+    window.rsTrack('click_whatsapp', { cta_location: 'formulario', service_type: '%SVC%' });
+    if ('%SVC%' !== 'geral') window.rsTrack('whatsapp_%SVC%', { cta_location: 'formulario', service_type: '%SVC%' });
     window.rsTrack('%TRACK%', { cta_location: 'formulario' });
     window.rsAbrirWa(msg.join('\n'), st);
   });
@@ -421,7 +426,7 @@ LP_SCRIPT = r'''<script>
 def lp_selects(pg): return pg.get('form_selects', [('situacao', 'Situação', SITUACOES)])
 def lp_script(pg):
     js = lambda v: json.dumps(v, ensure_ascii=False)
-    return (LP_SCRIPT.replace('%TRACK%', pg['track']).replace('%ABRE%', js(pg['form_abre'])).replace('%REF%', js(pg['form_ref']))
+    return (LP_SCRIPT.replace('%SVC%', SERVICO[pg['id']]).replace('%TRACK%', pg['track']).replace('%ABRE%', js(pg['form_abre'])).replace('%REF%', js(pg['form_ref']))
             .replace('%SELS%', js([[i, l] for i, l, _ in lp_selects(pg)])))
 
 def lp_form(pg):

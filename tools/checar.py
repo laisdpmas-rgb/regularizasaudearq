@@ -18,4 +18,15 @@ for f in paginas:
     for i in {i for i in ids if ids.count(i) > 1}: erros.append(f'{f}: id repetido "{i}"')
 for u in re.findall(r'<loc>https://regularizasaudearq\.com\.br(/[^<]*)</loc>', open('sitemap.xml').read()):
     if not os.path.exists(u.lstrip('/') + ('index.html' if u.endswith('/') else '')): erros.append(f'sitemap: {u} sem arquivo')
+# Links, imagens e srcset locais precisam existir; perguntas do FAQ visível e do JSON-LD precisam ser as mesmas.
+for f in paginas + ['404.html']:
+    s = open(f, encoding='utf-8').read()
+    caminhos = re.findall(r'(?:href|src)="(/[^"#?]*)', s) + [x.split()[0] for g in re.findall(r'srcset="([^"]*)"', s) for x in g.split(',') if x.strip().startswith('/')]
+    for u in set(caminhos):
+        c = u.lstrip('/')
+        if c and not any(os.path.exists(c + x) for x in ('', 'index.html', '/index.html')): erros.append(f'{f}: caminho {u} não existe')
+s = open('index.html', encoding='utf-8').read()
+visivel = re.findall(r'<summary>(.*?)</summary>', s)
+ld = [q['name'] for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S) for n in json.loads(j).get('@graph', []) if n.get('@type') == 'FAQPage' for q in n['mainEntity']]
+if visivel != ld: erros.append('index.html: perguntas do FAQ visível diferem do JSON-LD')
 print('\n'.join(erros) or 'ok'); sys.exit(1 if erros else 0)
