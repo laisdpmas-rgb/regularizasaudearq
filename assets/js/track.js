@@ -59,7 +59,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.whatsapp-link'); if (!a) return;
     var loc = a.getAttribute('data-cta-location') || '', label = (a.textContent || '').trim().slice(0, 60); // cta_label: permite comparar "Orçamento" x "Diagnóstico" no GA4
-    track('click_whatsapp', { cta_location: loc, cta_label: label });
+    var svc = a.getAttribute('data-service-type') || '', sp = svc ? { cta_location: loc, cta_label: label, service_type: svc } : { cta_location: loc, cta_label: label };
+    track('click_whatsapp', sp); // evento genérico (já usado como conversão no GA4)
+    // Evento por serviço, para segmentar PBA x diagnóstico x exigência x parceria. Sem texto da mensagem nem dados pessoais.
+    if (svc && svc !== 'geral') track('whatsapp_' + svc, sp);
     var t = a.getAttribute('data-track'); if (t) track(t, { cta_location: loc, cta_label: label });
   });
 

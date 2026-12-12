@@ -226,7 +226,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-col
 .legal small{color:var(--rs-mid)}
 
 /* 6 — RESPONSIVO -------------------------------------------------------- */
-@media(max-width:1180px){.brand-by{display:none}}
+@media(max-width:1340px){.brand-by{display:none}}
 @media(max-width:900px){
   .navlinks{gap:15px}.navlinks a{font-size:.875rem}.nav .btn{padding:11px 13px}
   .hero-grid{gap:40px}
@@ -505,3 +505,41 @@ p,li,summary{text-wrap:pretty}
 .hero-index .sit b{display:block;font-size:1.2rem;font-weight:500;color:var(--rs-ink);letter-spacing:-.015em}
 a.problem{display:block;color:inherit;text-decoration:none}
 .problem-go{display:inline-block;margin-top:14px;font-family:var(--head);font-weight:500;font-size:.9375rem;color:var(--rs-terra-dark);text-decoration:underline;text-underline-offset:3px}
+
+/* 9 — HOME PBA (2026-12) ------------------------------------------------ */
+.hero-copy strong{font-weight:600;color:var(--rs-ink)}
+.hero-sub{font-size:1.125rem;max-width:56ch;color:var(--rs-mid);margin:0}
+.hero .micro-note{margin:0}
+.hero-id{margin:0;font-family:var(--head);font-weight:500;font-size:1.25rem;color:var(--rs-ink)}
+.hero-side .hero-cred{margin:0}
+.hero-facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rs-stone)}
+.hero-facts li{padding:14px 0;border-bottom:1px solid var(--rs-stone);font-family:var(--head);font-weight:500;color:var(--rs-ink);line-height:1.35}
+.kicker{font-family:var(--head);font-size:.875rem;letter-spacing:.04em;color:var(--rs-terra-dark);margin:0 0 12px}
+.kicker-light{font-family:var(--head);font-size:.875rem;letter-spacing:.04em;color:var(--rs-stone);margin:0 0 12px}
+.problem-list-4{grid-template-columns:repeat(4,1fr);margin-top:36px}
+.problem-title{font-size:1.125rem;line-height:1.35;margin:14px 0 0}
+.problem-list-4 .problem{display:flex;flex-direction:column;min-height:0}
+.problem-list-4 .problem-go{margin-top:auto;padding-top:14px;min-height:44px}
+.list-title{font-family:var(--head);font-weight:500;font-size:1.125rem;color:var(--rs-ink);margin:40px 0 14px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.checklist li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--rs-stone);color:var(--rs-graphite)}
+.checklist li:before{content:'';position:absolute;left:2px;top:1.15em;width:10px;height:6px;border-left:2px solid var(--rs-terra-dark);border-bottom:2px solid var(--rs-terra-dark);transform:rotate(-45deg)}
+.checklist-1{grid-template-columns:1fr}
+.callout{margin-top:28px;padding:18px 22px;background:var(--rs-sand);border-left:4px solid var(--rs-terra);max-width:78ch}
+.callout p{margin:0 0 .6em;color:var(--rs-ink)}.callout p:last-child{margin:0}
+.section-cta{margin-top:30px}
+.diag-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.partner-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.partner-actions .btn{margin-top:0}
+.btn-outline-light{border-color:var(--rs-paper);color:var(--rs-paper);background:transparent}
+.btn-outline-light:hover{background:var(--rs-paper-tint)}
+.id-line{font-family:var(--head);font-size:.9375rem;color:var(--rs-ink)!important}
+@media(max-width:1000px){.problem-list-4{grid-template-columns:1fr 1fr}.checklist{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.diag-grid{grid-template-columns:1fr;gap:28px}.checklist{grid-template-columns:1fr}.hero-side{gap:18px}}
+@media(max-width:560px){.problem-list-4{grid-template-columns:1fr}}
+
+/* 10 — Entrada suave ao rolar (restaurada; sem JS ou com "reduzir movimento" o conteúdo aparece direto) */
+.js-reveal .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.js-reveal .reveal.in{opacity:1;transform:none}
+.js-reveal .problem.reveal.in:hover{transform:translateY(-3px);transition-delay:0ms;transition-duration:.5s}
+@media(prefers-reduced-motion:reduce){.js-reveal .reveal{opacity:1;transform:none}}
