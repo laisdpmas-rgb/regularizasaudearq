@@ -520,3 +520,9 @@ a.problem{display:block;color:inherit;text-decoration:none}
 .lp-cards-note{margin:18px 0 0;color:var(--rs-mid);max-width:62ch}
 @media(max-width:560px){.lp-cards{grid-template-columns:1fr}.lp-cards .problem{min-height:0}}
 @media(min-width:721px){.consent{right:auto;max-width:560px}.page-hero.lp-hero h1{max-width:20ch}}
+.segment-inner a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.segment-inner a b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rs-stone)}
+.table-scroll{overflow-x:auto;margin:1em 0}
+.prose table{width:100%;border-collapse:collapse;font-size:.9375rem}
+.prose th,.prose td{border-bottom:1px solid var(--rs-stone);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.prose th{font-weight:600}
