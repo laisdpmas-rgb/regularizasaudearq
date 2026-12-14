@@ -5,3 +5,5 @@ https://www.regularizasaudearq.com.br/* https://regularizasaudearq.com.br/:splat
 /skills-lock.json /404.html 404!
 /.agents/* /404.html 404!
 /.claude/* /404.html 404!
+/assets/img/originais/* /404.html 404!
+/docs/* /404.html 404!
