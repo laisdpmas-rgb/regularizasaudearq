@@ -20,7 +20,8 @@ AUTOR = ('Laís Abreu é arquiteta e urbanista, com pós-graduação lato sensu 
 
 # Fontes oficiais efetivamente lidas (rótulo, URL)
 F_MG = ('Governo de Minas Gerais: Solicitar avaliação de projeto arquitetônico', 'https://www.mg.gov.br/servico/solicitar-avaliacao-de-projeto-arquitetonico')
-F_1002 = ('Anvisa: Perguntas & Respostas sobre a RDC 1002/2025 (1ª edição, 2026)', 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/temas-em-destaque/PR__1002_2025_versao1_2026.pdf')
+F_1002 = ('Anvisa: Perguntas & Respostas sobre a RDC 1002/2025 (2ª edição, 20/07/2026)', 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/temas-em-destaque/PR__1002_2025_versao1_2026.pdf')
+F_RDC1002 = ('RDC Anvisa 1.002, de 15/12/2025 (DOU 16/12/2025), texto na LegisWeb', 'https://www.legisweb.com.br/legislacao/?id=487860')
 F_NT160 = ('Anvisa: Nota Técnica 160/2024 (cita a RDC 50/2002 e a RDC 51/2011 na avaliação de PBA)', 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/novo-pac-saude/notas-tecnicas/nota-tecnica-160-2024')
 F_CVS1 = ('Portaria CVS 1, de 9/1/2019 (Diário Oficial do Estado de SP, 31/01/2019)', 'https://ses.sp.bvs.br/wp-content/uploads/2021/09/E_PT-CVS-1_090119.pdf')
 F_SP = ('Prefeitura de São Paulo: Laudo Técnico de Avaliação e DCFF', 'https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/praca_de_atendimento/302055')
@@ -28,6 +29,7 @@ F_EST = ('Anvisa: Decisão nº 1, de 23/09/2026 (suspensão temporária da Nota 
 
 def p(t): return f'<p>{t}</p>'
 def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+def table(head, rows): return '<div class="table-scroll"><table><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>'
 def ol(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
 
 ATUACAO = ul([
@@ -188,13 +190,13 @@ dict(
   ('Quais aspectos técnicos merecem atenção em uma clínica odontológica?',
    p('Cada consultório tem uma realidade própria. Em geral, o projeto deve considerar:')
    + ul(['<strong>Processamento de produtos para saúde:</strong> onde e como os instrumentais são limpos, desinfetados ou esterilizados, e o fluxo unidirecional entre área suja e área limpa;', '<strong>Fluxos</strong> de pacientes, profissionais, materiais e resíduos;', '<strong>Ambiente de assistência</strong> e equipamentos, conforme a classe do consultório;', '<strong>Radiologia</strong>, quando houver equipamento de raio-X, com requisitos próprios de proteção radiológica;', '<strong>Acessibilidade</strong> e sanitários;', '<strong>Instalações e acabamentos</strong> adequados à limpeza.'])
-   + p('Os ambientes e a estrutura mudam conforme a classe do consultório e os procedimentos. <strong>Não há um conjunto de ambientes obrigatório igual para todos</strong> e este site não publica metragens mínimas: elas dependem da norma que vale para o seu caso e da orientação do órgão local.')),
+   + p('Os ambientes e a estrutura mudam conforme a classe do consultório e os procedimentos. <strong>Não há um conjunto de ambientes obrigatório igual para todos.</strong> As áreas mínimas que a RDC 1002/2025 fixa estão resumidas em <a href="/rdc-1002-2025-consultorio-odontologico/">RDC 1002/2025: o que muda na estrutura do consultório</a>. A Vigilância do seu município pode pedir mais.')),
   ('Processamento de materiais: a “CME odontológica”',
    p('Muitos profissionais chamam a área de limpeza e esterilização de “CME”. A Anvisa esclarece que a nomenclatura CME (Centro de Material e Esterilização) não se aplica à realidade ambulatorial dos serviços odontológicos: a RDC 1002/2025 fala em ambientes de processamento de produtos para saúde.')
    + p('A norma prevê três alternativas de estrutura: bancada setorizada exclusiva dentro da área de assistência, sala única e exclusiva para processamento, ou duas salas (suja e limpa). Consultórios coletivos e centros cirúrgicos odontológicos não podem usar a bancada setorizada. O serviço também pode terceirizar o processamento com empresa regularizada junto à autoridade sanitária, e nesse caso o protocolo precisa estar documentado.')
    + p('Na elaboração do projeto, eu verifico qual alternativa é viável no seu imóvel e como demonstrá-la nas plantas e no memorial.'), 'cta'),
   ('Quais documentos são necessários?',
-   p('Varia conforme o órgão sanitário local. Em geral, o processo pode reunir o projeto arquitetônico, o memorial descritivo e de atividades, o RRT (registro de responsabilidade técnica no CAU) ou a ART (o equivalente no CREA) do autor do projeto e os formulários do município ou do estado. Para consultórios já licenciados, a Anvisa informa que os serviços devem se adequar à RDC 1002/2025 no prazo de 360 dias contado da publicação da norma, inclusive quanto à estrutura física, salvo impossibilidades técnicas analisadas caso a caso. Confirme a data com a sua Vigilância Sanitária.')),
+   p('Varia conforme o órgão sanitário local. Em geral, o processo pode reunir o projeto arquitetônico, o memorial descritivo e de atividades, o RRT (registro de responsabilidade técnica no CAU) ou a ART (o equivalente no CREA) do autor do projeto e os formulários do município ou do estado. Para consultórios já licenciados, a Anvisa informa que os serviços devem se adequar à RDC 1002/2025 no prazo de 360 dias contado da publicação da norma, inclusive quanto à estrutura física, salvo impossibilidades técnicas analisadas caso a caso. Esse prazo terminou em dezembro de 2026 (art. 182).')),
  ],
  faq=[
   ('Consultório odontológico com uma cadeira precisa de projeto?', 'A resposta vem da Vigilância Sanitária local. A RDC 1002/2025 se aplica a todo serviço que presta assistência odontológica, mas a exigência de apresentar projeto e o seu formato dependem do enquadramento e do órgão responsável. O diagnóstico indica o que vale para o seu caso.'),
@@ -203,8 +205,66 @@ dict(
   ('Quais cuidados devem ser observados na sala de raio-X?', 'Se houver equipamento de raio-X, existem requisitos específicos de proteção radiológica, que dependem do equipamento e das normas vigentes, e devem ser confirmados com um profissional da área e com a Vigilância Sanitária. No projeto, a sala é prevista como ambiente próprio com localização e fluxos compatíveis.'),
   ('Posso reformar meu consultório sem apresentar novo projeto?', 'Nem sempre é preciso um novo projeto. A Anvisa observa que a Vigilância Sanitária local pode dispensar a avaliação de um novo projeto, principalmente em adequações pequenas e de baixo risco sanitário, avaliadas caso a caso. Reformas que mudem fluxos, ambientes ou o tipo de atendimento costumam exigir avaliação.'),
  ],
- related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
- sources=[F_1002, F_NT160],
+ related=[('RDC 1002/2025: o que muda na estrutura do consultório', '/rdc-1002-2025-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
+ sources=[F_RDC1002, F_1002, F_NT160],
+),
+# ------------------------------------------------------------------ RDC 1002/2025 (guia indexável). Artigos conferidos no texto da norma em 14/12/2026.
+dict(
+ id='rdc1002', slug='rdc-1002-2025-consultorio-odontologico', track='click_cta_rdc1002', crumb='RDC 1002/2025',
+ title='RDC 1002/2025: estrutura do consultório odontológico | Regulariza Saúde',
+ desc='Áreas mínimas, processamento de instrumentais, sanitários, raio-X e quando a RDC 1002/2025 da Anvisa exige projeto (PBA) do consultório odontológico. Artigo por artigo.',
+ h1='RDC 1002/2025: o que muda na estrutura do consultório odontológico',
+ nugget='A RDC 1002/2025, da Anvisa, foi publicada em 16/12/2025 e vale para todo serviço que presta assistência odontológica. Ela fixa medidas mínimas para a estrutura física e exige Projeto Básico de Arquitetura (PBA), o projeto que a Vigilância Sanitária analisa, aprovado para abrir, reformar, ampliar ou mudar de endereço. Abaixo, o que a norma diz sobre a estrutura, com o número de cada artigo.',
+ cta1='Enviar a planta pelo WhatsApp', cta_short='Enviar planta', cta_mid='Mande a planta e a cidade, e eu explico como funciona a análise do seu consultório', cta_mid_btn='Enviar a planta pelo WhatsApp', cta_end='Enviar a planta pelo WhatsApp',
+ msg='Olá! Vim pelo site do Regulariza Saúde, pela página da RDC 1002/2025. Tenho um consultório odontológico e quero enviar a planta.\n\nCidade/UF: ',
+ service='Projeto do consultório odontológico conforme a RDC 1002/2025',
+ service_desc='Análise da planta e elaboração do Projeto Básico de Arquitetura (PBA) de consultórios e clínicas odontológicas conforme a RDC 1002/2025 e as regras da Vigilância Sanitária local.',
+ sections=[
+  ('Quando a norma exige projeto (PBA)',
+   p('O PBA aprovado é obrigatório para todo serviço odontológico, incluindo estabelecimento novo, ampliação, reforma e mudança de endereço ou de atividade licenciada. A análise segue a RDC 51/2011 (art. 13).')
+   + p('O consultório que não estava regularizado na Vigilância quando a norma saiu é tratado como estabelecimento novo, não importa há quanto tempo funciona (art. 13, parágrafo único). O que a RDC 1002 não trata, como instalações e fluxos não previstos nela, segue a RDC 50/2002 (art. 23).')
+   + p('Em adequações pequenas e de baixo risco, a Vigilância local pode dispensar a análise de um projeto novo, caso a caso (Perguntas & Respostas da Anvisa).')),
+  ('Áreas mínimas dos ambientes de atendimento',
+   table(['Ambiente', 'Área mínima', 'Dimensão mínima'], [
+     ['Atendimento sem anestesia (art. 14, I)', '7,5 m²', 'não fixada'],
+     ['Consultório individual classe I, com ou sem sedação inalatória (art. 14, II e III)', '9 m²', '2,20 m'],
+     ['Consultório individual classe II, com sedação endovenosa (art. 14, IV)', '12 m²; a recuperação pode ser na própria cadeira (§4º)', '3,00 m'],
+     ['Consultório coletivo, por equipo (art. 14, V)', '9,0 m² por box', '2,50 m'],
+     ['Sala de cirurgia do centro cirúrgico odontológico (art. 24, III)', '20,0 m²', '3,45 m, com pé-direito útil de 2,7 m']])
+   + p('Todos pedem lavatório só para as mãos, com torneira que não exige contato das mãos, e bancada de apoio. Os consultórios pedem também ar comprimido, água fria e compressor com filtro, instalado em local arejado. No coletivo, as cadeiras são separadas por divisórias de no mínimo 2,0 m de altura (art. 14).')),
+  ('Processamento dos instrumentais',
+   p('A limpeza e a esterilização podem ficar em uma de três estruturas (art. 25):')
+   + table(['Estrutura', 'O que a norma pede'], [
+     ['Bancada exclusiva, dentro do consultório', 'Área suja e área limpa separadas por barreira de no mínimo 50 cm de altura. Cuba com 30 cm livres em pelo menos um lado. Área limpa com bancada de pelo menos 1,00 m. Não vale para consultório coletivo nem centro cirúrgico (art. 26).'],
+     ['Sala única e exclusiva', '0,50 m² por equipamento odontológico, com no mínimo 4,80 m², dimensão mínima de 1,30 m e climatização.'],
+     ['Duas salas', 'Uma de recepção e limpeza e outra de preparo e esterilização, cada uma com no mínimo 4,80 m².']])
+   + ul(['O lavatório de mãos não pode ser usado em nenhuma etapa do processamento (art. 25, §2º).',
+         'O fluxo vai sempre da área suja para a limpa (art. 29, parágrafo único).',
+         'Quem terceiriza a esterilização com serviço licenciado ainda precisa de bancada exclusiva para a limpeza prévia, com cuba e 30 cm livres em um lado (art. 32).',
+         'Quem faz desinfecção química por imersão precisa de sala exclusiva para isso (art. 33).']), 'cta'),
+  ('Recepção, sanitários e acabamentos',
+   ul(['Recepção e espera, sanitário e depósito de material de limpeza (DML) em ambientes separados (art. 17).',
+       'Consultório individual classe I que não funciona como clínica pode juntar sanitário e DML, com armário com chave para os produtos de limpeza e ponto de água baixo (art. 17, parágrafo único).',
+       'Clínica com até 2 consultórios: um sanitário adaptado para pessoa com deficiência, conforme a NBR 9050, basta (art. 18). Com 3 ou mais: sanitários separados para pacientes e funcionários, com pelo menos um acessível (art. 19).',
+       'Em prédio de vários andares, o sanitário acessível fica dentro da clínica ou no mesmo andar (art. 21).',
+       'Piso, paredes, teto e bancadas das áreas de atendimento lisos, impermeáveis e laváveis. Instalações embutidas ou em canaletas (art. 22).'])),
+  ('Raio-X no consultório',
+   ul(['O raio-X intraoral fixo pode ficar no próprio consultório individual se quem opera puder ficar a pelo menos 2,0 m do cabeçote e do paciente. A distância é dispensada se o disparador ficar fora da sala ou se o levantamento radiométrico permitir (art. 15).',
+       'Um equipamento fixo de raio-X por consultório individual, e nenhum em sala com mais de um equipo (art. 15, §4º e §5º).',
+       'Quem tem só raio-X intraoral, em consultório individual ou centro cirúrgico odontológico, não precisa aprovar projeto de blindagem (art. 16).'])),
+  ('Prazo de adequação',
+   p('A norma deu 360 dias, contados da publicação em 16/12/2025, para as adequações (art. 182). Esse prazo terminou em dezembro de 2026. Estabelecimentos novos e os que vão reabrir precisam atender à norma por completo (art. 182, §1º).')
+   + p('A Anvisa informa que os serviços já licenciados também devem se adequar, inclusive na estrutura física, e que impossibilidades técnicas são analisadas caso a caso pela Vigilância (Perguntas & Respostas, itens 3.2.1 e 3.3.13). Descumprir a norma é infração sanitária (art. 185).')),
+ ],
+ faq=[
+  ('A RDC 1002/2025 substitui a RDC 50/2002 no consultório?', 'Não por completo. O que a RDC 1002 não trata segue a RDC 50/2002 (art. 23), e a análise do projeto segue a RDC 51/2011 (art. 13).'),
+  ('Meu consultório tem menos de 9 m². Preciso mudar?', 'O consultório individual classe I precisa de pelo menos 9 m² e 2,20 m de dimensão mínima (art. 14). Se a mudança for inviável no imóvel, a Vigilância analisa o caso. O diagnóstico mostra o que dá para ajustar.'),
+  ('Posso esterilizar dentro do consultório?', 'Pode, em bancada exclusiva com área suja e limpa separadas por barreira de 50 cm (art. 25, I). Consultório coletivo e centro cirúrgico odontológico não podem usar essa opção (art. 26).'),
+  ('Terceirizo a esterilização. Ainda preciso de bancada?', 'Precisa de bancada exclusiva para a limpeza prévia, com cuba e 30 cm livres em pelo menos um lado (art. 32, parágrafo único).'),
+  ('Funciono há anos sem licença. A norma vale para mim?', 'Vale. O consultório que não estava regularizado quando a norma saiu é tratado como estabelecimento novo (art. 13, parágrafo único) e precisa atender à norma por completo (art. 182, §1º).'),
+ ],
+ related=[('Projeto para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
+ sources=[F_RDC1002, F_1002],
 ),
 # ------------------------------------------------------------------ ESTÉTICA
 dict(
@@ -286,41 +346,84 @@ dict(
  sources=[F_NT160, F_1002],
 ),
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
+# Pendências da Laís (ficam fora do texto publicado até ela confirmar). `python3 tools/checar.py` lista todas.
+# CONFIRMAR: nome exato do curso no certificado (hoje: Pós-graduação em Arquitetura Hospitalar, Faculdade Israelita de Ciências da Saúde Albert Einstein, 2022).
+# CONFIRMAR: primeira conversa é sem custo? Hoje a página diz só "sem compromisso".
+# CONFIRMAR: diagnóstico é descontado do PBA? Em que condição? Se sim, dizer no bloco "O que está incluído" e no FAQ "Quanto custa" e voltar a pergunta do desconto ao FAQ da home (index.html).
+# CONFIRMAR: publicar valor do diagnóstico (fixo ou "a partir de")?
+# CONFIRMAR: tempo de resposta no WhatsApp e quem responde (passo 1 de "Como funciona").
+# CONFIRMAR: prazo típico do PBA, forma de pagamento e contrato (FAQ "Quanto custa").
+# CONFIRMAR: resposta do FAQ "Vou precisar fechar o consultório?".
+# CONFIRMAR: planta anonimizada e autorização. Só então criar o bloco "Como é um PBA que eu entrego" e a imagem do hero. Nunca usar planta fictícia.
+# CONFIRMAR: CTA final mais forte ("digo se o seu caso precisa de projeto novo, de ajustes ou só de documentação, e quanto custa o próximo passo"), se for assim no atendimento.
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
- form=True, form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
+ form=True, form_abre='Olá! Quero enviar a planta do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
+ form_h2='Enviar a planta', form_btn='Enviar a planta pelo WhatsApp', cta_short='Enviar planta',
+ form_selects=[('situacao', 'Situação', ['Vou abrir o consultório', 'Vou reformar, ampliar ou mudar de endereço', 'Já tenho licença, de antes da RDC 1002', 'Nunca regularizei', 'Recebi exigência da Vigilância Sanitária']),
+               ('planta', 'Tem a planta?', ['Sim', 'Não'])],
+ form_hint='A primeira conversa é sem compromisso. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar.',
+ hero_micro='A primeira conversa é sem compromisso. O valor vem por escrito, antes de começar.',
+ # Título e subtítulo por grupo de anúncio (utm_content na URL final do Google Ads). Sem o parâmetro, vale o h1/nugget padrão.
+ hero_var={
+  'rdc1002': ('Seu consultório já está adequado à RDC 1002/2025?',
+              'A RDC 1002/2025, da Anvisa, mudou o que a Vigilância Sanitária confere na estrutura do consultório, como a barreira de 50 cm entre área suja e limpa e as áreas mínimas. Eu analiso a sua planta, aponto o que precisa mudar e elaboro o Projeto Básico de Arquitetura (PBA) para a Vigilância.'),
+  'abrir': ('Vai abrir, reformar ou mudar o consultório de endereço? A RDC 1002/2025 exige projeto (PBA).',
+            'O Projeto Básico de Arquitetura (PBA) é o projeto que a Vigilância Sanitária analisa. Vale revisar a planta antes de assinar o aluguel ou começar a obra. Eu analiso a planta, aponto o que precisa mudar, elaboro o projeto, o memorial e o RRT, e organizo o protocolo.'),
+ },
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
- final_h2='Envie a planta e saiba o que muda no seu consultório.',
- final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
- title='PBA para consultório odontológico, RDC 1002/2025 | Regulariza Saúde',
- desc='Eu elaboro o PBA a partir do projeto da sua clínica odontológica, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária.',
- h1='PBA para consultório odontológico, com base na RDC 1002/2025',
- nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar, elaboro o PBA e organizo o protocolo.',
- micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
- msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
- service='PBA para consultórios e clínicas odontológicas',
- service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
+ final_h2='Mande a planta e saiba o que muda no seu consultório.',
+ final_p='Diga a cidade e a situação. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
+ title='Projeto do consultório odontológico para a Vigilância Sanitária, RDC 1002/2025 | Regulariza Saúde',
+ desc='Para abrir, reformar, ampliar ou mudar o consultório de endereço, a RDC 1002/2025 exige PBA aprovado. Eu analiso a planta, elaboro o projeto, o memorial e o RRT e organizo o protocolo.',
+ h1='Projeto do consultório odontológico para a Vigilância Sanitária, já pela RDC 1002/2025',
+ nugget='Para abrir, reformar, ampliar ou mudar o consultório de endereço, a RDC 1002/2025 da Anvisa exige Projeto Básico de Arquitetura (PBA) aprovado pela Vigilância Sanitária. Eu analiso a planta, aponto o que precisa mudar, elaboro o projeto, o memorial e o RRT, e organizo o protocolo.',
+ cta1='Enviar a planta pelo WhatsApp', cta_mid='Mande a planta para conferir esses pontos', cta_mid_btn='Enviar a planta pelo WhatsApp', cta_end='Enviar a planta pelo WhatsApp',
+ msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório odontológico e quero enviar a planta.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
+ service='Projeto Básico de Arquitetura (PBA) para consultórios e clínicas odontológicas',
+ service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) de consultórios e clínicas odontológicas conforme a RDC 1002/2025, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
+ cards=('A RDC 1002/2025 vale para o seu consultório?', [
+   ('Vai abrir o consultório', 'O PBA aprovado pela Vigilância é exigido antes de começar a atender (art. 13). Vale revisar a planta antes de assinar o aluguel ou começar a obra.', 'Vou abrir um consultório odontológico.'),
+   ('Vai reformar, ampliar ou mudar de endereço', 'A norma também exige PBA nesses casos (art. 13). Vale conferir o projeto antes da obra.', 'Vou reformar, ampliar ou mudar o consultório de endereço.'),
+   ('Já é licenciado, de antes da norma', 'A Anvisa informa que os serviços já licenciados devem se adequar, inclusive na estrutura física, no prazo de 360 dias contados da publicação da norma, em 16/12/2025 (Perguntas & Respostas, itens 3.2.1 e 3.3.13). Esse prazo terminou em dezembro de 2026 (art. 182). Para ajustes pequenos e de baixo risco, a Vigilância local pode dispensar um PBA novo, caso a caso.', 'Meu consultório já tem licença, de antes da RDC 1002.'),
+   ('Nunca regularizou', 'Pela norma, o serviço não regularizado é tratado como estabelecimento novo, independentemente de há quanto tempo funciona (art. 13, parágrafo único).', 'Meu consultório nunca foi regularizado.'),
+  ], 'Cada Vigilância municipal ou estadual aplica a norma com regras próprias. Eu confiro a da sua cidade.'),
  sections=[
-  ('Por que fazer o diagnóstico antes', p('Muita clínica descobre o que faltava só quando a Vigilância pede ajustes. Com o diagnóstico feito antes, você sabe o que mudar e em que ordem, e corre menos risco de refazer a obra depois.')),
-  ('O que eu faço pela sua clínica', ATUACAO + FORA),
-  ('O que o projeto de uma clínica odontológica costuma tratar',
-   p('Cada consultório é diferente, mas em geral o projeto passa por:')
-   + ul(['<strong>Processamento de produtos para saúde:</strong> onde e como os instrumentais são limpos, desinfetados ou esterilizados, e o fluxo entre área suja e área limpa;', '<strong>Fluxos</strong> de pacientes, profissionais, materiais e resíduos;', '<strong>Ambiente de assistência</strong> e equipamentos, conforme a classe do consultório;', '<strong>Radiologia</strong>, quando houver raio-X;', '<strong>Acessibilidade</strong> e sanitários;', '<strong>Instalações e acabamentos</strong> adequados à limpeza.'])
-   + p('Não existe uma lista de ambientes igual para todos: ela depende da classe do consultório, dos procedimentos e das regras da Vigilância da sua cidade. Eu confiro isso no diagnóstico.'), 'cta'),
-  ('Como funciona',
-   ol(['Você me conta a cidade, o tipo de consultório e envia o projeto que já tem.', 'Eu faço o diagnóstico e aponto o que precisa mudar.', 'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária.'])
-   + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta. Não há garantia de aprovação nem de prazo, porque a análise e a decisão são do órgão.')),
+  ('O que a RDC 1002/2025 pede na estrutura do consultório',
+   ul(['<strong>Processamento dos instrumentais:</strong> bancada exclusiva com área suja e área limpa separadas por barreira de no mínimo 50 cm de altura; ou sala exclusiva com no mínimo 4,80 m²; ou duas salas (art. 25). A cuba precisa de 30 cm livres em pelo menos um lado, e a área limpa, de bancada com pelo menos 1 m.',
+       '<strong>Lavatório de mãos:</strong> não pode ser usado em nenhuma etapa do processamento (art. 25, §2º).',
+       '<strong>Fluxo:</strong> sempre da área suja para a limpa (art. 29).',
+       '<strong>Consultório classe I:</strong> pelo menos 9 m² e 2,20 m de dimensão mínima (art. 14).',
+       '<strong>Acessibilidade e sanitário:</strong> já eram obrigatórios; a norma definiu o número de sanitários conforme a classificação do serviço (Perguntas & Respostas, item 3.2.7).'])
+   + p('Essa é uma parte da norma. O diagnóstico confere a sua planta contra ela e contra a regra da Vigilância da sua cidade.'), 'cta'),
+  ('O que está incluído',
+   ul(['<strong>Diagnóstico técnico</strong>, contratado à parte, com valor combinado por escrito: leio a planta, a atividade e as regras da Vigilância da sua cidade, e digo o que precisa mudar e em que ordem.',
+       '<strong>Projeto Básico de Arquitetura (PBA):</strong> plantas com layout, fluxos, dimensões e acabamentos.',
+       '<strong>Memorial descritivo e memorial de atividades</strong>, conforme o processo.',
+       '<strong>RRT no CAU</strong> em meu nome, porque assumo a responsabilidade técnica pelo PBA.',
+       '<strong>Protocolo e acompanhamento</strong> até a primeira resposta da Vigilância. Quando o órgão exige entrega presencial, o protocolo é feito por você, com a minha orientação.'])
+   + p('<strong>Não incluído:</strong> obra, decoração, taxas públicas e a resposta às exigências da Vigilância, que é um serviço à parte, com valor combinado em proposta.')
+   + p('Eu faço o projeto e a documentação. A análise e a licença são da Vigilância Sanitária, e ninguém pode garantir aprovação.')),
+  ('Do envio da planta ao protocolo',
+   ol(['Você manda a planta e conta a cidade e a situação do consultório.', 'Diagnóstico: eu aponto o que precisa mudar.', 'Proposta por escrito, com o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e o RRT.', 'Protocolo e acompanhamento até a primeira resposta da Vigilância.'])
+   + p('São dois prazos diferentes: o meu, que fica na proposta, e o da Vigilância, que é do órgão e varia por cidade.')
+   + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta.')),
  ],
  faq=[
-  ('Já tenho o projeto da clínica. Você faz o PBA a partir dele?', 'Sim. Eu parto do projeto que você já tem e aponto o que precisa mudar. Como assumo a responsabilidade técnica pelo PBA, registro o RRT no CAU em meu nome.'),
-  ('Não tenho a planta da clínica. E agora?', 'Nesse caso o processo é outro: o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
-  ('Preciso de projeto para abrir ou reformar o consultório?', 'A Vigilância Sanitária do seu município ou estado define, conforme o enquadramento da atividade. O diagnóstico confirma se é preciso apresentar projeto e em que formato.'),
-  ('Quanto custa?', 'O valor depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
-  ('A Vigilância pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
+  ('Já tenho licença sanitária. Preciso fazer alguma coisa?', 'Precisa conferir. A Anvisa informa que os serviços já licenciados devem se adequar à RDC 1002/2025, inclusive na estrutura física, no prazo de 360 dias contados da publicação da norma, em 16/12/2025, que terminou em dezembro de 2026. O diagnóstico compara o seu consultório com a norma e com a regra da Vigilância da sua cidade.'),
+  ('Funciono há anos. Preciso de projeto novo?', 'Depende de o consultório estar regularizado. Pela RDC 1002/2025, o serviço que não está regularizado na Vigilância é tratado como estabelecimento novo, independentemente do tempo de funcionamento (art. 13, parágrafo único). Se ele já é licenciado, vale a resposta anterior.'),
+  ('Não fiz reforma. Mesmo assim preciso me adequar?', 'Sim, na estrutura física, segundo o documento de perguntas e respostas da Anvisa (itens 3.2.1 e 3.3.13). Acessibilidade e sanitário já eram obrigatórios antes, pelo Decreto 5.296/2004 (item 3.2.7).'),
+  ('Já tenho um PBA aprovado. Preciso de outro?', 'Talvez não. A estrutura precisa estar adequada, mas a Vigilância local pode dispensar um PBA novo, principalmente para ajustes pequenos e de baixo risco sanitário, caso a caso (Perguntas & Respostas, item 3.2.1). O diagnóstico mostra qual é o seu caso.'),
+  ('Posso protocolar o projeto eu mesmo?', 'O PBA precisa de responsável técnico habilitado, com RRT ou ART. Quando a Vigilância da sua cidade pede entrega presencial, o protocolo é feito por você, com a minha orientação. Quem pode protocolar varia por local.'),
+  ('E se a Vigilância pedir alterações?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
+  ('Vou precisar fechar o consultório?', 'Fazer o projeto não exige fechar. Se a adequação pedir obra, o tempo parado depende do que precisa mudar. O diagnóstico mostra o que muda e em que ordem.'),
+  ('Quanto custa?', 'O diagnóstico é contratado à parte, com valor combinado por escrito. O valor do PBA depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
+  ('Não tenho a planta. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
+  ('Você atende a minha cidade?', 'Sim. O atendimento é remoto, em todo o Brasil. O que muda de um município para outro são as regras da Vigilância local, que eu confiro no diagnóstico.'),
  ],
+ autor='Sou a Laís Abreu, arquiteta e urbanista (CAU A263615-8), com pós-graduação em Arquitetura Hospitalar pela Faculdade Israelita de Ciências da Saúde Albert Einstein (2022). Por isso leio a norma pelo fluxo dos instrumentais, pelo controle de infecção e pela rotina do consultório, não só pela metragem.',
  related=[('Guia para consultórios odontológicos', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/')],
- sources=[F_1002, F_NT160],
+ sources=[F_RDC1002, F_1002, F_NT160],
 ),
 dict(
  id='lp-exigencia', slug='exigencia-vigilancia-sanitaria', track='click_cta_exigencia', crumb='Exigência da Vigilância Sanitária', robots='noindex,follow',
@@ -375,15 +478,16 @@ def slug(t):
 
 def wa_url(msg): return f'https://wa.me/{WA}?text=' + quote(msg, safe='')
 
-def wa_link(cls, label, pg, loc):
-    return (f'<a class="{cls} whatsapp-link" href="{wa_url(pg["msg"])}" data-message="{escape(pg["msg"])}" '
+def wa_link(cls, label, pg, loc, msg=None):
+    msg = msg or pg["msg"]
+    return (f'<a class="{cls} whatsapp-link" href="{wa_url(msg)}" data-message="{escape(msg)}" '
             f'data-track="{pg["track"]}" data-cta-location="{loc}" target="_blank" rel="noopener noreferrer">{label}</a>')
 
 HEADER = '''<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu">☰ Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a><a class="btn btn-primary mobile-cta" href="#contato">{short}</a></nav>{cta}</div></header>'''
 
 HEADER_LP = '''<header class="topbar"><div class="wrap nav nav-lp"><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="" width="164" height="44"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a>{cta}</div></header>'''
 
-FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
+FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/" aria-label="Regulariza Saúde — um serviço de Laís Abreu Arquitetura, início"><img class="brand-logo" src="/assets/logo/regulariza-saude-claro.svg" alt="" width="164" height="44" loading="lazy"><span class="brand-by">Um serviço de<br>Laís Abreu Arquitetura</span></a><p>Projetos arquitetônicos para regularização sanitária de estabelecimentos de saúde. Atendimento em todo o Brasil.</p></div><nav class="footer-links" aria-label="Links do rodapé"><a href="/#servicos">Serviços</a><a href="/parceria-tecnica-para-arquitetos/">Para Arquitetos</a><a href="/#processo">Como funciona</a><a href="/#sobre">Sobre</a><a href="/#faq">Dúvidas frequentes</a></nav></div><nav class="footer-links footer-guides" aria-label="Guias"><a href="/parceria-tecnica-para-arquitetos/">Arquitetos</a><a href="/projeto-basico-de-arquitetura-pba/">Projeto Básico (PBA)</a><a href="/laudo-tecnico-de-avaliacao-lta-sao-paulo/">Laudo técnico (LTA) em São Paulo</a><a href="/projeto-arquitetonico-vigilancia-sanitaria-mg/">Minas Gerais</a><a href="/projeto-vigilancia-sanitaria-consultorio-odontologico/">Odontologia</a><a href="/rdc-1002-2025-consultorio-odontologico/">RDC 1002/2025</a><a href="/projeto-vigilancia-sanitaria-clinica-estetica/">Estética</a></nav><div class="footer-bottom"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span>Contato via WhatsApp, <a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 FOOTER_LP = '''<footer class="footer"><div class="wrap"><div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0"><span>© <span id="year"></span> Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, Regulariza Saúde, CAU nº A263615-8</span><span><a href="/privacidade.html">Política de Privacidade</a>, <button type="button" class="link-btn" data-cookies>Gerenciar cookies</button></span></div></div></footer>'''
 
 def jsonld(pg, url):
@@ -441,11 +545,21 @@ def lp_form(pg):
 def lp_hero(pg):
     steps = ''.join(f'<li>{x}</li>' for x in pg['steps'])
     return ('<section class="page-hero lp-hero"><div class="wrap lp-grid">'
-            f'<div class="lp-intro"><h1 class="serif">{pg["h1"]}</h1><p class="lp-lead">{pg["nugget"]}</p></div>'
-            f'{lp_form(pg)}'
+            f'<div class="lp-intro"><h1 class="serif">{pg["h1"]}</h1><p class="lp-lead">{pg["nugget"]}</p>'
+            + wa_link('btn btn-accent lp-hero-cta', pg['cta1'], pg, 'topo') + (f'<p class="lp-hero-micro">{pg["hero_micro"]}</p>' if pg.get('hero_micro') else '') + '</div>'
+            + (f'<script>(function(){{var v={json.dumps(pg["hero_var"], ensure_ascii=False)}[new URLSearchParams(location.search).get("utm_content")];if(!v)return;var i=document.currentScript.previousElementSibling;i.querySelector("h1").textContent=v[0];i.querySelector(".lp-lead").textContent=v[1];}})();</script>' if pg.get('hero_var') else '')
+            + f'{lp_form(pg)}'
             '<div class="lp-proof"><div class="lp-cred"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu" width="76" height="76">'
-            '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU A263615-8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
+            '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU A263615&#8209;8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
             f'<ol class="lp-steps">{steps}</ol></div></div></section>')
+
+# Cartões "vale para o seu caso?": cada um abre o WhatsApp com a situação escrita.
+def lp_cards(pg):
+    if not pg.get('cards'): return ''
+    h2, items, nota = pg['cards']
+    cards = ''.join(wa_link('problem', f'<p>{t}</p><p class="problem-note">{d}</p><span class="problem-go">Falar sobre o meu caso</span>', pg, 'situacao', f"Olá! Vim pelo site do Regulariza Saúde. {m} Quero enviar a planta.\nRef: {pg['form_ref']}\n\nCidade/UF: ")
+                    for t, d, m in items)
+    return f'<section class="section prose-section"><div class="wrap"><h2 class="serif" id="{slug(h2)}">{h2}</h2><div class="problem-list lp-cards">{cards}</div><p class="lp-cards-note">{nota}</p></div></section>'
 
 def render(pg):
     url = f'{SITE}/{pg["slug"]}/'
@@ -495,9 +609,9 @@ def render(pg):
 <p class="micro-note">{pg.get("micro", "Atendimento em todo o Brasil.")}</p>
 </div></section>'''}
 <div class="wrap page-body{' page-body-solo' if pg.get('form') else ''}"><div class="page-main">
-{''.join(secs)}
+{lp_cards(pg)}{''.join(secs)}
 <section class="section prose-section" id="faq"><div class="wrap"><div class="prose"><h2 class="serif">Perguntas frequentes</h2><div class="faq-list">{faq}</div></div></div></section>
-<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(AUTOR)}{'' if pg.get('form') else f'<h3>Veja também</h3><ul class="related">{related}</ul>'}<h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
+<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif">Quem assina o projeto</h2>{p(pg.get('autor', AUTOR))}{'' if pg.get('form') else f'<h3>Veja também</h3><ul class="related">{related}</ul>'}<h3>Fontes oficiais consultadas</h3><ul class="sources">{sources}</ul>{p(f"Conteúdo informativo, revisado em {REVISADO}. As exigências variam conforme a atividade, o município e o estado e podem mudar: confirme sempre com a Vigilância Sanitária do seu município. Este texto não substitui a orientação do órgão sanitário nem garante aprovação, prazo ou licença.")}</div></div></section>
 </div>
 {"" if pg.get("form") else '<aside class="page-aside" aria-label="Nesta página"><div class="aside-card"><p class="aside-title">Nesta página</p><ol>' + toc + '</ol>' + wa_link("btn btn-accent", pg["cta1"] + "", pg, "lateral") + '</div></aside>'}</div>
 <section class="cta-section" id="contato"><div class="wrap cta-final"><h2 class="serif">{pg.get('final_h2', 'Converse sobre a situação do seu projeto.')}</h2><p>{pg.get('final_p', 'Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa entendo o seu cenário, sem compromisso, para indicar o melhor caminho.')}</p>{wa_link("btn btn-accent", pg["cta_end"] + "", pg, "final")}</div></section>
