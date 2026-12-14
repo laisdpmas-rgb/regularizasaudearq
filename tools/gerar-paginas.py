@@ -364,6 +364,13 @@ dict(
                ('planta', 'Tem a planta?', ['Sim', 'Não'])],
  form_hint='A primeira conversa é sem compromisso. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar.',
  hero_micro='A primeira conversa é sem compromisso. O valor vem por escrito, antes de começar.',
+ # Título e subtítulo por grupo de anúncio (utm_content na URL final do Google Ads). Sem o parâmetro, vale o h1/nugget padrão.
+ hero_var={
+  'rdc1002': ('Seu consultório já está adequado à RDC 1002/2025?',
+              'A RDC 1002/2025, da Anvisa, mudou o que a Vigilância Sanitária confere na estrutura do consultório, como a barreira de 50 cm entre área suja e limpa e as áreas mínimas. Eu analiso a sua planta, aponto o que precisa mudar e elaboro o Projeto Básico de Arquitetura (PBA) para a Vigilância.'),
+  'abrir': ('Vai abrir, reformar ou mudar o consultório de endereço? A RDC 1002/2025 exige projeto (PBA).',
+            'O Projeto Básico de Arquitetura (PBA) é o projeto que a Vigilância Sanitária analisa. Vale revisar a planta antes de assinar o aluguel ou começar a obra. Eu analiso a planta, aponto o que precisa mudar, elaboro o projeto, o memorial e o RRT, e organizo o protocolo.'),
+ },
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_h2='Mande a planta e saiba o que muda no seu consultório.',
  final_p='Diga a cidade e a situação. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
@@ -540,7 +547,8 @@ def lp_hero(pg):
     return ('<section class="page-hero lp-hero"><div class="wrap lp-grid">'
             f'<div class="lp-intro"><h1 class="serif">{pg["h1"]}</h1><p class="lp-lead">{pg["nugget"]}</p>'
             + wa_link('btn btn-accent lp-hero-cta', pg['cta1'], pg, 'topo') + (f'<p class="lp-hero-micro">{pg["hero_micro"]}</p>' if pg.get('hero_micro') else '') + '</div>'
-            f'{lp_form(pg)}'
+            + (f'<script>(function(){{var v={json.dumps(pg["hero_var"], ensure_ascii=False)}[new URLSearchParams(location.search).get("utm_content")];if(!v)return;var i=document.currentScript.previousElementSibling;i.querySelector("h1").textContent=v[0];i.querySelector(".lp-lead").textContent=v[1];}})();</script>' if pg.get('hero_var') else '')
+            + f'{lp_form(pg)}'
             '<div class="lp-proof"><div class="lp-cred"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu" width="76" height="76">'
             '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU A263615&#8209;8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
             f'<ol class="lp-steps">{steps}</ol></div></div></section>')
