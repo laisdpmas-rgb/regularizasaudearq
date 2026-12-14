@@ -18,4 +18,6 @@ for f in paginas:
     for i in {i for i in ids if ids.count(i) > 1}: erros.append(f'{f}: id repetido "{i}"')
 for u in re.findall(r'<loc>https://regularizasaudearq\.com\.br(/[^<]*)</loc>', open('sitemap.xml').read()):
     if not os.path.exists(u.lstrip('/') + ('index.html' if u.endswith('/') else '')): erros.append(f'sitemap: {u} sem arquivo')
+pend = [l.split('CONFIRMAR:', 1)[1].strip() for l in open('tools/gerar-paginas.py') if '# CONFIRMAR:' in l]
+if pend: print(f'aviso: {len(pend)} pendências a confirmar (fora do texto publicado):\n- ' + '\n- '.join(pend))
 print('\n'.join(erros) or 'ok'); sys.exit(1 if erros else 0)

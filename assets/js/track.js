@@ -47,13 +47,15 @@
     if (document.querySelector('.consent')) return;
     var b = document.createElement('div');
     b.className = 'consent'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aviso de cookies');
-    b.innerHTML = '<p>Usamos o Google Analytics para medir visitas e cliques nos botões de contato. Você aceita? <a href="/privacidade.html">Política de Privacidade</a></p>' +
+    b.innerHTML = '<p>Posso usar o Google Analytics para medir visitas e cliques? <a href="/privacidade.html">Privacidade</a></p>' +
       '<div class="consent-actions"><button type="button" class="btn btn-accent" data-c="granted">Aceitar</button><button type="button" class="btn btn-outline" data-c="denied">Recusar</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-c'); if (!v) return;
-      store(v); b.remove(); if (v === 'granted') loadGA(); else if (ga) location.reload(); // GA já carregado: recarrega sem ele
+      store(v); b.remove(); document.documentElement.style.removeProperty('--consent-h'); if (v === 'granted') loadGA(); else if (ga) location.reload(); // GA já carregado: recarrega sem ele
     });
-    document.body.insertBefore(b, document.body.firstChild); // topo: o selo do Netlify ocupa o canto inferior direito
+    document.body.insertBefore(b, document.body.firstChild);
+    // shortcut: altura medida uma vez, sem reagir a giro de tela; trocar por ResizeObserver se o aviso mudar de tamanho.
+    document.documentElement.style.setProperty('--consent-h', (b.offsetHeight + 12) + 'px');
   }
 
   document.addEventListener('click', function (e) {

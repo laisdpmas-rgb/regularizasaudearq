@@ -321,7 +321,7 @@ p,li,summary{text-wrap:pretty}
 .cta-final{max-width:760px}
 .cta-final p{color:var(--rs-mid);max-width:60ch}
 .footer-guides{margin-top:22px;padding-top:6px}
-.consent{position:fixed;left:12px;right:12px;top:12px;z-index:40;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--rs-ink);color:var(--rs-paper);box-shadow:var(--sh-float)}
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:640px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--rs-ink);color:var(--rs-paper);box-shadow:var(--sh-float)}
 .consent p{margin:0;font-size:.875rem;max-width:62ch}
 .consent a{color:var(--rs-paper);text-decoration:underline;text-underline-offset:3px}
 .consent-actions{display:flex;gap:10px}
@@ -440,7 +440,9 @@ p,li,summary{text-wrap:pretty}
 .nav>.btn-primary{background:transparent;color:var(--rs-ink);border-color:var(--rs-ink)}
 .nav>.btn-primary:hover{background:var(--rs-ink);color:var(--rs-paper);border-color:var(--rs-ink)}
 .hero-side{display:grid;gap:28px;align-content:center}
-@media(max-width:720px){.consent{top:auto;bottom:12px}body:has(.consent){padding-bottom:192px}}
+@media(max-width:720px){.consent{padding:10px 12px;gap:8px 12px}.consent .btn{padding:10px 18px}body:has(.consent){padding-bottom:var(--consent-h,0px)}}
+/* botão flutuante sobe acima do aviso de cookies (altura medida em track.js) */
+.floating-cta{bottom:calc(12px + var(--consent-h,0px))!important}
 /* Estados desabilitados */
 .btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
 .field input:disabled,.field select:disabled,.field textarea:disabled{background:var(--rs-sand);color:var(--rs-mid);cursor:not-allowed}
@@ -505,3 +507,16 @@ p,li,summary{text-wrap:pretty}
 .hero-index .sit b{display:block;font-size:1.2rem;font-weight:500;color:var(--rs-ink);letter-spacing:-.015em}
 a.problem{display:block;color:inherit;text-decoration:none}
 .problem-go{display:inline-block;margin-top:14px;font-family:var(--head);font-weight:500;font-size:.9375rem;color:var(--rs-terra-dark);text-decoration:underline;text-underline-offset:3px}
+/* página de anúncio: botão terracota no topo e, no celular, botão largo logo abaixo do texto */
+.nav-lp>.btn,.nav-lp>.btn:hover{background:var(--rs-terra);color:var(--rs-on-accent);border-color:var(--rs-terra)}
+.lp-hero-cta,.lp-hero-micro{display:none}
+@media(max-width:820px){
+  .page-hero.lp-hero h1{font-size:1.75rem;max-width:none;margin-bottom:14px}
+  .lp-lead{font-size:1.0625rem;margin-bottom:18px}
+  .lp-hero-cta{display:flex;width:100%}
+  .lp-hero-micro{display:block;margin:10px 0 0;font-size:.9375rem;color:var(--rs-mid)}
+}
+.lp-cards{margin-top:24px}.lp-cards .problem p:first-child{margin-top:0}
+.lp-cards-note{margin:18px 0 0;color:var(--rs-mid);max-width:62ch}
+@media(max-width:560px){.lp-cards{grid-template-columns:1fr}.lp-cards .problem{min-height:0}}
+@media(min-width:721px){.consent{right:auto;max-width:560px}.page-hero.lp-hero h1{max-width:20ch}}
