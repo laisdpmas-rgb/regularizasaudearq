@@ -48,7 +48,7 @@ dict(
  desc='Elaboração de PBA, Memorial Descritivo Sanitário, RRT e documentação para Vigilância Sanitária de clínicas e consultórios. Solicite uma avaliação.',
  h1='Projeto Básico de Arquitetura (PBA): o que é, quando pedem e como fazer',
  nugget='O PBA são os desenhos e o memorial descritivo que a Vigilância Sanitária pode pedir para avaliar o espaço físico da sua clínica: ambientes, fluxos e acabamentos. Se ele é exigido, e em que formato, depende da atividade, do risco e do seu município ou estado.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Quer saber o que a sua clínica precisa? Conte o seu caso', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Solicitar proposta', cta1='Solicitar proposta de PBA', cta_mid='Quer saber o que a sua clínica precisa? Conte o seu caso', cta_mid_btn='Solicitar proposta de PBA', cta_end='Solicitar proposta de PBA',
  msg='Olá! Gostaria de uma avaliação e orçamento para elaboração de Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária.\n\nCidade/UF: ',
  service='Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária',
  service_desc='Elaboração ou adequação do Projeto Básico de Arquitetura, memoriais descritivos e documentação técnica para avaliação pela Vigilância Sanitária.',
@@ -91,7 +91,7 @@ dict(
  desc='Projeto, documentação técnica e protocolo para a avaliação físico-funcional (LTA/DCFF) de estabelecimentos de saúde em São Paulo. Atendimento remoto.',
  h1='LTA em São Paulo: o que é e como preparar o projeto e a documentação',
  nugget='No Estado de São Paulo, o LTA é a decisão da Vigilância Sanitária sobre o projeto do seu imóvel. Eu faço o projeto, a documentação técnica e o protocolo do pedido. Quem emite o LTA é sempre o órgão sanitário.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Quer saber quais documentos o seu caso pede? Conte a sua situação', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Pedir orçamento', cta1='Pedir orçamento do projeto para o LTA', cta_mid='Quer saber quais documentos o seu caso pede? Conte a sua situação', cta_mid_btn='Pedir orçamento do projeto para o LTA', cta_end='Pedir orçamento do projeto para o LTA',
  msg='Olá! Preciso de orientação e orçamento para projeto, documentação e protocolo de LTA ou DCFF de um estabelecimento de saúde. Gostaria de entender os documentos e as etapas necessários.\n\nCidade/UF: ',
  service='Projeto, documentação técnica e protocolo para avaliação físico-funcional (LTA/DCFF)',
  service_desc='Elaboração do projeto arquitetônico, dos memoriais e do RRT, organização da documentação e protocolo do pedido de avaliação físico-funcional (LTA) ou de DCFF na Vigilância Sanitária, com atendimento remoto.',
@@ -137,7 +137,7 @@ dict(
  desc='Elaboração de projetos arquitetônicos e documentação para Vigilância Sanitária em Minas Gerais. Atendimento técnico para clínicas e consultórios.',
  h1='Projeto para a Vigilância Sanitária em Minas Gerais: quem aprova e o que levar',
  nugget='Em Minas Gerais, a aprovação de projeto arquitetônico pela Vigilância Sanitária Estadual se aplica a estabelecimentos de alto risco (nível de risco III), com algumas atividades dispensadas. Quem aprova o projeto do seu estabelecimento é informado pela Vigilância Sanitária do município, e o pedido estadual é feito no sistema VISA Digital.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Quer saber como fica no seu município? Conte o seu caso', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Avaliar meu caso', cta1='Avaliar meu caso em Minas Gerais', cta_mid='Quer saber como fica no seu município? Conte o seu caso', cta_end='Avaliar meu caso em Minas Gerais',
  msg='Olá! Tenho um estabelecimento de saúde em Minas Gerais e preciso de orientação sobre projeto arquitetônico e documentação para Vigilância Sanitária. Gostaria de avaliar meu caso.',
  service='Projeto arquitetônico e documentação para Vigilância Sanitária em Minas Gerais',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para a Vigilância Sanitária em Minas Gerais.',
@@ -176,7 +176,7 @@ dict(
  desc='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas. Avaliação de processamento de materiais, fluxos e requisitos sanitários.',
  h1='Projeto para consultório odontológico: o que a Vigilância Sanitária olha',
  nugget='Eu faço o projeto e a documentação do seu consultório conforme a RDC 1002/2025, da Anvisa, e as regras da Vigilância Sanitária local. Se o seu consultório precisa apresentar projeto, depende do enquadramento. O diagnóstico confirma.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Conte o seu caso e receba o orçamento por escrito', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Solicitar proposta', cta1='Solicitar proposta do PBA odontológico', cta_mid='Conte o seu caso e receba o orçamento por escrito', cta_mid_btn='Solicitar proposta do PBA odontológico', cta_end='Solicitar proposta do PBA odontológico',
  msg='Olá! Tenho um consultório/clínica odontológica e preciso de orientação sobre projeto arquitetônico e documentação para Vigilância Sanitária.',
  service='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para consultórios e clínicas odontológicas, conforme a RDC 1002/2025 e as regras da Vigilância Sanitária local.',
@@ -213,7 +213,7 @@ dict(
  desc='Projetos arquitetônicos e documentação técnica para clínicas de estética. Avaliação conforme procedimentos realizados e exigências sanitárias.',
  h1='Projeto para clínica de estética: o que a Vigilância Sanitária pode pedir',
  nugget='O enquadramento sanitário de uma clínica de estética depende dos procedimentos realizados, e o licenciamento e a inspeção são, em regra, das vigilâncias sanitárias estaduais, distrital e municipais. A Anvisa reavalia o tema desde setembro de 2026. Por isso, o primeiro passo é conferir os procedimentos e a posição do órgão local.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Conte os procedimentos da sua clínica e saiba o que se aplica', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Avaliar minha clínica', cta1='Avaliar minha clínica de estética', cta_mid='Conte os procedimentos da sua clínica e saiba o que se aplica', cta_end='Avaliar minha clínica de estética',
  msg='Olá! Tenho uma clínica de estética e gostaria de avaliar a necessidade de projeto arquitetônico e documentação para Vigilância Sanitária. Gostaria de informar os procedimentos realizados e receber orientação.',
  service='Projeto arquitetônico e documentação para clínicas de estética',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para clínicas de estética, conforme os procedimentos realizados e as exigências da Vigilância Sanitária local.',
@@ -251,7 +251,7 @@ dict(
  desc='Arquiteto ou designer com projeto de clínica ou consultório? Eu elaboro o PBA a partir do seu projeto, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação.',
  h1='Você fez o projeto da clínica. Eu cuido da parte sanitária.',
  nugget='Seu cliente tem uma clínica ou consultório e o projeto precisa chegar à Vigilância Sanitária? Eu elaboro o PBA a partir do seu projeto e aponto o que precisa mudar, para você manter o cliente e evitar retrabalho na obra.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Tem um projeto de saúde em mãos? Conte como está', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Conversar sobre parceria', cta1='Conversar sobre parceria técnica', cta_mid='Tem um projeto de saúde em mãos? Conte como está', cta_mid_btn='Conversar sobre parceria técnica', cta_end='Conversar sobre parceria técnica',
  msg='Olá! Vim pelo site do Regulariza Saúde. Sou arquiteto(a) ou designer e gostaria de conversar sobre parceria técnica em um projeto de saúde.\n\nCidade/UF: ',
  service='Parceria técnica para arquitetos: PBA a partir do projeto existente',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto do arquiteto ou designer, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
@@ -288,7 +288,7 @@ dict(
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
 dict(
  id='pba-odonto', slug='pba/odontologia', track='click_cta_pba_odonto', crumb='PBA para odontologia', robots='noindex,follow',
- form=True, form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
+ form=True, form_h2='Pedir orçamento do PBA', form_btn='Pedir orçamento do PBA no WhatsApp', form_abre='Olá! Quero pedir orçamento do PBA do meu consultório odontológico.', form_ref='ODONTO-RDC1002',
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_h2='Envie a planta e saiba o que muda no seu consultório.',
  final_p='Informe o tipo de estabelecimento, a cidade e a situação atual. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
@@ -297,7 +297,7 @@ dict(
  h1='PBA para consultório odontológico, com base na RDC 1002/2025',
  nugget='Projeto e documentação para a Vigilância analisar, com atenção ao processamento de instrumentais e ao fluxo entre área suja e limpa. Você me manda a planta; eu aponto o que mudar, elaboro o PBA e organizo o protocolo.',
  micro='Arquiteta pós-graduada em Arquitetura Hospitalar (Einstein). Orçamento por escrito, depois que eu vejo o seu projeto.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta_short='Pedir orçamento', cta1='Pedir orçamento do PBA odontológico', cta_mid='Envie a planta da sua clínica', cta_mid_btn='Pedir orçamento do PBA odontológico', cta_end='Pedir orçamento do PBA odontológico',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório/clínica odontológica e gostaria de pedir orçamento do PBA.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='PBA para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto de consultórios e clínicas odontológicas, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
@@ -460,7 +460,7 @@ def render(pg):
         h2, body = s[0], s[1]
         secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif" id="{slug(h2)}">{h2}</h2>{body}</div></div></section>')
         if len(s) > 2 and s[2] == 'cta':
-            secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}.</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", "Pedir diagnóstico pelo WhatsApp"), pg, "meio")}</div></section>')
+            secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}.</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", pg["cta1"]), pg, "meio")}</div></section>')
     toc = ''.join(f'<li><a href="#{slug(x[0])}">{x[0]}</a></li>' for x in pg['sections']) + '<li><a href="#faq">Perguntas frequentes</a></li>'
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in pg['faq'])
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
