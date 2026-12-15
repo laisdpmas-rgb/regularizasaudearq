@@ -369,7 +369,7 @@ dict(
   'abrir': ('Vai abrir, reformar ou mudar o consultório de endereço? A RDC 1002/2025 exige projeto (PBA).',
             'O Projeto Básico de Arquitetura (PBA) é o projeto que a Vigilância Sanitária analisa. Vale revisar a planta antes de assinar o aluguel ou começar a obra. Eu analiso a planta, aponto o que precisa mudar, elaboro o projeto, o memorial e o RRT, e organizo o protocolo.'),
  },
- steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
+ steps=['Você envia a planta que já tem.', 'Eu envio o diagnóstico em PDF, com o que mudar, e a proposta.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_h2='Mande a planta e saiba o que muda no seu consultório.',
  final_p='Diga a cidade e a situação. Na primeira conversa eu entendo o seu caso e digo por onde começar. O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto.',
  title='Projeto do consultório odontológico para a Vigilância Sanitária, RDC 1002/2025 | Regulariza Saúde',
@@ -402,6 +402,7 @@ dict(
        '<strong>Protocolo e acompanhamento</strong> até a primeira resposta da Vigilância. Se o órgão exigir entrega presencial, você protocola com a minha orientação.'])
    + p('<strong>Não incluído:</strong> obra, decoração, taxas públicas e resposta a exigências da Vigilância (serviço à parte, com proposta própria).')
    + p('Eu entrego o projeto e a documentação. Quem analisa e emite a licença é a Vigilância Sanitária.')),
+  ('O que você recebe no diagnóstico', p('Um PDF assinado por mim, com:') + ul(['<strong>Enquadramento:</strong> a atividade e o CNAE, a classificação de risco, quem analisa o projeto (município ou Estado) e as normas que valem no seu caso.', '<strong>Pontos a ajustar</strong>, cada um com a norma e o artigo. Por exemplo: “sala de processamento com 3,90 m²; a RDC 1002 pede no mínimo 4,80 m² (art. 25)”.', '<strong>A sua planta marcada</strong> com esses pontos.', '<strong>Ordem de prioridade:</strong> o que muda no projeto, o que pede obra e o que é só documento.', '<strong>Documentos que faltam</strong> para o protocolo.', '<strong>Próximo passo recomendado:</strong> só documentação, ajustes ou PBA completo.']) + p('Assim você sabe o que fazer antes de gastar com obra.')),
   ('Do envio da planta ao protocolo',
    ol(['Você manda a planta e conta a cidade e a situação do consultório.', 'Diagnóstico: eu aponto o que precisa mudar.', 'Proposta por escrito, com o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e o RRT.', 'Protocolo e acompanhamento até a primeira resposta da Vigilância.'])
    + p('São dois prazos diferentes: o meu, que fica na proposta, e o da Vigilância, que é do órgão e varia por cidade.')),
@@ -426,7 +427,7 @@ dict(
  id='lp-exigencia', slug='exigencia-vigilancia-sanitaria', track='click_cta_exigencia', crumb='Exigência da Vigilância Sanitária', robots='noindex,follow',
  form=True, form_abre='Olá! Recebi exigência da Vigilância Sanitária e quero ajuda para responder.', form_ref='EXIGENCIA',
  form_h2='Enviar minha exigência', form_btn='Enviar minha exigência no WhatsApp', cta_short='Enviar exigência',
- form_intro='O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a exigência, a planta e as fotos.',
+ form_intro='O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a exigência, a planta e as fotos. Quem responde sou eu, a arquiteta.',
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
  form_hint='A conversa é sem compromisso. A análise é paga, e você sabe o valor antes de começar.',
@@ -529,7 +530,7 @@ def lp_script(pg):
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
     return ('<form class="form lp-form" id="leadForm"><h2 class="serif" id="avaliacao">' + pg.get('form_h2', 'Pedir diagnóstico') + '</h2>'
-            f'<p>{pg.get("form_intro", "O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a planta e as fotos.")}</p><div class="form-grid">'
+            f'<p>{pg.get("form_intro", "O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a planta e as fotos. Quem responde sou eu, a arquiteta.")}</p><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
             + ''.join(f'<div class="field full"><label for="{i}">{l} *</label><select id="{i}" name="{i}" required>{opts(o)}</select></div>' for i, l, o in lp_selects(pg)) + '</div>'
