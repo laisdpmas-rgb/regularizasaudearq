@@ -14,8 +14,8 @@ SITE = 'https://regularizasaudearq.com.br'
 WA = re.search(r"whatsappNumber:\s*'(\d+)'", (ROOT / 'assets/js/config.js').read_text(encoding='utf-8')).group(1)
 REVISADO = 'novembro de 2026'
 
-AUTOR = ('Laís Abreu é arquiteta e urbanista, com pós-graduação lato sensu em Arquitetura Hospitalar pela '
-         'Faculdade Israelita de Ciências da Saúde Albert Einstein (concluída em 2022), e atua no desenvolvimento de projetos arquitetônicos e documentação técnica para '
+AUTOR = ('Sou a Laís Abreu, arquiteta e urbanista (CAU A263615-8), com pós-graduação em Arquitetura Hospitalar pela '
+         'Faculdade Israelita de Ciências da Saúde Albert Einstein (2022). Faço projetos e documentação técnica para '
          'estabelecimentos de saúde.')
 
 # Fontes oficiais efetivamente lidas (rótulo, URL)
@@ -33,14 +33,13 @@ def table(head, rows): return '<div class="table-scroll"><table><thead><tr>' + '
 def ol(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
 
 ATUACAO = ul([
-    'Diagnóstico do projeto, da atividade e do enquadramento, considerando CNAEs, imóvel e procedimentos realizados.',
-    'Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto que você já tem.',
-    'Memorial Descritivo Sanitário e Memorial de Atividades, conforme a necessidade do processo.',
-    'Emissão de RRT referente aos serviços técnicos efetivamente contratados.',
-    'Preparação da documentação técnica.',
-    'Protocolo junto à Vigilância Sanitária e acompanhamento até a primeira manifestação do órgão, incluídos no serviço. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.',
+    'Diagnóstico: leio o projeto, a atividade (CNAE), o imóvel e as regras da Vigilância da sua cidade.',
+    'Projeto Básico de Arquitetura (PBA) feito a partir do projeto que você já tem.',
+    'Memorial descritivo e memorial de atividades, quando o processo pede.',
+    'RRT no CAU em meu nome, pelos serviços que você contratar.',
+    'Protocolo e acompanhamento até a primeira resposta da Vigilância. Se o órgão só aceitar entrega presencial, você protocola com a minha orientação.',
 ])
-FORA = p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, decoração de interiores sem relação com o projeto sanitário, pagamento ou emissão de taxas públicas em nome do cliente e a resposta às exigências da Vigilância Sanitária, que é um serviço à parte, com valor combinado em proposta. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')
+FORA = p('<strong>Não inclui</strong> obra, decoração nem taxas públicas. Responder a exigências da Vigilância é serviço à parte, com proposta própria. Eu entrego o projeto e a documentação; quem analisa e emite a licença é a Vigilância Sanitária.')
 
 PAGES = [
 # ------------------------------------------------------------------ PBA
@@ -92,7 +91,7 @@ dict(
  title='LTA para Vigilância Sanitária em São Paulo | Regulariza Saúde',
  desc='Projeto, documentação técnica e protocolo para a avaliação físico-funcional (LTA/DCFF) de estabelecimentos de saúde em São Paulo. Atendimento remoto.',
  h1='Laudo Técnico de Avaliação (LTA) para Vigilância Sanitária em São Paulo',
- nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. O Regulariza Saúde elabora o projeto e a documentação técnica e faz o protocolo do pedido; a emissão do LTA é sempre do órgão sanitário.',
+ nugget='No Estado de São Paulo, o Laudo Técnico de Avaliação (LTA) é a decisão da Vigilância Sanitária sobre a avaliação físico-funcional do projeto de uma edificação que abriga atividade de interesse da saúde. Eu faço o projeto e a documentação técnica e protocolo o pedido. Quem emite o LTA é sempre o órgão sanitário.',
  cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Descubra quais documentos podem ser necessários', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Preciso de orientação e orçamento para projeto, documentação e protocolo de LTA ou DCFF de um estabelecimento de saúde. Gostaria de entender os documentos e as etapas necessários.\n\nCidade/UF: ',
  service='Projeto, documentação técnica e protocolo para avaliação físico-funcional (LTA/DCFF)',
@@ -104,14 +103,14 @@ dict(
    + p('<strong>Na capital paulista o documento é outro:</strong> veja a seção sobre a DCFF. Em outros municípios paulistas, confirme com a Vigilância Sanitária local qual documento se aplica.')),
   ('Na capital paulista, o LTA foi substituído pela DCFF',
    p('Segundo a Prefeitura de São Paulo, desde a Portaria SMS/COVISA 404/2024 (publicada em junho de 2024) o LTA foi substituído pela Declaração de Conformidade Físico Funcional (DCFF). Ela acompanha os pedidos de licença de funcionamento sanitária inicial, de alteração de endereço e de ampliação de atividades que alterem a estrutura física.')
-   + p('Para o pedido, a Prefeitura lista a DCFF, a ART ou o RRT do profissional de engenharia ou arquitetura responsável pelo projeto físico e o Memorial Descritivo de Atividades. O Regulariza Saúde elabora o projeto, o RRT e os memoriais, organiza a documentação e faz o protocolo do pedido. Quem assina cada documento e como o envio é feito são confirmados com a Vigilância Sanitária antes de começar.')),
+   + p('Para o pedido, a Prefeitura lista a DCFF, a ART ou o RRT do profissional de engenharia ou arquitetura responsável pelo projeto físico e o Memorial Descritivo de Atividades. Eu faço o projeto, o RRT e os memoriais, organizo a documentação e protocolo o pedido. Antes de começar, confirmo com a Vigilância quem assina cada documento e como o envio é feito.')),
   ('Qual a diferença entre LTA e PBA?',
    p('<strong>LTA e PBA são coisas diferentes.</strong> O LTA é uma decisão da Vigilância Sanitária. O Projeto Básico de Arquitetura (PBA) é um conjunto de documentos técnicos de projeto, elaborado por profissional habilitado. Em São Paulo, o projeto e os documentos técnicos são a base que o órgão sanitário avalia; o resultado dessa avaliação é o que o órgão formaliza.')
    + p('Cada órgão pode ter exigências próprias sobre a forma de apresentar o projeto. Por isso, a nomenclatura e os documentos pedidos devem ser confirmados no município do estabelecimento antes de começar.')),
   ('Quem emite o LTA e quem elabora o projeto e a documentação?',
-   p('<strong>Quem emite o LTA</strong> é a Vigilância Sanitária competente. Nenhum arquiteto ou escritório emite o LTA nem pode antecipar o seu resultado.')
+   p('<strong>Quem emite o LTA</strong> é a Vigilância Sanitária competente. O resultado só se conhece depois da análise.')
    + p('<strong>Quem elabora o projeto e a documentação técnica</strong> é um profissional habilitado, com responsabilidade técnica registrada em ART ou RRT. A Prefeitura de São Paulo, por exemplo, pede a ART ou o RRT do profissional de engenharia ou arquitetura responsável pelo projeto físico.')
-   + p('O Regulariza Saúde atua nessa etapa: projeto arquitetônico, memoriais, RRT, organização da documentação e <strong>protocolo do pedido</strong> na Vigilância Sanitária.')),
+   + p('Eu atuo nessa etapa: projeto arquitetônico, memoriais, RRT, organização da documentação e <strong>protocolo do pedido</strong> na Vigilância Sanitária.')),
   ('Atendimento remoto em todo o Brasil, com projetos em São Paulo',
    p('O atendimento é remoto e abrange o Brasil inteiro; esta página trata do Estado de São Paulo. Atendo estabelecimentos em municípios paulistas como São Paulo, Campinas, Guarulhos, Barueri, Osasco, Jundiaí, Ribeirão Preto, São José do Rio Preto, Santos, São Bernardo do Campo e Sorocaba, entre outros.')
    + p('<strong>Os municípios não seguem, necessariamente, o mesmo fluxo de protocolo ou os mesmos documentos.</strong> A capital, por exemplo, adota a DCFF. Antes de começar, eu levanto com a Vigilância Sanitária do seu município como o pedido deve ser feito.'), 'cta'),
@@ -153,7 +152,7 @@ dict(
   ('Quais documentos podem ser necessários?',
    p('Segundo o portal do Governo de Minas, o pedido de avaliação de projeto arquitetônico pelo Estado reúne:')
    + ul(['relatório técnico ou memorial descritivo (objetivos e atividades, especificação básica dos acabamentos, descrição dos sistemas de ventilação mecânica e ar condicionado, quando previstos);', 'projeto arquitetônico básico de acordo com as normas da ABNT e com as leis e normas municipais, estaduais e federais;', 'memória de cálculo das áreas a adequar, reformar, construir ou ampliar, quando o estabelecimento não for isento da taxa de análise;', 'ART (CREA) ou RRT (CAU) de autoria do projeto, quitada;', 'Termo de Ciência do Proprietário e Termo de Responsabilidade Técnica, nos modelos da SES-MG.'])
-   + p('A taxa de análise é gerada pelo próprio sistema e paga pelo requerente: ela não faz parte do serviço do Regulariza Saúde. Em processos municipais, a lista pode ser diferente.'), 'cta'),
+   + p('A taxa de análise é gerada pelo próprio sistema e paga pelo requerente: ela não faz parte do meu serviço. Em processos municipais, a lista pode ser diferente.'), 'cta'),
   ('Atendimento em Belo Horizonte, Uberlândia e interior de Minas Gerais',
    p('O atendimento é remoto e cobre Belo Horizonte, Uberlândia e o interior de Minas Gerais. <strong>Os municípios não têm necessariamente procedimentos idênticos:</strong> alguns publicam formulários próprios e, em alguns casos, a análise é feita pelo órgão municipal. Antes de preparar a documentação, eu levanto como o seu município conduz o processo.')
    + ATUACAO),
@@ -177,16 +176,16 @@ dict(
  title='Projeto para Vigilância Sanitária Odontológica | Regulariza Saúde',
  desc='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas. Avaliação de processamento de materiais, fluxos e requisitos sanitários.',
  h1='Projeto Arquitetônico para Consultórios e Clínicas Odontológicas',
- nugget='Eu faço o projeto e a documentação do seu consultório conforme a RDC 1002/2025, da Anvisa, e as regras da Vigilância Sanitária local. Se o seu consultório precisa apresentar projeto depende do enquadramento, e o diagnóstico confirma isso.',
+ nugget='Eu faço o projeto e a documentação do seu consultório conforme a RDC 1002/2025, da Anvisa, e as regras da Vigilância Sanitária local. Pela norma, todo consultório precisa de PBA aprovado para abrir, reformar, ampliar ou mudar de endereço.',
  cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Conte o seu caso e receba o orçamento por escrito', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Tenho um consultório/clínica odontológica e preciso de orientação sobre projeto arquitetônico e documentação para Vigilância Sanitária.',
  service='Projeto arquitetônico e documentação para consultórios e clínicas odontológicas',
  service_desc='Elaboração de projeto arquitetônico, memoriais e documentação técnica para consultórios e clínicas odontológicas, conforme a RDC 1002/2025 e as regras da Vigilância Sanitária local.',
  sections=[
   ('Quando um consultório odontológico precisa apresentar projeto à Vigilância Sanitária?',
-   p('<strong>Não é uma regra única para todos os consultórios.</strong> A exigência varia conforme o enquadramento da atividade, os procedimentos realizados e as regras da Vigilância Sanitária do município ou do estado.')
+   p('<strong>Pela RDC 1002/2025, todo consultório precisa de PBA aprovado</strong> para abrir, reformar, ampliar ou mudar de endereço (art. 13). O que varia é como a Vigilância da sua cidade analisa o projeto e se ela dispensa projeto novo em ajustes pequenos.')
    + p('A RDC 1002/2025, de 15 de dezembro de 2025, se aplica a todos os serviços que prestam assistência odontológica no país, públicos ou privados. Ela define classes de consultório (individual de classe I e de classe II, coletivo) e o centro cirúrgico odontológico, em função da estrutura física e dos equipamentos necessários à segurança do paciente. Em seu material de perguntas e respostas, a Anvisa lembra que a análise de projeto segue a legislação sanitária local (RDC 51/2011) e que o órgão local pode simplificar a avaliação para atividades de baixa complexidade.')),
-  ('Como eu posso ajudar?', ATUACAO + FORA.replace('O Regulariza Saúde elabora', 'Eu elaboro')),
+  ('Como eu posso ajudar?', ATUACAO + FORA),
   ('Quais aspectos técnicos merecem atenção em uma clínica odontológica?',
    p('Cada consultório tem uma realidade própria. Em geral, o projeto deve considerar:')
    + ul(['<strong>Processamento de produtos para saúde:</strong> onde e como os instrumentais são limpos, desinfetados ou esterilizados, e o fluxo unidirecional entre área suja e área limpa;', '<strong>Fluxos</strong> de pacientes, profissionais, materiais e resíduos;', '<strong>Ambiente de assistência</strong> e equipamentos, conforme a classe do consultório;', '<strong>Radiologia</strong>, quando houver equipamento de raio-X, com requisitos próprios de proteção radiológica;', '<strong>Acessibilidade</strong> e sanitários;', '<strong>Instalações e acabamentos</strong> adequados à limpeza.'])
@@ -199,10 +198,10 @@ dict(
    p('Varia conforme o órgão sanitário local. Em geral, o processo pode reunir o projeto arquitetônico, o memorial descritivo e de atividades, o RRT (registro de responsabilidade técnica no CAU) ou a ART (o equivalente no CREA) do autor do projeto e os formulários do município ou do estado. Para consultórios já licenciados, a Anvisa informa que os serviços devem se adequar à RDC 1002/2025 no prazo de 360 dias contado da publicação da norma, inclusive quanto à estrutura física, salvo impossibilidades técnicas analisadas caso a caso. Esse prazo terminou em dezembro de 2026 (art. 182).')),
  ],
  faq=[
-  ('Consultório odontológico com uma cadeira precisa de projeto?', 'A resposta vem da Vigilância Sanitária local. A RDC 1002/2025 se aplica a todo serviço que presta assistência odontológica, mas a exigência de apresentar projeto e o seu formato dependem do enquadramento e do órgão responsável. O diagnóstico indica o que vale para o seu caso.'),
+  ('Consultório odontológico com uma cadeira precisa de projeto?', 'Sim. A RDC 1002/2025 exige PBA aprovado de todo serviço odontológico, com uma cadeira ou mais, para abrir, reformar, ampliar ou mudar de endereço (art. 13). O formato do pedido e quem analisa variam conforme a Vigilância da sua cidade.'),
   ('Como organizar o processamento de instrumentais?', 'A norma prevê três alternativas de estrutura, descritas na seção sobre processamento de materiais. Eu verifico qual delas cabe no seu imóvel e como demonstrá-la nas plantas e no memorial.'),
   ('É necessário ter expurgo?', 'A RDC 1002/2025 não impõe um modelo único. O que a norma exige é um fluxo organizado entre área suja e área limpa, dentro de uma das alternativas de estrutura de processamento. A escolha é feita pelo serviço, conforme a necessidade do serviço e a viabilidade do imóvel.'),
-  ('Quais cuidados devem ser observados na sala de raio-X?', 'Se houver equipamento de raio-X, existem requisitos específicos de proteção radiológica, que dependem do equipamento e das normas vigentes, e devem ser confirmados com um profissional da área e com a Vigilância Sanitária. No projeto, a sala é prevista como ambiente próprio com localização e fluxos compatíveis.'),
+  ('Quais cuidados devem ser observados na sala de raio-X?', 'O raio-X intraoral fixo pode ficar no próprio consultório individual se quem opera ficar a pelo menos 2 m do cabeçote e do paciente, ou se o disparador ficar fora da sala (art. 15). Em sala com mais de um equipo, não pode haver raio-X fixo. Outros equipamentos têm regras próprias de proteção radiológica, que eu confiro com a Vigilância.'),
   ('Posso reformar meu consultório sem apresentar novo projeto?', 'Nem sempre é preciso um novo projeto. A Anvisa observa que a Vigilância Sanitária local pode dispensar a avaliação de um novo projeto, principalmente em adequações pequenas e de baixo risco sanitário, avaliadas caso a caso. Reformas que mudem fluxos, ambientes ou o tipo de atendimento costumam exigir avaliação.'),
  ],
  related=[('RDC 1002/2025: o que muda na estrutura do consultório', '/rdc-1002-2025-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
@@ -290,9 +289,9 @@ dict(
    p('É comum. O primeiro passo é ler o relatório com calma e separar o que é ajuste de projeto do que é rotina do serviço (documentos, treinamentos, protocolos). Na parte arquitetônica, eu avalio a planta existente, comparo com o que o órgão apontou e proponho as adequações necessárias, para que o projeto e a documentação respondam às exigências.')
    + p('A resposta, a análise e a decisão pertencem à Vigilância Sanitária, e não é possível garantir o resultado.'), 'cta'),
   ('Quais documentos podem ser necessários?',
-   p('Dependem do enquadramento. Em geral, o processo pode reunir o projeto arquitetônico (quando exigido), o memorial descritivo e de atividades, o RRT do autor do projeto e os formulários do município ou do estado. Primeiro confirmamos com a Vigilância Sanitária local o que se aplica ao seu estabelecimento.')),
+   p('Dependem do enquadramento. Em geral, o processo pode reunir o projeto arquitetônico (quando exigido), o memorial descritivo e de atividades, o RRT do autor do projeto e os formulários do município ou do estado. Primeiro eu confirmo com a Vigilância Sanitária local o que se aplica ao seu estabelecimento.')),
   ('Como funciona a contratação?',
-   ol(['Você informa os procedimentos realizados, a cidade e a situação do imóvel.', 'Eu faço o diagnóstico do enquadramento e do espaço.', 'Você recebe por escrito o que será feito, as condições comerciais e o prazo do meu trabalho.', 'Eu elaboro o projeto e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e o acompanhamento até a primeira manifestação do órgão, incluídos no serviço.']) + ATUACAO + FORA),
+   ol(['Você informa os procedimentos realizados, a cidade e a situação do imóvel.', 'Eu faço o diagnóstico do enquadramento e do espaço.', 'Você recebe por escrito o que será feito, as condições comerciais e o prazo do meu trabalho.', 'Eu elaboro o projeto e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e o acompanhamento até a primeira manifestação do órgão, incluídos no serviço.']) + p('<strong>O que está incluído:</strong>') + ATUACAO + FORA),
  ],
  faq=[
   ('Clínica de estética precisa de PBA?', 'Depende dos procedimentos e do órgão sanitário local. Não há uma resposta única para todas as clínicas de estética. O diagnóstico do seu caso indica se é preciso projeto e em que formato.'),
@@ -311,7 +310,7 @@ dict(
  desc='Arquiteto ou designer com projeto de clínica ou consultório? Eu elaboro o PBA a partir do seu projeto, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação.',
  h1='Parceria técnica para arquitetos e designers de interiores',
  nugget='Recebeu o projeto de uma clínica ou consultório e precisa levá-lo à Vigilância Sanitária? Eu elaboro o PBA a partir do seu projeto e aponto o que precisa mudar, para você não perder o cliente nem refazer obra.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Tem um projeto de saúde em mãos', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta1='Enviar o projeto pelo WhatsApp', cta_mid='Tem um projeto de clínica ou consultório? Mande o projeto e a cidade, e eu explico como funciona a parceria', cta_mid_btn='Enviar o projeto pelo WhatsApp', cta_end='Enviar o projeto pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Sou arquiteto(a) ou designer e gostaria de conversar sobre parceria técnica em um projeto de saúde.\n\nCidade/UF: ',
  service='Parceria técnica para arquitetos: PBA a partir do projeto existente',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto do arquiteto ou designer, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
@@ -531,7 +530,7 @@ def lp_script(pg):
 def lp_form(pg):
     opts = lambda items: '<option value="">Selecione</option>' + ''.join(f'<option>{escape(i)}</option>' for i in items)
     return ('<form class="form lp-form" id="leadForm"><h2 class="serif" id="avaliacao">' + pg.get('form_h2', 'Pedir diagnóstico') + '</h2>'
-            f'<p>{pg.get("form_intro", "Eu abro o WhatsApp com a mensagem pronta. Você envia a planta e as fotos na conversa.")}</p><div class="form-grid">'
+            f'<p>{pg.get("form_intro", "O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a planta e as fotos.")}</p><div class="form-grid">'
             '<div class="field"><label for="cidade">Cidade *</label><input id="cidade" name="cidade" required maxlength="80" autocomplete="address-level2"></div>'
             f'<div class="field"><label for="uf">Estado *</label><select id="uf" name="uf" required>{opts(UFS)}</select></div>'
             + ''.join(f'<div class="field full"><label for="{i}">{l} *</label><select id="{i}" name="{i}" required>{opts(o)}</select></div>' for i, l, o in lp_selects(pg)) + '</div>'
