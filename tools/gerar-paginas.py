@@ -33,7 +33,7 @@ def table(head, rows): return '<div class="table-scroll"><table><thead><tr>' + '
 def ol(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
 
 ATUACAO = ul([
-    'Diagnóstico: leio o projeto, a atividade (CNAE), o imóvel e as regras da Vigilância da sua cidade. Se você contratar o PBA, esse valor é abatido por inteiro.',
+    'Diagnóstico: leio o projeto, a atividade (CNAE), o imóvel e as regras da Vigilância da sua cidade. O diagnóstico é pago e abatido por inteiro do PBA se você contratar o projeto.',
     'Projeto Básico de Arquitetura (PBA) feito a partir do projeto que você já tem.',
     'Memorial descritivo e memorial de atividades, quando o processo pede.',
     'RRT no CAU em meu nome, pelos serviços que você contratar.',
@@ -72,13 +72,13 @@ dict(
        '<strong>Proposta.</strong> Você recebe por escrito o que será feito, as condições comerciais e o prazo do meu trabalho.',
        '<strong>Documentos.</strong> Você envia planta ou levantamento do imóvel, fotos, medidas, o contrato ou a matrícula, quando houver, e o relatório de exigências, se existir.',
        '<strong>Projeto e documentação.</strong> Eu elaboro o PBA, os memoriais e o RRT, como combinado na proposta.',
-       '<strong>Protocolo e acompanhamento.</strong> Incluídos no serviço: eu organizo o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária. Responder a exigências é um serviço à parte.'])
+       '<strong>Protocolo e acompanhamento.</strong> Incluídos no serviço: eu organizo o protocolo e acompanho até a primeira resposta da Vigilância Sanitária. Responder a exigências é um serviço à parte.'])
    + p('<strong>Limitações do formato remoto:</strong> o trabalho depende de planta ou levantamento métrico confiável do imóvel e das diretrizes da Vigilância Sanitária local. Se os dados não estiverem confiáveis, eu indico o que precisa ser levantado antes de seguir.')),
  ],
  faq=[
   ('Toda clínica precisa de PBA?', 'Não. Depende da atividade (CNAE e procedimentos) e das regras da Vigilância da sua cidade ou do seu estado. Consultório odontológico precisa sempre, pela RDC 1002/2025. Nos outros casos, o diagnóstico diz se o seu precisa.'),
-  ('Quem pode elaborar um PBA?', 'É um projeto de arquitetura e engenharia, que deve ser assinado por profissional habilitado, com a responsabilidade técnica registrada em RRT (arquitetos, no CAU) ou ART (engenheiros, no CREA). Os órgãos de Minas Gerais e de São Paulo (capital) pedem esse registro. Confirme sempre a exigência da Vigilância Sanitária local.'),
-  ('Posso utilizar a planta arquitetônica existente?', 'Em muitos casos a planta existente é o ponto de partida, mas ela precisa representar o imóvel como ele é e permitir mostrar os ambientes, fluxos e acabamentos que a análise sanitária considera. No diagnóstico eu verifico se ela serve como base ou se será preciso levantar o imóvel novamente.'),
+  ('Quem pode elaborar um PBA?', 'Arquiteto ou engenheiro habilitado, com a responsabilidade técnica registrada em RRT (no CAU) ou ART (no CREA). Os órgãos de Minas Gerais e da capital paulista pedem esse registro.'),
+  ('Posso utilizar a planta arquitetônica existente?', 'Em muitos casos, sim, se ela mostra o imóvel como ele é hoje. No diagnóstico eu confiro se ela serve de base ou se é preciso medir o imóvel de novo.'),
   ('Quanto custa um projeto para Vigilância Sanitária?', 'O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto. O valor do PBA depende da área, da atividade, da documentação que você já tem e do município, e vem por escrito depois do diagnóstico. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
   ('Quanto tempo demora o processo de aprovação?', 'São dois prazos. O do meu trabalho fica na proposta. O de análise é da Vigilância e muda de órgão para órgão, por isso ninguém pode prometer data de aprovação.'),
  ],
@@ -117,16 +117,16 @@ dict(
   ('Quais documentos podem ser necessários?',
    p('Depende da atividade, do porte e do município. Na capital, os documentos da DCFF estão na seção acima. Nos demais municípios, eles seguem a portaria estadual e a orientação do órgão local.')
    + p('Além deles, normalmente preciso de planta ou levantamento do imóvel, fotos e a descrição das atividades e procedimentos.')),
-  ('Como funciona o trabalho até a primeira manifestação da VISA?',
-   ol(['Diagnóstico da atividade, do imóvel e do município.', 'Proposta por escrito, com o que será feito e as condições comerciais.', 'Elaboração do projeto, dos memoriais e do RRT, como combinado na proposta.', 'Organização da documentação e protocolo do pedido na Vigilância Sanitária.', 'Acompanhamento até a primeira manifestação do órgão sanitário, incluído no serviço.'])
-   + p('A primeira manifestação, o prazo de análise e a decisão são da Vigilância Sanitária. O que acontece depois (novas rodadas de ajuste, por exemplo) é tratado conforme o que a proposta definir.') + FORA),
+  ('Como funciona o trabalho até a primeira resposta da Vigilância?',
+   ol(['Diagnóstico da atividade, do imóvel e do município.', 'Proposta por escrito, com o que será feito e as condições comerciais.', 'Elaboração do projeto, dos memoriais e do RRT, como combinado na proposta.', 'Organização da documentação e protocolo do pedido na Vigilância Sanitária.', 'Acompanhamento até a primeira resposta do órgão sanitário, incluído no serviço.'])
+   + p('A primeira resposta, o prazo de análise e a decisão são da Vigilância Sanitária. O que acontece depois (novas rodadas de ajuste, por exemplo) é tratado conforme o que a proposta definir.') + FORA),
  ],
  faq=[
-  ('Quem pode elaborar o LTA?', 'O LTA é emitido pela Vigilância Sanitária competente, e não elaborado por arquiteto ou engenheiro. O projeto e a documentação técnica que o órgão avalia são elaborados por profissional habilitado, com ART ou RRT.'),
+  ('Quem pode elaborar o LTA?', 'Ninguém elabora o LTA: ele é emitido pela Vigilância Sanitária. O que o arquiteto ou engenheiro faz, com RRT ou ART, é o projeto e a documentação que o órgão avalia.'),
   ('Quais documentos são necessários?', 'Depende da atividade e do município. Na capital, a Prefeitura de São Paulo lista a DCFF, a ART ou o RRT do responsável pelo projeto físico e o Memorial Descritivo de Atividades. Nos outros municípios, confirme com a Vigilância Sanitária local.'),
-  ('Como solicitar a avaliação?', 'O pedido é feito junto à Vigilância Sanitária do município, pelo canal que ela definir. Eu preparo o projeto e a documentação e organizo o protocolo. Como o procedimento muda de município para município, levanto o caminho correto antes de começar.'),
-  ('Qual o prazo de análise?', 'O prazo de análise é do órgão sanitário e varia. Por isso, não prometo prazos de aprovação. O prazo de elaboração do projeto é combinado na proposta.'),
-  ('É necessário elaborar novo projeto para uma reforma?', 'Depende. Na capital paulista, a DCFF acompanha pedidos de ampliação de atividades que alterem a estrutura física do estabelecimento. Em outros municípios, a regra pode ser diferente. Em reformas, eu avalio o que muda no layout e nas atividades para indicar se é preciso apresentar projeto novo ou atualizado.'),
+  ('Como solicitar a avaliação?', 'O pedido vai para a Vigilância do município, pelo canal que ela definir. Como isso muda de cidade para cidade, eu confirmo o caminho antes, preparo o projeto e a documentação e organizo o protocolo.'),
+  ('Qual o prazo de análise?', 'O prazo de análise é do órgão e varia, por isso não prometo data de aprovação. O prazo do meu trabalho vem na proposta.'),
+  ('É necessário elaborar novo projeto para uma reforma?', 'Depende. Na capital paulista, a DCFF acompanha pedidos de ampliação de atividades que alterem a estrutura física do estabelecimento. Em outros municípios a regra pode mudar. Eu vejo o que a reforma altera no layout e nas atividades e digo se é preciso projeto novo ou atualizado.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Projeto para Vigilância Sanitária em Minas Gerais', '/projeto-arquitetonico-vigilancia-sanitaria-mg/')],
  sources=[F_CVS1, F_SP],
@@ -156,16 +156,16 @@ dict(
   ('Atendimento em Belo Horizonte, Uberlândia e interior de Minas Gerais',
    p('O atendimento é remoto e cobre Belo Horizonte, Uberlândia e o interior de Minas Gerais. <strong>Os municípios não têm necessariamente procedimentos idênticos:</strong> alguns publicam formulários próprios e, em alguns casos, a análise é feita pelo órgão municipal. Antes de preparar a documentação, eu levanto como o seu município conduz o processo.')
    + ATUACAO),
-  ('Como funciona o acompanhamento até a primeira manifestação da VISA?',
-   ol(['Diagnóstico do estabelecimento, da atividade (CNAE) e do município.', 'Definição de quem aprova o projeto, com base na orientação da Vigilância Sanitária municipal.', 'Elaboração do projeto, dos memoriais e do RRT.', 'Preparação da documentação e protocolo, incluído no serviço.', 'Acompanhamento até a primeira manifestação do órgão sanitário, incluído no serviço.'])
-   + p('O prazo de análise e a decisão são da Vigilância Sanitária. Novas rodadas de ajuste depois da primeira manifestação são tratadas conforme a proposta contratada.') + FORA),
+  ('Como funciona o acompanhamento até a primeira resposta da Vigilância?',
+   ol(['Diagnóstico do estabelecimento, da atividade (CNAE) e do município.', 'Definição de quem aprova o projeto, com base na orientação da Vigilância Sanitária municipal.', 'Elaboração do projeto, dos memoriais e do RRT.', 'Preparação da documentação e protocolo, incluído no serviço.', 'Acompanhamento até a primeira resposta do órgão sanitário, incluído no serviço.'])
+   + p('O prazo de análise e a decisão são da Vigilância Sanitária. Novas rodadas de ajuste depois da primeira resposta são tratadas conforme a proposta contratada.') + FORA),
  ],
  faq=[
-  ('Como saber se minha clínica precisa apresentar projeto?', 'Pela classificação de risco da atividade (que considera o CNAE) e pela orientação da Vigilância Sanitária do seu município. A aprovação estadual de projeto se aplica a atividades de alto risco, com algumas dispensadas. Eu faço esse diagnóstico para o seu caso.'),
+  ('Como saber se minha clínica precisa apresentar projeto?', 'Pela classificação de risco da atividade (que considera o CNAE) e pela orientação da Vigilância Sanitária do seu município. O Estado aprova o projeto das atividades de alto risco, com algumas dispensas. O diagnóstico responde isso para o seu caso.'),
   ('O procedimento é municipal ou estadual?', 'Pode ser os dois. A Vigilância Sanitária municipal orienta se o pedido deve ir ao Estado; quando vai, é feito no VISA Digital. A inspeção e outras etapas do licenciamento podem permanecer com o município.'),
   ('O que é o RAPA?', 'É o módulo do sistema VISA Digital, da Secretaria de Estado de Saúde de Minas Gerais, para solicitar a avaliação de projeto arquitetônico. Não se aplica a todos os estabelecimentos nem a todos os municípios.'),
-  ('Posso utilizar uma planta existente?', 'Em muitos casos ela é o ponto de partida, desde que represente o imóvel como ele é. O pedido exige projeto arquitetônico básico de acordo com as normas da ABNT e o memorial descritivo. Verificamos se a planta existente serve ou precisa ser refeita.'),
-  ('O que acontece quando a Vigilância Sanitária solicita alterações?', 'O órgão pode pedir ajustes no projeto ou na documentação. O acompanhamento até a primeira manifestação está incluído no serviço. Responder às exigências é um serviço à parte, com valor combinado em proposta.'),
+  ('Posso utilizar uma planta existente?', 'Em muitos casos, sim, se ela mostra o imóvel como ele é hoje. O pedido exige projeto básico conforme as normas da ABNT e memorial descritivo. Eu confiro se a planta serve ou precisa ser refeita.'),
+  ('O que acontece quando a Vigilância Sanitária solicita alterações?', 'O acompanhamento até a primeira resposta está incluído. Se o órgão pedir ajustes no projeto ou na documentação, responder é serviço à parte, com proposta própria.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Consultórios e clínicas odontológicas', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
  sources=[F_MG, F_NT160],
@@ -200,9 +200,9 @@ dict(
  faq=[
   ('Consultório odontológico com uma cadeira precisa de projeto?', 'Sim. A RDC 1002/2025 exige PBA aprovado de todo serviço odontológico, com uma cadeira ou mais, para abrir, reformar, ampliar ou mudar de endereço (art. 13). O formato do pedido e quem analisa variam conforme a Vigilância da sua cidade.'),
   ('Como organizar o processamento de instrumentais?', 'A norma prevê três alternativas de estrutura, descritas na seção sobre processamento de materiais. Eu verifico qual delas cabe no seu imóvel e como demonstrá-la nas plantas e no memorial.'),
-  ('É necessário ter expurgo?', 'A RDC 1002/2025 não impõe um modelo único. O que a norma exige é um fluxo organizado entre área suja e área limpa, dentro de uma das alternativas de estrutura de processamento. A escolha é feita pelo serviço, conforme a necessidade do serviço e a viabilidade do imóvel.'),
+  ('É necessário ter expurgo?', 'Não com esse nome. A RDC 1002/2025 pede o fluxo da área suja para a limpa, numa das três estruturas de processamento. Qual usar depende da rotina do consultório e do que o imóvel comporta.'),
   ('Quais cuidados devem ser observados na sala de raio-X?', 'O raio-X intraoral fixo pode ficar no próprio consultório individual se quem opera ficar a pelo menos 2 m do cabeçote e do paciente, ou se o disparador ficar fora da sala (art. 15). Em sala com mais de um equipo, não pode haver raio-X fixo. Outros equipamentos têm regras próprias de proteção radiológica, que eu confiro com a Vigilância.'),
-  ('Posso reformar meu consultório sem apresentar novo projeto?', 'Nem sempre é preciso um novo projeto. A Anvisa observa que a Vigilância Sanitária local pode dispensar a avaliação de um novo projeto, principalmente em adequações pequenas e de baixo risco sanitário, avaliadas caso a caso. Reformas que mudem fluxos, ambientes ou o tipo de atendimento costumam exigir avaliação.'),
+  ('Posso reformar meu consultório sem apresentar novo projeto?', 'Às vezes. Segundo a Anvisa, a Vigilância local pode dispensar projeto novo em ajustes pequenos e de baixo risco, caso a caso. Reforma que muda fluxos, ambientes ou o tipo de atendimento costuma exigir análise.'),
  ],
  related=[('RDC 1002/2025: o que muda na estrutura do consultório', '/rdc-1002-2025-consultorio-odontologico/'), ('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
  sources=[F_RDC1002, F_1002, F_NT160],
@@ -291,14 +291,14 @@ dict(
   ('Quais documentos podem ser necessários?',
    p('Dependem do enquadramento. Em geral, o processo pode reunir o projeto arquitetônico (quando exigido), o memorial descritivo e de atividades, o RRT do autor do projeto e os formulários do município ou do estado. Primeiro eu confirmo com a Vigilância Sanitária local o que se aplica ao seu estabelecimento.')),
   ('Como funciona a contratação?',
-   ol(['Você informa os procedimentos realizados, a cidade e a situação do imóvel.', 'Eu faço o diagnóstico do enquadramento e do espaço.', 'Você recebe por escrito o que será feito, as condições comerciais e o prazo do meu trabalho.', 'Eu elaboro o projeto e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e o acompanhamento até a primeira manifestação do órgão, incluídos no serviço.']) + p('<strong>O que está incluído:</strong>') + ATUACAO + FORA),
+   ol(['Você informa os procedimentos realizados, a cidade e a situação do imóvel.', 'Eu faço o diagnóstico do enquadramento e do espaço.', 'Você recebe por escrito o que será feito, as condições comerciais e o prazo do meu trabalho.', 'Eu elaboro o projeto e a documentação, como combinado na proposta.', 'Eu organizo o protocolo e o acompanhamento até a primeira resposta do órgão, incluídos no serviço.']) + p('<strong>O que está incluído:</strong>') + ATUACAO + FORA),
  ],
  faq=[
   ('Clínica de estética precisa de PBA?', 'Depende dos procedimentos e da Vigilância da sua cidade. O diagnóstico diz se o seu caso precisa de projeto e em que formato.'),
   ('Quais procedimentos alteram o enquadramento sanitário?', 'Quem decide é a Vigilância Sanitária do município ou do estado. Procedimentos com produtos injetáveis ou outros atos invasivos costumam ser tratados como atividade de saúde. A Anvisa reavalia o tema desde setembro de 2026, por isso confirme a posição do seu órgão local.'),
   ('Toda sala de procedimento precisa de pia?', 'Depende do procedimento e da Vigilância local. No projeto, eu avalio onde a higienização das mãos deve ficar, conforme os procedimentos informados.'),
-  ('Coworking de estética precisa de projeto?', 'A Anvisa informa que o licenciamento sanitário é emitido para o serviço (a estrutura compartilhada) e não individualmente para cada profissional. A necessidade de projeto depende do enquadramento e do órgão local, e o projeto considera os ambientes e fluxos compartilhados.'),
-  ('Como regularizar uma clínica que já está funcionando?', 'Começo pelo diagnóstico: quais procedimentos são realizados, qual a situação da licença e o que o imóvel permite. Depois proponho as adequações e preparo o projeto e a documentação exigidos pelo órgão local.'),
+  ('Coworking de estética precisa de projeto?', 'Segundo a Anvisa, a licença sanitária é do serviço (a estrutura compartilhada), não de cada profissional. Se precisa de projeto depende do enquadramento e do órgão local; quando precisa, ele considera os ambientes e fluxos compartilhados.'),
+  ('Como regularizar uma clínica que já está funcionando?', 'Começo pelo diagnóstico: os procedimentos, a situação da licença e o que o imóvel permite. Depois proponho as adequações e preparo o projeto e a documentação que o órgão pedir.'),
  ],
  related=[('Projeto Básico de Arquitetura (PBA)', '/projeto-basico-de-arquitetura-pba/'), ('Consultórios e clínicas odontológicas', '/projeto-vigilancia-sanitaria-consultorio-odontologico/')],
  sources=[F_EST, F_NT160, F_1002],
@@ -307,37 +307,37 @@ dict(
 dict(
  id='arquitetos', slug='parceria-tecnica-para-arquitetos', track='click_cta_arquitetos', crumb='Para arquitetos',
  title='Parceria técnica para arquitetos: PBA para Vigilância Sanitária',
- desc='Arquiteto ou designer com projeto de clínica ou consultório? Eu elaboro o PBA a partir do seu projeto, com memorial, RRT, protocolo e acompanhamento até a primeira manifestação.',
+ desc='Arquiteto ou designer com projeto de clínica ou consultório? Eu elaboro o PBA a partir do seu projeto, com memorial, RRT, protocolo e acompanhamento até a primeira resposta.',
  h1='Parceria técnica para arquitetos e designers de interiores',
- nugget='Recebeu o projeto de uma clínica ou consultório e precisa levá-lo à Vigilância Sanitária? Eu elaboro o PBA a partir do seu projeto e aponto o que precisa mudar, para você não perder o cliente nem refazer obra.',
+ nugget='Recebeu o projeto de uma clínica ou consultório e precisa levá-lo à Vigilância Sanitária? Eu elaboro o PBA a partir do seu projeto e aponto o que precisa mudar, para você não perder o cliente e evitar retrabalho na obra.',
  cta1='Enviar o projeto pelo WhatsApp', cta_mid='Tem um projeto de clínica ou consultório? Mande o projeto e a cidade, e eu explico como funciona a parceria', cta_mid_btn='Enviar o projeto pelo WhatsApp', cta_end='Enviar o projeto pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Sou arquiteto(a) ou designer e gostaria de conversar sobre parceria técnica em um projeto de saúde.\n\nCidade/UF: ',
  service='Parceria técnica para arquitetos: PBA a partir do projeto existente',
- service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto do arquiteto ou designer, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento remoto.',
+ service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) a partir do projeto do arquiteto ou designer, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira resposta da Vigilância Sanitária, com atendimento remoto.',
  sections=[
   ('Por que projeto de saúde pede um olhar à parte',
    p('Projeto de clínica ou consultório precisa responder às normas sanitárias, como a RDC 50 da Anvisa, e às regras do órgão local: fluxos limpos e sujos, barreiras físicas, pontos de água, ventilação, revestimentos laváveis e memorial descritivo próprio.')
    + p('Se você recebeu um pedido assim, não precisa recusar o cliente nem arriscar retrabalho na obra. Eu cuido da parte sanitária, e o seu projeto e a sua identidade continuam sendo o ponto de partida.')),
   ('O que eu faço a partir do seu projeto',
-   ul(['Diagnóstico: leio o projeto, a atividade e as regras do município e aponto o que precisa mudar. Se o PBA for contratado, esse valor é abatido por inteiro.',
+   ul(['Diagnóstico: leio o projeto, a atividade e as regras do município e aponto o que precisa mudar. É pago e abatido por inteiro do PBA se o projeto for contratado.',
        'Elaboração do Projeto Básico de Arquitetura (PBA) a partir do seu projeto.',
-       'Memorial Descritivo Sanitário e Memorial de Atividades, conforme o processo.',
+       'Memorial descritivo sanitário e memorial de atividades, conforme o processo.',
        'Registro do RRT no CAU em meu nome, porque assumo a responsabilidade técnica pelo PBA.',
-       'Protocolo na Vigilância Sanitária e acompanhamento até a primeira manifestação do órgão, incluídos no serviço.'])
+       'Protocolo na Vigilância Sanitária e acompanhamento até a primeira resposta do órgão, incluídos no serviço.'])
    + FORA, 'cta'),
   ('Como funciona',
-   ol(['Você me conta o tipo de estabelecimento, a cidade e envia o projeto que já tem.',
+   ol(['Você me conta o tipo de estabelecimento e a cidade e envia o projeto que já tem.',
        'Eu faço o diagnóstico e aponto o que precisa mudar.',
        'Você recebe por escrito o que será feito, o prazo do meu trabalho e o valor.',
        'Eu elaboro o PBA e a documentação, como combinado na proposta.',
-       'Eu organizo o protocolo e acompanho até a primeira manifestação da Vigilância Sanitária.'])
-   + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta. Não há garantia de aprovação nem de prazo, porque a análise e a decisão são do órgão.')),
+       'Eu organizo o protocolo e acompanho até a primeira resposta da Vigilância Sanitária.'])
+   + p('Se a Vigilância apontar exigências, eu respondo a cada uma e ajusto o projeto e a documentação, como serviço à parte.')),
  ],
  faq=[
   ('Preciso refazer o meu projeto?', 'Não necessariamente. Eu parto do projeto que você já tem e aponto o que precisa mudar para atender às normas sanitárias. O que mudar, e como, fica combinado com você.'),
   ('Quem assume a responsabilidade técnica do PBA?', 'Eu. Registro o RRT no CAU em meu nome, porque assumo a responsabilidade técnica pelo PBA.'),
-  ('Posso contratar só o diagnóstico?', 'Sim. O diagnóstico aponta o que precisa mudar antes de elaborar o PBA.'),
-  ('Quanto custa?', 'O valor é definido por orçamento, depois que eu conheço o projeto, a atividade e o município. Você recebe por escrito, antes de começar.'),
+  ('Posso contratar só o diagnóstico?', 'Sim. Ele aponta o que precisa mudar antes do PBA, e você decide se segue comigo.'),
+  ('Quanto custa?', 'O diagnóstico é pago, e o valor é abatido por inteiro do PBA se o projeto for contratado. O valor do PBA sai por orçamento, depois que eu conheço o projeto, a atividade e o município, e vem por escrito antes de começar.'),
   ('A Vigilância Sanitária pediu exigências. Quem responde?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
   ('Você atende fora da minha cidade?', 'Sim. O atendimento é remoto, em todo o Brasil. O que muda de um município para outro são as exigências do órgão sanitário local, que eu confiro no diagnóstico.'),
  ],
@@ -379,12 +379,12 @@ dict(
  cta1='Enviar a planta pelo WhatsApp', cta_mid='Quer saber se a sua planta atende a esses pontos?', cta_mid_btn='Enviar a planta pelo WhatsApp', cta_end='Enviar a planta pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório odontológico e quero enviar a planta.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='Projeto Básico de Arquitetura (PBA) para consultórios e clínicas odontológicas',
- service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) de consultórios e clínicas odontológicas conforme a RDC 1002/2025, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
+ service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) de consultórios e clínicas odontológicas conforme a RDC 1002/2025, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira resposta da Vigilância Sanitária, com atendimento em todo o Brasil.',
  cards=('A RDC 1002/2025 vale para o seu consultório?', [
    ('Vai abrir o consultório', 'O PBA aprovado pela Vigilância é exigido antes de começar a atender (art. 13). Vale revisar a planta antes de assinar o aluguel ou começar a obra.', 'Vou abrir um consultório odontológico.'),
    ('Vai reformar, ampliar ou mudar de endereço', 'A norma também exige PBA nesses casos (art. 13). Vale conferir o projeto antes da obra.', 'Vou reformar, ampliar ou mudar o consultório de endereço.'),
-   ('Já é licenciado, de antes da norma', 'A Anvisa informa que os serviços já licenciados devem se adequar, inclusive na estrutura física, no prazo de 360 dias contados da publicação da norma, em 16/12/2025 (Perguntas & Respostas, itens 3.2.1 e 3.3.13). Esse prazo terminou em dezembro de 2026 (art. 182). Para ajustes pequenos e de baixo risco, a Vigilância local pode dispensar um PBA novo, caso a caso.', 'Meu consultório já tem licença, de antes da RDC 1002.'),
-   ('Nunca regularizou', 'Pela norma, o serviço não regularizado é tratado como estabelecimento novo, independentemente de há quanto tempo funciona (art. 13, parágrafo único).', 'Meu consultório nunca foi regularizado.'),
+   ('Já é licenciado, de antes da norma', 'Quem já era licenciado tinha 360 dias, contados de 16/12/2025, para se adequar, inclusive na estrutura física (art. 182; Perguntas & Respostas da Anvisa, itens 3.2.1 e 3.3.13). Esse prazo terminou em dezembro de 2026. Em ajustes pequenos e de baixo risco, a Vigilância local pode dispensar PBA novo, caso a caso.', 'Meu consultório já tem licença, de antes da RDC 1002.'),
+   ('Nunca regularizou', 'Pela norma, o serviço não regularizado é tratado como estabelecimento novo, não importa há quanto tempo funciona (art. 13, parágrafo único).', 'Meu consultório nunca foi regularizado.'),
   ], 'Cada Vigilância municipal ou estadual aplica a norma com regras próprias. Eu confiro a da sua cidade.'),
  sections=[
   ('O que a RDC 1002/2025 pede na estrutura do consultório',
@@ -431,7 +431,7 @@ dict(
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
  form_hint='A conversa é sem compromisso. A análise é paga, e você sabe o valor antes de começar.',
- steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta da resposta.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
+ steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta da resposta.', 'Eu ajusto o projeto e a documentação e faço o protocolo da resposta.'],
  final_h2='Envie a exigência e saiba o que ela pede da sua clínica.',
  final_p='Diga a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar. A análise é paga, com valor informado antes.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
