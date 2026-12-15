@@ -426,7 +426,7 @@ dict(
 dict(
  id='lp-exigencia', slug='exigencia-vigilancia-sanitaria', track='click_cta_exigencia', crumb='Exigência da Vigilância Sanitária', robots='noindex,follow',
  form=True, form_abre='Olá! Recebi exigência da Vigilância Sanitária e quero ajuda para responder.', form_ref='EXIGENCIA',
- form_h2='Enviar minha exigência', form_btn='Enviar minha exigência no WhatsApp', cta_short='Enviar exigência',
+ form_h2='Enviar minha exigência', form_btn='Enviar exigência pelo WhatsApp', cta_short='Enviar exigência',
  form_intro='O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a exigência, a planta e as fotos. Quem responde sou eu, a arquiteta.',
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
@@ -438,7 +438,7 @@ dict(
  desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica. A análise é paga, com valor informado antes.',
  h1='Recebeu exigência da Vigilância Sanitária? Entenda o que mudar e em que ordem.',
  nugget='Envie a exigência e a planta pelo WhatsApp. Eu analiso cada ponto, separo o que é de projeto e o que é de documentação, e digo o que mudar e em que ordem. A análise é paga, com valor informado antes.',
- cta1='Enviar minha exigência no WhatsApp', cta_mid='Envie a exigência que você recebeu', cta_mid_btn='Enviar minha exigência no WhatsApp', cta_end='Enviar minha exigência no WhatsApp',
+ cta1='Enviar exigência pelo WhatsApp', cta_mid='Envie a exigência que você recebeu', cta_mid_btn='Enviar exigência pelo WhatsApp', cta_end='Enviar exigência pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Recebi exigência da Vigilância Sanitária e quero ajuda para responder.\nRef: EXIGENCIA\n\nCidade/UF: ',
  service='Resposta técnica às exigências da Vigilância Sanitária',
  service_desc='Análise das exigências da Vigilância Sanitária e ajuste do projeto arquitetônico e da documentação técnica de clínicas e consultórios para a resposta ao órgão, com atendimento em todo o Brasil.',
@@ -549,7 +549,7 @@ def lp_hero(pg):
             + (f'<script>(function(){{var v={json.dumps(pg["hero_var"], ensure_ascii=False)}[new URLSearchParams(location.search).get("utm_content")];if(!v)return;var i=document.currentScript.previousElementSibling;i.querySelector("h1").textContent=v[0];i.querySelector(".lp-lead").textContent=v[1];}})();</script>' if pg.get('hero_var') else '')
             + f'{lp_form(pg)}'
             '<div class="lp-proof"><div class="lp-cred"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu" width="76" height="76">'
-            '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU A263615&#8209;8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
+            '<div><span>Quem assina o projeto</span><b>Laís Abreu, arquiteta · CAU&nbsp;A263615&#8209;8</b><span>Pós-graduação em Arquitetura Hospitalar, Albert Einstein (2022)</span></div></div>'
             f'<ol class="lp-steps">{steps}</ol></div></div></section>')
 
 # Cartões "vale para o seu caso?": cada um abre o WhatsApp com a situação escrita.
