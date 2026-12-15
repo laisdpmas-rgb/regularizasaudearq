@@ -27,7 +27,7 @@ Caminho: /pba/odontologia
 
 **Descrições**
 
-1. Eu analiso a planta do consultório e aponto o que mudar para a RDC 1002/2025. (77)
+1. Diagnóstico pago em PDF do que mudar na planta, abatido por inteiro do PBA. (75)
 2. Abrir, reformar ou mudar de endereço: a RDC 1002 exige PBA aprovado. Fale comigo. (81)
 3. PBA com memorial, RRT e protocolo na Vigilância, com acompanhamento até a 1ª resposta. (86)
 4. Arquiteta com pós em Arquitetura Hospitalar. Proposta com valor por escrito. (76)
@@ -67,7 +67,7 @@ Caminho: /vigilancia/odontologia
 **Descrições**
 
 1. Projeto do consultório para a Vigilância Sanitária, já pela RDC 1002/2025. (74)
-2. Eu analiso a planta do consultório e aponto o que mudar para a RDC 1002/2025. (77)
+2. Diagnóstico pago em PDF do que mudar na planta, abatido por inteiro do PBA. (75)
 3. PBA com memorial, RRT e protocolo na Vigilância, com acompanhamento até a 1ª resposta. (86)
 4. Arquiteta com pós em Arquitetura Hospitalar. Proposta com valor por escrito. (76)
 
@@ -105,7 +105,7 @@ Caminho: /rdc-1002/consultorio
 **Descrições**
 
 1. A RDC 1002 fixou barreira de 50 cm e áreas mínimas. Envie a planta do consultório. (82)
-2. Eu analiso a planta do consultório e aponto o que mudar para a RDC 1002/2025. (77)
+2. Diagnóstico pago em PDF do que mudar na planta, abatido por inteiro do PBA. (75)
 3. PBA com memorial, RRT e protocolo na Vigilância, com acompanhamento até a 1ª resposta. (86)
 4. Arquiteta com pós em Arquitetura Hospitalar. Proposta com valor por escrito. (76)
 

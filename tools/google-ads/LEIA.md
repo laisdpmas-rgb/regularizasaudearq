@@ -2,6 +2,20 @@
 
 Pasta não publicada (`_redirects` bloqueia `/tools/*`). Textos e palavras-chave ficam em `gerar.py`. Depois de editar, rode `python3 tools/google-ads/gerar.py`: ele confere os limites (título 30, descrição 90, caminho 15) e termos proibidos ("garantia", prazo em dias, "100%", "grátis"), e gera os CSVs e o `textos.md`.
 
+## Criar à mão no Google Ads (sem o Editor)
+
+Os textos prontos, com a contagem de caracteres, estão em `textos.md`. Em ads.google.com:
+
+1. **Nova campanha** > objetivo "Leads" (ou "Criar campanha sem orientação") > tipo **Pesquisa**.
+2. **Redes:** desmarque "Rede de Display" e "Parceiros de pesquisa".
+3. **Locais:** os estados escolhidos, com "Presença: pessoas que estão nos locais segmentados". **Idioma:** português.
+4. **Orçamento diário** e lance **Maximizar cliques** com limite de CPC.
+5. **Sufixo do URL final** (Configurações adicionais > Opções de URL da campanha): `utm_source=google&utm_medium=cpc&utm_campaign=odonto-pba`.
+6. **Um grupo de anúncios por grupo** do `textos.md` (G1 a G4). Para cada um, cole as palavras-chave assim: `[termo]` para exata e `"termo"` para frase.
+7. **Anúncio responsivo:** URL final, caminho, os 15 títulos e as 4 descrições do grupo. Fixe o título 1 na posição 1 (ícone de alfinete).
+8. **Negativas:** Palavras-chave > Palavras-chave negativas > adicionar à campanha a lista do fim do `textos.md`. Uma palavra: digite como está; mais de uma: entre aspas.
+9. Crie os recursos (abaixo) e deixe a campanha **pausada** até instalar a conversão (`tools/medicao/LEIA.md`).
+
 ## Importar no Google Ads Editor
 
 Conta > Importar > De arquivo. Importe um CSV por vez, na ordem: `1-campanha.csv`, `2-grupos.csv`, `3-palavras-chave.csv`, `4-anuncios.csv`. Tudo entra **pausado**. Revise antes de publicar.
