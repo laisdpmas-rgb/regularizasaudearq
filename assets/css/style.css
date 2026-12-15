@@ -198,7 +198,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-col
 .form-status{font-variant-numeric:tabular-nums;font-size:.875rem;margin-top:13px;color:var(--rs-mid)}
 .form-status.error{color:var(--rs-error)}
 .form-status.success{color:var(--rs-ink)}
-.form-hint{font-size:.875rem;color:var(--rs-mid);margin:12px 0 0}
+.form-hint{font-size:.875rem;color:var(--rs-mid);margin:20px 0 0}
 
 /* Rodapé */
 .footer{padding:40px 0;background:var(--rs-ink);color:var(--rs-paper)}

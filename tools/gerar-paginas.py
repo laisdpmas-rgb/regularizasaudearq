@@ -362,7 +362,7 @@ dict(
  form_h2='Enviar a planta', form_btn='Enviar a planta pelo WhatsApp', cta_short='Enviar planta',
  form_selects=[('situacao', 'Situação', ['Vou abrir o consultório', 'Vou reformar, ampliar ou mudar de endereço', 'Já tenho licença, de antes da RDC 1002', 'Nunca regularizei', 'Recebi exigência da Vigilância Sanitária']),
                ('planta', 'Tem a planta?', ['Sim', 'Não'])],
- form_hint='A primeira conversa é sem compromisso. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar.',
+ form_hint='O WhatsApp abre com a mensagem pronta. Você confere, anexa a planta e toca em Enviar. A conversa é sem compromisso.',
  hero_micro='A primeira conversa é sem compromisso. O valor vem por escrito, antes de começar.',
  # Título e subtítulo por grupo de anúncio (utm_content na URL final do Google Ads). Sem o parâmetro, vale o h1/nugget padrão.
  hero_var={
@@ -378,7 +378,7 @@ dict(
  desc='Para abrir, reformar, ampliar ou mudar o consultório de endereço, a RDC 1002/2025 exige PBA aprovado. Eu analiso a planta, elaboro o projeto, o memorial e o RRT e organizo o protocolo.',
  h1='Projeto do consultório odontológico para a Vigilância Sanitária, já pela RDC 1002/2025',
  nugget='Para abrir, reformar, ampliar ou mudar o consultório de endereço, a RDC 1002/2025 da Anvisa exige Projeto Básico de Arquitetura (PBA) aprovado pela Vigilância Sanitária. Eu analiso a planta, aponto o que precisa mudar, elaboro o projeto, o memorial e o RRT, e organizo o protocolo.',
- cta1='Enviar a planta pelo WhatsApp', cta_mid='Mande a planta para conferir esses pontos', cta_mid_btn='Enviar a planta pelo WhatsApp', cta_end='Enviar a planta pelo WhatsApp',
+ cta1='Enviar a planta pelo WhatsApp', cta_mid='Quer saber se a sua planta atende a esses pontos?', cta_mid_btn='Enviar a planta pelo WhatsApp', cta_end='Enviar a planta pelo WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Tenho um consultório odontológico e quero enviar a planta.\nRef: ODONTO-RDC1002\n\nCidade/UF: ',
  service='Projeto Básico de Arquitetura (PBA) para consultórios e clínicas odontológicas',
  service_desc='Elaboração do Projeto Básico de Arquitetura (PBA) de consultórios e clínicas odontológicas conforme a RDC 1002/2025, com memorial descritivo, RRT, protocolo e acompanhamento até a primeira manifestação da Vigilância Sanitária, com atendimento em todo o Brasil.',
@@ -395,19 +395,18 @@ dict(
        '<strong>Fluxo:</strong> sempre da área suja para a limpa (art. 29).',
        '<strong>Consultório classe I:</strong> pelo menos 9 m² e 2,20 m de dimensão mínima (art. 14).',
        '<strong>Acessibilidade e sanitário:</strong> já eram obrigatórios; a norma definiu o número de sanitários conforme a classificação do serviço (Perguntas & Respostas, item 3.2.7).'])
-   + p('Essa é uma parte da norma. O diagnóstico confere a sua planta contra ela e contra a regra da Vigilância da sua cidade.'), 'cta'),
+   + p('Esses são só alguns pontos da norma. No diagnóstico, eu confiro a sua planta com a norma inteira e com as regras da Vigilância da sua cidade.'), 'cta'),
   ('O que está incluído',
    ul(['<strong>Diagnóstico técnico</strong>, contratado à parte, com valor combinado por escrito: leio a planta, a atividade e as regras da Vigilância da sua cidade, e digo o que precisa mudar e em que ordem.',
        '<strong>Projeto Básico de Arquitetura (PBA):</strong> plantas com layout, fluxos, dimensões e acabamentos.',
        '<strong>Memorial descritivo e memorial de atividades</strong>, conforme o processo.',
        '<strong>RRT no CAU</strong> em meu nome, porque assumo a responsabilidade técnica pelo PBA.',
-       '<strong>Protocolo e acompanhamento</strong> até a primeira resposta da Vigilância. Quando o órgão exige entrega presencial, o protocolo é feito por você, com a minha orientação.'])
-   + p('<strong>Não incluído:</strong> obra, decoração, taxas públicas e a resposta às exigências da Vigilância, que é um serviço à parte, com valor combinado em proposta.')
-   + p('Eu faço o projeto e a documentação. A análise e a licença são da Vigilância Sanitária, e ninguém pode garantir aprovação.')),
+       '<strong>Protocolo e acompanhamento</strong> até a primeira resposta da Vigilância. Se o órgão exigir entrega presencial, você protocola com a minha orientação.'])
+   + p('<strong>Não incluído:</strong> obra, decoração, taxas públicas e resposta a exigências da Vigilância (serviço à parte, com proposta própria).')
+   + p('Eu entrego o projeto e a documentação. Quem analisa e emite a licença é a Vigilância Sanitária.')),
   ('Do envio da planta ao protocolo',
    ol(['Você manda a planta e conta a cidade e a situação do consultório.', 'Diagnóstico: eu aponto o que precisa mudar.', 'Proposta por escrito, com o prazo do meu trabalho e o valor.', 'Eu elaboro o PBA, o memorial e o RRT.', 'Protocolo e acompanhamento até a primeira resposta da Vigilância.'])
-   + p('São dois prazos diferentes: o meu, que fica na proposta, e o da Vigilância, que é do órgão e varia por cidade.')
-   + p('Se a Vigilância apontar exigências, respondo a cada uma e ajusto o projeto e a documentação. Esse serviço é à parte, com valor combinado em proposta.')),
+   + p('São dois prazos diferentes: o meu, que fica na proposta, e o da Vigilância, que é do órgão e varia por cidade.')),
  ],
  faq=[
   ('Já tenho licença sanitária. Preciso fazer alguma coisa?', 'Precisa conferir. A Anvisa informa que os serviços já licenciados devem se adequar à RDC 1002/2025, inclusive na estrutura física, no prazo de 360 dias contados da publicação da norma, em 16/12/2025, que terminou em dezembro de 2026. O diagnóstico compara o seu consultório com a norma e com a regra da Vigilância da sua cidade.'),
@@ -429,13 +428,13 @@ dict(
  id='lp-exigencia', slug='exigencia-vigilancia-sanitaria', track='click_cta_exigencia', crumb='Exigência da Vigilância Sanitária', robots='noindex,follow',
  form=True, form_abre='Olá! Recebi exigência da Vigilância Sanitária e quero ajuda para responder.', form_ref='EXIGENCIA',
  form_h2='Enviar minha exigência', form_btn='Enviar minha exigência no WhatsApp', cta_short='Enviar exigência',
- form_intro='Eu abro o WhatsApp com a mensagem pronta. Você envia a exigência, a planta e as fotos na conversa.',
+ form_intro='O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a exigência, a planta e as fotos.',
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
- form_hint='A primeira conversa é sem compromisso. A resposta às exigências é um serviço à parte, com valor combinado em proposta. A decisão é sempre da Vigilância Sanitária: não há garantia de aprovação nem de prazo.',
+ form_hint='A conversa é sem compromisso. O valor vem por escrito, antes de começar.',
  steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta por escrito.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
  final_h2='Envie a exigência e saiba o que ela pede da sua clínica.',
- final_p='Envie a exigência e informe a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
+ final_p='Diga a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
  desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica e envio a proposta por escrito.',
  h1='Recebeu exigência da Vigilância Sanitária? Entenda o que mudar e em que ordem.',
@@ -451,12 +450,13 @@ dict(
      'Ajusto o projeto (PBA) e os memoriais quando a exigência pede.',
      'Preparo a documentação técnica para a resposta.',
      'Registro no CAU o RRT dos serviços que você contratar.'])
-   + p('<strong>O que não faz parte do serviço:</strong> execução ou gerenciamento de obras, pagamento ou emissão de taxas públicas em nome do cliente e documentos que não são de arquitetura, como os de rotina e operação da clínica. O Regulariza Saúde elabora o projeto e a documentação: a análise, a decisão e a licença são sempre da Vigilância Sanitária.')),
+   + p('<strong>Não incluído:</strong> obra, taxas públicas e documentos que não são de arquitetura, como os de rotina da clínica.')
+   + p('Eu entrego o projeto e a documentação. Quem analisa, decide e emite a licença é a Vigilância Sanitária.')),
   ('Por que olhar a exigência inteira antes de responder',
    p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
   ('Como funciona',
-   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Você recebe por escrito a análise de cada ponto (o que é de projeto, o que é de documentação e o que depende da obra ou da rotina da clínica), o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no órgão, no formato que ele pede. Quando o órgão exigir entrega presencial de documentos, o protocolo é feito por você, com a minha orientação.'])
-   + p('Se o prazo estiver curto, diga isso logo na primeira mensagem. Em alguns casos o órgão aceita pedido de prorrogação: confira no próprio documento ou com a Vigilância Sanitária.')),
+   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Você recebe por escrito a análise de cada ponto, o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no formato que o órgão pede. Se ele exigir entrega presencial, você protocola com a minha orientação.'])
+   + p('Se o prazo estiver curto, diga logo na primeira mensagem. Alguns órgãos aceitam pedido de prorrogação: confira no próprio documento ou com a Vigilância.')),
  ],
  faq=[
   ('Quanto custa responder às exigências?', 'Depende da quantidade e do tipo de exigência, da área e do município. O valor é definido por orçamento depois que eu vejo a exigência e a planta, e você recebe por escrito antes de começar.'),
@@ -569,7 +569,7 @@ def render(pg):
         h2, body = s[0], s[1]
         secs.append(f'<section class="section prose-section"><div class="wrap"><div class="prose"><h2 class="serif" id="{slug(h2)}">{h2}</h2>{body}</div></div></section>')
         if len(s) > 2 and s[2] == 'cta':
-            secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}.</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", "Pedir diagnóstico pelo WhatsApp"), pg, "meio")}</div></section>')
+            secs.append(f'<section class="cta-band"><div class="wrap"><p class="cta-band-text">{pg["cta_mid"]}{"" if pg["cta_mid"][-1] in "?!." else "."}</p>{wa_link("btn btn-accent", pg.get("cta_mid_btn", "Pedir diagnóstico pelo WhatsApp"), pg, "meio")}</div></section>')
     toc = ''.join(f'<li><a href="#{slug(x[0])}">{x[0]}</a></li>' for x in pg['sections']) + '<li><a href="#faq">Perguntas frequentes</a></li>'
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in pg['faq'])
     related = ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in pg['related'])
