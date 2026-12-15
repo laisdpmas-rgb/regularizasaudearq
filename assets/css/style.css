@@ -606,6 +606,7 @@ a.problem{display:block;color:inherit;text-decoration:none}
 .prose table{width:100%;border-collapse:collapse;font-size:.9375rem}
 .prose th,.prose td{border-bottom:1px solid var(--rs-stone);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
 .prose th{font-weight:600}
-.partner-roles{list-style:none;padding:0;margin:22px 0 8px;display:grid;gap:10px;max-width:60ch}
-.partner-roles li{padding:14px 18px;border-left:3px solid var(--rs-terra,#A8482B);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;color:var(--rs-sand)}
-.partner-roles b{color:var(--rs-paper);font-family:var(--head);font-weight:600;margin-right:4px}
+.partner-roles{list-style:none;padding:0;margin:20px 0 8px;max-width:68ch}
+.partner-roles li{display:grid;grid-template-columns:3.2rem 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rs-stone-faint);color:var(--rs-sand)}
+.partner-roles li:last-child{border-bottom:1px solid var(--rs-stone-faint)}
+.partner-roles b{color:var(--rs-paper);font-family:var(--head);font-weight:600}
