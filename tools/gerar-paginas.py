@@ -33,7 +33,7 @@ def table(head, rows): return '<div class="table-scroll"><table><thead><tr>' + '
 def ol(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
 
 ATUACAO = ul([
-    'Diagnóstico, R$ 390: leio o projeto, a atividade (CNAE), o imóvel e as regras da Vigilância da sua cidade. Se você contratar o PBA, esse valor é abatido por inteiro.',
+    'Diagnóstico: leio o projeto, a atividade (CNAE), o imóvel e as regras da Vigilância da sua cidade. Se você contratar o PBA, esse valor é abatido por inteiro.',
     'Projeto Básico de Arquitetura (PBA) feito a partir do projeto que você já tem.',
     'Memorial descritivo e memorial de atividades, quando o processo pede.',
     'RRT no CAU em meu nome, pelos serviços que você contratar.',
@@ -49,7 +49,7 @@ dict(
  desc='Elaboração de PBA, Memorial Descritivo Sanitário, RRT e documentação para Vigilância Sanitária de clínicas e consultórios. Solicite uma avaliação.',
  h1='Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária',
  nugget='O Projeto Básico de Arquitetura (PBA) é o conjunto de plantas e memorial que a Vigilância Sanitária analisa para ver se a atividade cabe no imóvel: ambientes, fluxos e acabamentos. Eu faço o PBA a partir do projeto que você já tem. Se a sua atividade precisa dele, e em que formato, depende do município e do risco; o diagnóstico responde isso.',
- cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Quer saber se o seu caso precisa de PBA? O diagnóstico custa R$ 390 e é abatido por inteiro do PBA se você contratar o projeto', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
+ cta1='Pedir diagnóstico pelo WhatsApp', cta_mid='Quer saber se o seu caso precisa de PBA? O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto', cta_mid_btn='Pedir diagnóstico pelo WhatsApp', cta_end='Pedir diagnóstico pelo WhatsApp',
  msg='Olá! Gostaria de uma avaliação e orçamento para elaboração de Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária.\n\nCidade/UF: ',
  service='Projeto Básico de Arquitetura (PBA) para Vigilância Sanitária',
  service_desc='Elaboração ou adequação do Projeto Básico de Arquitetura, memoriais descritivos e documentação técnica para avaliação pela Vigilância Sanitária.',
@@ -79,7 +79,7 @@ dict(
   ('Toda clínica precisa de PBA?', 'Não. Depende da atividade (CNAE e procedimentos) e das regras da Vigilância da sua cidade ou do seu estado. Consultório odontológico precisa sempre, pela RDC 1002/2025. Nos outros casos, o diagnóstico diz se o seu precisa.'),
   ('Quem pode elaborar um PBA?', 'É um projeto de arquitetura e engenharia, que deve ser assinado por profissional habilitado, com a responsabilidade técnica registrada em RRT (arquitetos, no CAU) ou ART (engenheiros, no CREA). Os órgãos de Minas Gerais e de São Paulo (capital) pedem esse registro. Confirme sempre a exigência da Vigilância Sanitária local.'),
   ('Posso utilizar a planta arquitetônica existente?', 'Em muitos casos a planta existente é o ponto de partida, mas ela precisa representar o imóvel como ele é e permitir mostrar os ambientes, fluxos e acabamentos que a análise sanitária considera. No diagnóstico eu verifico se ela serve como base ou se será preciso levantar o imóvel novamente.'),
-  ('Quanto custa um projeto para Vigilância Sanitária?', 'O diagnóstico custa R$ 390 e é abatido por inteiro do PBA se você contratar o projeto. O valor do PBA depende da área, da atividade, da documentação que você já tem e do município, e vem por escrito depois do diagnóstico. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
+  ('Quanto custa um projeto para Vigilância Sanitária?', 'O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto. O valor do PBA depende da área, da atividade, da documentação que você já tem e do município, e vem por escrito depois do diagnóstico. Taxas públicas, quando existirem, são separadas e pagas pelo próprio cliente.'),
   ('Quanto tempo demora o processo de aprovação?', 'São dois prazos. O do meu trabalho fica na proposta. O de análise é da Vigilância e muda de órgão para órgão, por isso ninguém pode prometer data de aprovação.'),
  ],
  related=[('LTA e avaliação físico-funcional em São Paulo', '/laudo-tecnico-de-avaliacao-lta-sao-paulo/'), ('Projeto para Vigilância Sanitária em Minas Gerais', '/projeto-arquitetonico-vigilancia-sanitaria-mg/'), ('Consultórios e clínicas odontológicas', '/projeto-vigilancia-sanitaria-consultorio-odontologico/'), ('Clínicas de estética', '/projeto-vigilancia-sanitaria-clinica-estetica/')],
@@ -319,7 +319,7 @@ dict(
    p('Projeto de clínica ou consultório precisa responder às normas sanitárias, como a RDC 50 da Anvisa, e às regras do órgão local: fluxos limpos e sujos, barreiras físicas, pontos de água, ventilação, revestimentos laváveis e memorial descritivo próprio.')
    + p('Se você recebeu um pedido assim, não precisa recusar o cliente nem arriscar retrabalho na obra. Eu cuido da parte sanitária, e o seu projeto e a sua identidade continuam sendo o ponto de partida.')),
   ('O que eu faço a partir do seu projeto',
-   ul(['Diagnóstico, R$ 390: leio o projeto, a atividade e as regras do município e aponto o que precisa mudar. Se o PBA for contratado, esse valor é abatido por inteiro.',
+   ul(['Diagnóstico: leio o projeto, a atividade e as regras do município e aponto o que precisa mudar. Se o PBA for contratado, esse valor é abatido por inteiro.',
        'Elaboração do Projeto Básico de Arquitetura (PBA) a partir do seu projeto.',
        'Memorial Descritivo Sanitário e Memorial de Atividades, conforme o processo.',
        'Registro do RRT no CAU em meu nome, porque assumo a responsabilidade técnica pelo PBA.',
@@ -347,6 +347,7 @@ dict(
 # ------------------------------------------------------------------ PBA ODONTOLOGIA (página de anúncio)
 # Pendências da Laís (ficam fora do texto publicado até ela confirmar). `python3 tools/checar.py` lista todas.
 # CONFIRMAR: nome exato do curso no certificado (hoje: Pós-graduação em Arquitetura Hospitalar, Faculdade Israelita de Ciências da Saúde Albert Einstein, 2022).
+# Valores de honorários não são publicados no site nem em anúncios: Código de Ética do CAU (Resolução CAU/BR 52/2013, regra 5.2.3), honorários só quando solicitado.
 # CONFIRMAR: primeira conversa é sem custo? Hoje a página diz só "sem compromisso".
 # CONFIRMAR: tempo de resposta no WhatsApp e quem responde (passo 1 de "Como funciona").
 # CONFIRMAR: prazo típico do PBA, forma de pagamento e contrato (FAQ "Quanto custa").
@@ -370,7 +371,7 @@ dict(
  },
  steps=['Você envia a planta que já tem.', 'Eu aponto o que mudar e envio a proposta por escrito.', 'Eu elaboro o PBA e organizo o protocolo.'],
  final_h2='Mande a planta e saiba o que muda no seu consultório.',
- final_p='Diga a cidade e a situação. Na primeira conversa eu entendo o seu caso e digo por onde começar. O diagnóstico custa R$ 390 e é abatido por inteiro do PBA se você contratar o projeto.',
+ final_p='Diga a cidade e a situação. Na primeira conversa eu entendo o seu caso e digo por onde começar. O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto.',
  title='Projeto do consultório odontológico para a Vigilância Sanitária, RDC 1002/2025 | Regulariza Saúde',
  desc='Para abrir, reformar, ampliar ou mudar o consultório de endereço, a RDC 1002/2025 exige PBA aprovado. Eu analiso a planta, elaboro o projeto, o memorial e o RRT e organizo o protocolo.',
  h1='Projeto do consultório odontológico para a Vigilância Sanitária, já pela RDC 1002/2025',
@@ -394,7 +395,7 @@ dict(
        '<strong>Acessibilidade e sanitário:</strong> já eram obrigatórios; a norma definiu o número de sanitários conforme a classificação do serviço (Perguntas & Respostas, item 3.2.7).'])
    + p('Esses são só alguns pontos da norma. No diagnóstico, eu confiro a sua planta com a norma inteira e com as regras da Vigilância da sua cidade.'), 'cta'),
   ('O que está incluído',
-   ul(['<strong>Diagnóstico técnico, R$ 390</strong>, abatido por inteiro do PBA se você contratar o projeto: leio a planta, a atividade e as regras da Vigilância da sua cidade, e digo o que precisa mudar e em que ordem.',
+   ul(['<strong>Diagnóstico técnico</strong>, pago e abatido por inteiro do PBA se você contratar o projeto: leio a planta, a atividade e as regras da Vigilância da sua cidade, e digo o que precisa mudar e em que ordem.',
        '<strong>Projeto Básico de Arquitetura (PBA):</strong> plantas com layout, fluxos, dimensões e acabamentos.',
        '<strong>Memorial descritivo e memorial de atividades</strong>, conforme o processo.',
        '<strong>RRT no CAU</strong> em meu nome, porque assumo a responsabilidade técnica pelo PBA.',
@@ -413,7 +414,7 @@ dict(
   ('Posso protocolar o projeto eu mesmo?', 'O PBA precisa de responsável técnico habilitado, com RRT ou ART. Quando a Vigilância da sua cidade pede entrega presencial, o protocolo é feito por você, com a minha orientação. Quem pode protocolar varia por local.'),
   ('E se a Vigilância pedir alterações?', 'Eu respondo às exigências e ajusto o projeto e a documentação. É um serviço à parte, com valor combinado em proposta, e não é possível garantir a aprovação.'),
   ('Vou precisar fechar o consultório?', 'Fazer o projeto não exige fechar. Se a adequação pedir obra, o tempo parado depende do que precisa mudar. O diagnóstico mostra o que muda e em que ordem.'),
-  ('Quanto custa?', 'O diagnóstico custa R$ 390 e é abatido por inteiro do PBA se você contratar o projeto. O valor do PBA depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
+  ('Quanto custa?', 'O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto. O valor do PBA depende da área, da atividade, do estado da documentação e do município, e é definido por orçamento depois que eu conheço o seu projeto. Você recebe por escrito, antes de começar.'),
   ('Não tenho a planta. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
   ('Você atende a minha cidade?', 'Sim. O atendimento é remoto, em todo o Brasil. O que muda de um município para outro são as regras da Vigilância local, que eu confiro no diagnóstico.'),
  ],
@@ -428,14 +429,14 @@ dict(
  form_intro='O botão abre o WhatsApp com a mensagem pronta. Na conversa, você envia a exigência, a planta e as fotos.',
  form_selects=[('tipo', 'Estabelecimento', ['Consultório ou clínica odontológica', 'Consultório ou clínica médica', 'Clínica de estética', 'Outro serviço de saúde']),
                ('prazo', 'Prazo para responder', ['Menos de 15 dias', 'De 15 a 30 dias', 'Mais de 30 dias', 'Não sei ou já venceu'])],
- form_hint='A conversa é sem compromisso. A análise custa a partir de R$ 227, e você sabe o valor exato antes de começar.',
- steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto (a partir de R$ 227) e envio a proposta da resposta.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
+ form_hint='A conversa é sem compromisso. A análise é paga, e você sabe o valor antes de começar.',
+ steps=['Você envia a exigência recebida e a planta.', 'Eu analiso cada ponto e envio a proposta da resposta.', 'Eu ajusto o projeto, a documentação e protocolo a resposta.'],
  final_h2='Envie a exigência e saiba o que ela pede da sua clínica.',
- final_p='Diga a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar. A análise custa a partir de R$ 227.',
+ final_p='Diga a cidade e o prazo do órgão. Na primeira conversa eu entendo o seu caso e digo por onde começar. A análise é paga, com valor informado antes.',
  title='Exigência da Vigilância Sanitária em clínica: resposta técnica | Regulariza Saúde',
- desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica. Análise a partir de R$ 227.',
+ desc='Recebeu exigência da Vigilância Sanitária? Eu analiso cada ponto, ajusto o projeto e a documentação da sua clínica. A análise é paga, com valor informado antes.',
  h1='Recebeu exigência da Vigilância Sanitária? Entenda o que mudar e em que ordem.',
- nugget='Envie a exigência e a planta pelo WhatsApp. Eu analiso cada ponto, separo o que é de projeto e o que é de documentação, e digo o que mudar e em que ordem. A análise custa a partir de R$ 227.',
+ nugget='Envie a exigência e a planta pelo WhatsApp. Eu analiso cada ponto, separo o que é de projeto e o que é de documentação, e digo o que mudar e em que ordem. A análise é paga, com valor informado antes.',
  cta1='Enviar minha exigência no WhatsApp', cta_mid='Envie a exigência que você recebeu', cta_mid_btn='Enviar minha exigência no WhatsApp', cta_end='Enviar minha exigência no WhatsApp',
  msg='Olá! Vim pelo site do Regulariza Saúde. Recebi exigência da Vigilância Sanitária e quero ajuda para responder.\nRef: EXIGENCIA\n\nCidade/UF: ',
  service='Resposta técnica às exigências da Vigilância Sanitária',
@@ -452,11 +453,11 @@ dict(
   ('Por que olhar a exigência inteira antes de responder',
    p('Responder item por item, sem olhar o conjunto, pode gerar uma nova exigência: uma mudança de layout para atender um ponto às vezes afeta outro fluxo. Por isso eu leio a exigência inteira, com a planta, antes de propor o que mudar.'), 'cta'),
   ('Como funciona',
-   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Você recebe por escrito a análise de cada ponto (a partir de R$ 227) e a proposta da resposta, com o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no formato que o órgão pede. Se ele exigir entrega presencial, você protocola com a minha orientação.'])
+   ol(['Você me envia a exigência, a planta e fotos do espaço, e informa o prazo do órgão.', 'Você recebe por escrito a análise de cada ponto e a proposta da resposta, com o prazo do meu trabalho e o valor.', 'Eu ajusto o projeto e a documentação, como combinado na proposta.', 'Eu protocolo a resposta no formato que o órgão pede. Se ele exigir entrega presencial, você protocola com a minha orientação.'])
    + p('Se o prazo estiver curto, diga logo na primeira mensagem. Alguns órgãos aceitam pedido de prorrogação: confira no próprio documento ou com a Vigilância.')),
  ],
  faq=[
-  ('Quanto custa responder às exigências?', 'São duas etapas. A análise custa a partir de R$ 227; o valor exato depende da quantidade de itens e da área, e eu informo antes de começar. Depois, você recebe por escrito o valor da resposta, que é o ajuste do projeto e da documentação.'),
+  ('Quanto custa responder às exigências?', 'São duas etapas. A análise é paga; o valor depende da quantidade de itens e da área, e eu informo antes de começar. Depois, você recebe por escrito o valor da resposta, que é o ajuste do projeto e da documentação.'),
   ('O prazo para responder está curto. E agora?', 'Informe o prazo na primeira mensagem. Antes de fechar, eu digo por escrito o prazo do meu trabalho, para você ver se dá tempo antes de decidir.'),
   ('Você garante que a Vigilância vai aceitar a resposta?', 'Não. A análise e a decisão são sempre da Vigilância Sanitária. O que eu entrego é o projeto e a documentação ajustados a cada ponto da exigência.'),
   ('Não tenho a planta da clínica. E agora?', 'Nesse caso o levantamento de medidas é feito no local, por mim ou por um arquiteto parceiro. Como isso muda o orçamento, conte o seu caso no WhatsApp e eu explico como fica na sua cidade.'),
@@ -534,7 +535,7 @@ def lp_form(pg):
             + ''.join(f'<div class="field full"><label for="{i}">{l} *</label><select id="{i}" name="{i}" required>{opts(o)}</select></div>' for i, l, o in lp_selects(pg)) + '</div>'
             '<label class="privacy"><input type="checkbox" id="privacidade" required><span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e concordo em abrir o WhatsApp com estes dados. *</span></label>'
             f'<button class="btn btn-accent form-submit" type="submit">{pg.get("form_btn", "Pedir diagnóstico no WhatsApp")}</button>'
-            f'<p class="form-hint">{pg.get("form_hint", "A primeira conversa é sem compromisso. O diagnóstico custa R$ 390 e é abatido por inteiro do PBA se você contratar o projeto. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar, e manda a planta e as fotos na conversa.")}</p>'
+            f'<p class="form-hint">{pg.get("form_hint", "A primeira conversa é sem compromisso. O diagnóstico é pago, e o valor é abatido por inteiro do PBA se você contratar o projeto. O WhatsApp abre com a mensagem pronta: você confere e toca em Enviar, e manda a planta e as fotos na conversa.")}</p>'
             '<noscript><p class="form-hint">Sem JavaScript, este formulário não abre o WhatsApp. ' + wa_link('text-link', 'Fale direto pelo WhatsApp', pg, 'formulario-sem-js') + '</p></noscript>'
             '<div id="formStatus" class="form-status" role="status" aria-live="polite"></div></form>')
 
