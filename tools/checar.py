@@ -29,4 +29,6 @@ s = open('index.html', encoding='utf-8').read()
 visivel = re.findall(r'<summary>(.*?)</summary>', s)
 ld = [q['name'] for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S) for n in json.loads(j).get('@graph', []) if n.get('@type') == 'FAQPage' for q in n['mainEntity']]
 if visivel != ld: erros.append('index.html: perguntas do FAQ visível diferem do JSON-LD')
+pend = [l.split('CONFIRMAR:', 1)[1].strip() for l in open('tools/gerar-paginas.py') if '# CONFIRMAR:' in l]
+if pend: print(f'aviso: {len(pend)} pendências a confirmar (fora do texto publicado):\n- ' + '\n- '.join(pend))
 print('\n'.join(erros) or 'ok'); sys.exit(1 if erros else 0)
