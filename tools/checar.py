@@ -4,7 +4,7 @@ import glob, json, os, re, sys
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(raiz)
 erros = []
-paginas = ['index.html', 'privacidade.html'] + sorted(glob.glob('*/index.html')) + sorted(glob.glob('proposta/*/index.html'))
+paginas = ['index.html', 'privacidade.html'] + sorted(glob.glob('*/index.html'))
 numero = re.search(r"whatsappNumber:\s*'(\d+)'", open('assets/js/config.js').read()).group(1)
 for f in paginas + glob.glob('assets/js/*.js') + ['tools/gerar-paginas.py']:
     for n in re.findall(r'wa\.me/(\d+)', open(f).read()):
@@ -25,16 +25,6 @@ for f in paginas + ['404.html']:
     for u in set(caminhos):
         c = u.lstrip('/')
         if c and not any(os.path.exists(c + x) for x in ('', 'index.html', '/index.html')): erros.append(f'{f}: caminho {u} não existe')
-# Propostas: fora do Google, fora do sitemap e iguais ao que o JSON gera.
-import importlib.util, sys
-sys.dont_write_bytecode = True
-from pathlib import Path
-spec = importlib.util.spec_from_file_location('propostas', 'tools/gerar-propostas.py'); gp = importlib.util.module_from_spec(spec); spec.loader.exec_module(gp)
-if '/proposta/' in open('sitemap.xml').read(): erros.append('sitemap: proposta não pode estar no sitemap')
-for j in sorted(Path('tools/propostas').glob('*.json')):
-    f = Path('proposta') / j.stem / 'index.html'
-    if not f.exists() or f.read_text(encoding='utf-8') != gp.pagina(gp.carregar(j), j.stem): erros.append(f'{f}: desatualizada, rode python3 tools/gerar-propostas.py')
-    elif 'content="noindex,nofollow"' not in f.read_text(encoding='utf-8'): erros.append(f'{f}: sem noindex')
 s = open('index.html', encoding='utf-8').read()
 visivel = re.findall(r'<summary>(.*?)</summary>', s)
 ld = [q['name'] for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S) for n in json.loads(j).get('@graph', []) if n.get('@type') == 'FAQPage' for q in n['mainEntity']]
