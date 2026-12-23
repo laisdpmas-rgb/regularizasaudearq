@@ -248,7 +248,7 @@ async function telaProposta(id) {
       const opcao = aceite.versao === p.versao ? [['Opção', p.dados.opcoes[aceite.opcao].nome]] : [];
       $('resumo').append(el('h2', { textContent: `Aceite da versão ${aceite.versao}` }), el('dl', {}, ...[
         ['Quem contrata', aceite.contratante], ['CPF ou CNPJ', aceite.documento], ...opcao, ['E-mail confirmado', aceite.email],
-        ['Data', new Date(aceite.aceito_em).toLocaleString('pt-BR')], ['IP', aceite.ip], ['Registro do conteúdo', aceite.conteudo_hash],
+        ['Data', new Date(aceite.aceito_em).toLocaleString('pt-BR')], ['IP', aceite.ip], ['Código de verificação', aceite.conteudo_hash],
       ].map(([nome, valor]) => el('div', {}, el('dt', { textContent: nome }), el('dd', { textContent: valor })))));
     }
     const link = `${location.origin}/propostas/${p.slug}`;

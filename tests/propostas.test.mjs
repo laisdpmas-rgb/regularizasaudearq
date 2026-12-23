@@ -233,7 +233,7 @@ test('aceite recusado: dados ruins, versão antiga, vencida, código velho, tent
   await pool.query(`UPDATE codigos SET criado_em = now() WHERE id = $1`, [pedido]);
   await pool.query(`UPDATE propostas SET dados = jsonb_set(dados, '{validade}', to_jsonb($2::text)) WHERE id = $1`, [p.id, hoje(-1)]);
   assert.equal((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).status, 409);
-  assert.match((await cliente(p.slug)).texto, /prazo desta proposta terminou/);
+  assert.match((await cliente(p.slug)).texto, /Esta proposta venceu/);
   assert.equal((await ver(p)).aceites.length, 0);
 });
 

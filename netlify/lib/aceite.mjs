@@ -84,9 +84,9 @@ async function aceitar(pool, slug, f, { enviarEmail, ip, navegador, origem }) {
 
   // O aceite já está gravado: falha de e-mail só vira registro no histórico.
   const { p, a, dona } = r, o = p.dados.opcoes[a.opcao], url = `${origem}/propostas/${slug}`;
-  const linhas = [`Opção: ${o.nome}, ${reais(o.valor)}. ${pagamento(o)}`, `Quem contrata: ${a.contratante}.`, `Aceite em ${momentoBR(a.aceito_em)}, horário de Brasília. Versão ${a.versao}. Registro do conteúdo: ${a.conteudo_hash}`];
+  const linhas = [`Opção: ${o.nome}, ${reais(o.valor)}. ${pagamento(o)}`, `Quem contrata: ${a.contratante}.`, `Aceite em ${momentoBR(a.aceito_em)}, horário de Brasília. Versão ${a.versao}. Código de verificação do texto aceito: ${a.conteudo_hash}`];
   const envios = await Promise.allSettled([
-    enviarEmail({ para: a.email, responder: dona, assunto: `Proposta ${p.numero} aceita`, paragrafos: [`Recebemos o aceite da proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'O próximo passo é o pagamento. As instruções seguem pelo contato combinado com você.'], botao: { texto: 'Ver a proposta', url } }),
+    enviarEmail({ para: a.email, responder: dona, assunto: `Proposta ${p.numero} aceita`, paragrafos: [`Recebemos o aceite da proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'O próximo passo é o pagamento. Vamos enviar as instruções pelo contato que você informou.'], botao: { texto: 'Ver a proposta', url } }),
     ...(dona ? [enviarEmail({ para: dona, assunto: `Aceite recebido: proposta ${p.numero}`, paragrafos: [`${p.dados.cliente.nome} aceitou a proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'Falta o pagamento.'], botao: { texto: 'Abrir no painel', url: `${origem}/painel/#/proposta/${p.id}` } })] : []),
   ]);
   for (const e of envios) {
@@ -98,7 +98,7 @@ async function montar(pool, slug, { pedido: id = '', erro, valores } = {}) {
   const p = await porSlug(pool, slug);
   const s = situacao(p);
   if (s === 'rascunho') return paginaAviso('Esta proposta está sendo atualizada', 'A nova versão vai aparecer neste mesmo endereço assim que ficar pronta.', p.numero);
-  if (s === 'expirada') return paginaAviso('O prazo desta proposta terminou', 'Se ainda fizer sentido para você, peça uma versão atualizada.', p.numero);
+  if (s === 'expirada') return paginaAviso('Esta proposta venceu', 'Se você ainda quiser contratar, peça uma versão atualizada.', p.numero);
   if (s === 'cancelada') return paginaAviso('Esta proposta foi cancelada', 'Em caso de dúvida, fale com a gente.', p.numero);
   const { rows: [aceite] } = await pool.query('SELECT * FROM aceites WHERE proposta_id = $1 AND versao = $2', [p.id, p.versao]);
   let pedido;

@@ -17,8 +17,8 @@ export const momentoBR = (d) => new Date(d).toLocaleString('pt-BR', { timeZone: 
 export const declaracao = (p) =>
   `Li e aceito o objeto, o escopo, os entregáveis, o que não está incluído, o prazo, as revisões, o valor e as condições da proposta ${p.numero}, versão ${p.versao}.`;
 export const pagamento = (o) => (o.entrada === 50
-  ? `Metade na contratação (${reais(Math.ceil(o.valor / 2))}) e metade ${o.segundaParcela || 'depois'} (${reais(Math.floor(o.valor / 2))}). Pix, ou cartão em até 6x sem juros em cada parte.`
-  : 'Pix, ou cartão em até 6x sem juros.');
+  ? `Metade na contratação (${reais(Math.ceil(o.valor / 2))}) e metade ${o.segundaParcela || 'depois'} (${reais(Math.floor(o.valor / 2))}). Cada parte no Pix ou em até 6x sem juros no cartão.`
+  : 'No Pix ou em até 6x sem juros no cartão.');
 
 const whats = (numero) => `https://wa.me/5537998287505?text=${encodeURIComponent(numero ? `Olá! É sobre a proposta ${numero}.` : 'Olá! É sobre uma proposta.')}`;
 const paragrafos = (t) => t.split(/\n+/).map((x) => html`<p>${x}</p>`);
@@ -85,9 +85,9 @@ const comprovante = (p, a) => html`<div class="aceitar feito">
       <div><dt>Quem contrata</dt><dd>${a.contratante}</dd></div>
       <div><dt>Opção</dt><dd>${p.dados.opcoes[a.opcao].nome}, ${reais(p.dados.opcoes[a.opcao].valor)}</dd></div>
       <div><dt>Proposta</dt><dd>${p.numero}, versão ${p.versao}</dd></div>
-      <div><dt>Registro do conteúdo aceito</dt><dd class="hash">${a.conteudo_hash}</dd></div>
+      <div><dt>Código de verificação do texto aceito</dt><dd class="hash">${a.conteudo_hash}</dd></div>
     </dl>
-    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. As instruções seguem pelo contato combinado com você.</p>`}
+    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Vamos enviar as instruções pelo contato que você informou.</p>`}
   </div>`;
 
 // aceite: a linha de aceites, se já houve. pedido: código enviado e ainda não digitado.
@@ -96,7 +96,7 @@ export function paginaProposta(p, { aceite, pedido, erro, valores, previa } = {}
   const bloco = (classe, titulo, corpo, id) => html`<section class="${classe}"${id ? html` id="${id}"` : ''}><div class="wrap"><h2>${titulo}</h2>${corpo}</div></section>`;
   const fato = (nome, valor) => valor && html`<div><dt>${nome}</dt><dd>${valor}</dd></div>`;
   return moldura(`Proposta ${p.numero}`, html`
-${previa && html`<p class="previa">Prévia: só você vê esta página. O cliente vê assim, com o aceite liberado.</p>`}
+${previa && html`<p class="previa">Prévia: só você vê esta página. Para o cliente, o aceite fica liberado.</p>`}
 <header class="abertura"><div class="texto">
   ${logo}
   <p class="numero">Proposta ${p.numero}${p.versao > 1 && `, versão ${p.versao}`}</p>
@@ -117,7 +117,7 @@ ${bloco('', 'Investimento', html`<ul class="opcoes">${opcoes(d)}</ul>
 ${bloco('salvia', 'Aceite', html`${erro && html`<p class="erro" role="alert">${erro}</p>`}${aceite ? comprovante(p, aceite) : pedido ? formularioCodigo(p, pedido) : formulario(p, { valores, previa })}`, 'aceite')}
 </main>
 <footer class="fecho"><div class="wrap">
-  <div><h2>Ficou alguma dúvida?</h2><p>Escreva antes de aceitar. O escopo e o valor só mudam com uma nova versão desta proposta.</p></div>
+  <div><h2>Ficou alguma dúvida?</h2><p>Fale com a gente antes de aceitar. Depois do aceite, mudança de escopo ou de valor exige uma nova versão e um novo aceite.</p></div>
   <a class="btn btn-accent" href="${whats(p.numero)}">Falar no WhatsApp</a>
   <p class="creditos">Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, CAU PJ61588-1</p>
 </div></footer>`, !previa);

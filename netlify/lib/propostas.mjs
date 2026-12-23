@@ -195,7 +195,7 @@ async function enviarPorEmail(pool, id, autor, { enviarEmail, origem }) {
       para: cliente.email,
       responder: autor.includes('@') ? autor : null,
       assunto: `Proposta ${p.numero}: ${titulo}`,
-      paragrafos: [`Olá, ${cliente.nome}.`, `A proposta ${p.numero}, ${titulo}, está pronta. Nela você encontra o escopo, o que não está incluído, o prazo e o investimento.`, `Ela vale até ${dataBR(validade)}. Este endereço é só seu: quem tiver o link consegue ler a proposta.`],
+      paragrafos: [`Olá, ${cliente.nome}.`, `A proposta ${p.numero}, ${titulo}, está pronta. Nela você encontra o escopo, o que não está incluído, o prazo e o investimento.`, `Ela vale até ${dataBR(validade)}. Quem tiver o link consegue ler a proposta, então repasse só a quem participa da decisão.`],
       botao: { texto: 'Abrir a proposta', url: `${origem}/propostas/${p.slug}` },
     });
   } catch (e) {
