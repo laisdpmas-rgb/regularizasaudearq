@@ -90,6 +90,8 @@ export function pendencias(d) {
     [!d.opcoes.length || d.opcoes.some((o) => !o.valor || !o.nome), 'nome e valor de cada opção'],
     [d.opcoes.some((o) => o.entrada === 50 && !o.segundaParcela), 'quando a segunda metade é paga'],
     [d.validade < hoje(), 'validade a partir de hoje'],
+    // Só casa com texto: no JSON, listas começam com [" ou [{.
+    [/\[[^\]"{[]+\]/.test(JSON.stringify(d)), 'trechos entre colchetes, como [área]'],
   ].filter(([falta]) => falta).map(([, nome]) => nome);
 }
 

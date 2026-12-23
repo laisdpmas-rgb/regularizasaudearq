@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { NetlifyDB } from '@netlify/database-dev';
 import { getDatabase } from '@netlify/database';
 import { verifyRequestOrigin } from '@netlify/identity';
-import { atender, hoje } from '../netlify/lib/propostas.mjs';
+import { atender, hoje, pendencias } from '../netlify/lib/propostas.mjs';
 import { documentoValido } from '../netlify/lib/documento.mjs';
 import { lerValor, mostrarValor } from '../painel/util.js';
 
@@ -53,6 +53,7 @@ test('enviar exige o essencial, guarda a versão e editar depois abre outra vers
   assert.match(r.corpo.erro, /nome do cliente/);
   p = (await api('PUT', `propostas/${p.id}`, { revisao: p.revisao, dados: completo(p.dados) })).corpo;
   assert.deepEqual(p.pendencias, []);
+  assert.deepEqual(pendencias({ ...p.dados, objeto: 'Área do projeto: [área] m².' }), ['trechos entre colchetes, como [área]']);
   p = (await api('POST', `propostas/${p.id}/enviar`, { revisao: p.revisao })).corpo;
   assert.equal(p.situacao, 'enviada');
   p = (await api('PUT', `propostas/${p.id}`, { revisao: p.revisao, dados: { ...p.dados, titulo: 'Outro' } })).corpo;
