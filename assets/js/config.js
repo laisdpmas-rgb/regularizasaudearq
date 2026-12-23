@@ -11,3 +11,5 @@ window.RS_CONFIG = {
   // Meta (Facebook/Instagram): ID do Pixel, só dígitos. Vazio = nada é carregado. Também só depois do aceite.
   metaPixelId: ''
 };
+// Os e-mails de convite e de nova senha do painel sempre apontam para a página inicial: leva o link ao painel.
+if (/^#(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/painel/' + location.hash);
