@@ -8,6 +8,8 @@ export class Erro extends Error {
 
 // Aceita e ainda sem pagamento também muda: abre nova versão, que pede novo aceite.
 const EDITAVEIS = ['rascunho', 'enviada', 'visualizada', 'aguardando_aceite', 'aguardando_pagamento'];
+// O pagamento é combinado fora do site: a dona confirma no painel e avança a proposta até a conclusão.
+const PROXIMO = { aguardando_pagamento: 'contratada', contratada: 'em_execucao', em_execucao: 'concluida' };
 export const COM_VALIDADE = ['enviada', 'visualizada', 'aguardando_aceite'];
 export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -175,13 +177,16 @@ async function acao(pool, id, nome, corpo, autor) {
       if (faltam.length) throw new Erro(422, `Antes de enviar, preencha: ${faltam.join(', ')}.`);
       await c.query('INSERT INTO versoes (proposta_id, versao, dados) VALUES ($1, $2, $3)', [id, p.versao, p.dados]);
       await gravar(`status = 'enviada'`);
+    } else if (nome === 'avancar') {
+      if (!PROXIMO[p.status]) throw new Erro(409, 'Esta proposta não tem próxima etapa.');
+      await gravar(`status = '${PROXIMO[p.status]}'`);
     } else if (nome === 'cancelar') {
       if (!EDITAVEIS.includes(p.status)) throw new Erro(409, 'Esta proposta não pode ser cancelada.');
       await gravar(`status = 'cancelada'`);
     } else {
       await gravar(`arquivada = ${nome === 'arquivar'}`);
     }
-    await evento(c, p, { enviar: 'enviada', cancelar: 'cancelada', arquivar: 'arquivada', desarquivar: 'desarquivada' }[nome], autor);
+    await evento(c, p, { enviar: 'enviada', cancelar: 'cancelada', avancar: PROXIMO[p.status], arquivar: 'arquivada', desarquivar: 'desarquivada' }[nome], autor);
     return completa(c, id);
   });
 }
@@ -237,6 +242,7 @@ export async function rotear(req, pool, autor, enviarEmail) {
     case 'POST propostas/:id/email': return enviarPorEmail(pool, id, autor, { enviarEmail, origem: new URL(req.url).origin });
     case 'PUT propostas/:id': return salvar(pool, id, corpo, autor);
     case 'POST propostas/:id/enviar':
+    case 'POST propostas/:id/avancar':
     case 'POST propostas/:id/cancelar':
     case 'POST propostas/:id/arquivar':
     case 'POST propostas/:id/desarquivar': return acao(pool, id, verbo, corpo, autor);

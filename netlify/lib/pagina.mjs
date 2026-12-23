@@ -87,7 +87,7 @@ const comprovante = (p, a) => html`<div class="aceitar feito">
       <div><dt>Proposta</dt><dd>${p.numero}, versão ${p.versao}</dd></div>
       <div><dt>Código de verificação do texto aceito</dt><dd class="hash">${a.conteudo_hash}</dd></div>
     </dl>
-    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Vamos enviar as instruções pelo contato que você informou.</p>`}
+    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber o link pelo WhatsApp.</p>`}
   </div>`;
 
 // aceite: a linha de aceites, se já houve. pedido: código enviado e ainda não digitado.

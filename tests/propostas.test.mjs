@@ -260,3 +260,19 @@ test('envio da proposta por e-mail só com o link liberado', async () => {
   assert.equal((await api('POST', `propostas/${p.id}/email`)).status, 503);
   falhar = false;
 });
+
+test('pagamento confirmado à mão: só depois do aceite, uma etapa por vez', async () => {
+  const p = await enviada();
+  assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: p.revisao })).status, 409);
+  const { pedido } = await cliente(p.slug, dadosAceite);
+  await cliente(p.slug, { acao: 'aceitar', pedido, codigo: codigoDaCaixa() });
+  let q = await ver(p);
+  const antiga = q.revisao;
+  for (const etapa of ['contratada', 'em_execucao', 'concluida']) {
+    q = (await api('POST', `propostas/${p.id}/avancar`, { revisao: q.revisao })).corpo;
+    assert.deepEqual([q.status, q.editavel, q.eventos[0].tipo], [etapa, false, etapa]);
+  }
+  // Clique repetido com a revisão antiga não pula etapa.
+  assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: antiga })).status, 409);
+  assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: q.revisao })).status, 409);
+});

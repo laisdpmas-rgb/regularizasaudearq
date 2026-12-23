@@ -3,7 +3,7 @@ import { lerValor, mostrarValor } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const SITUACOES = { rascunho: 'Rascunho', enviada: 'Enviada', visualizada: 'Visualizada', aguardando_aceite: 'Aguardando aceite', aguardando_pagamento: 'Aguardando pagamento', pagamento_pendente: 'Pagamento pendente', contratada: 'Contratada', em_execucao: 'Em execução', concluida: 'Concluída', expirada: 'Expirada', cancelada: 'Cancelada' };
-const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Link liberado', email: 'E-mail enviado ao cliente', visualizada: 'Aberta pelo cliente', codigo: 'Código de aceite enviado ao cliente', aceita: 'Aceita pelo cliente', email_falhou: 'Um e-mail do aceite não saiu', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
+const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Link liberado', email: 'E-mail enviado ao cliente', visualizada: 'Aberta pelo cliente', codigo: 'Código de aceite enviado ao cliente', aceita: 'Aceita pelo cliente', contratada: 'Pagamento confirmado', em_execucao: 'Execução iniciada', concluida: 'Concluída', email_falhou: 'Um e-mail do aceite não saiu', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
 
 // Tudo que vem do banco entra por textContent, nunca por innerHTML.
 function el(tag, props = {}, ...filhos) {
@@ -38,6 +38,11 @@ async function executar(botao, fn) {
   try { return await fn(); } catch (e) { avisar(e.message, true); } finally { if (botao) botao.disabled = false; }
 }
 const dataBR = (iso) => iso.split('-').reverse().join('/');
+const AVANCAR = {
+  aguardando_pagamento: ['Confirmar pagamento', 'Confirme só depois de ver o valor na sua conta. A proposta vira Contratada e não pode mais ser alterada nem cancelada. Continuar?'],
+  contratada: ['Iniciar execução', 'Marcar o serviço como em execução?'],
+  em_execucao: ['Concluir', 'Marcar o serviço como concluído?'],
+};
 const seloSituacao = (s) => el('span', { className: `situacao s-${s}`, textContent: SITUACOES[s] });
 
 // ---- Alterações não salvas
@@ -266,6 +271,7 @@ async function telaProposta(id) {
         await agir('email')();
         avisar(`E-mail enviado para ${p.dados.cliente.email}.`);
       })] : []),
+      ...(AVANCAR[p.status] ? [botao(AVANCAR[p.status][0], async () => { if (confirm(AVANCAR[p.status][1])) await agir('avancar')(); }, 'btn btn-accent')] : []),
       el('a', { className: 'btn btn-outline', href: `/api/painel/propostas/${id}/ver`, target: '_blank', textContent: 'Ver como cliente' }),
       botao('Duplicar', async () => {
         exigirSalvo();
