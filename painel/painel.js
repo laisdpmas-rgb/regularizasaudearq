@@ -3,7 +3,7 @@ import { lerValor, mostrarValor } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const SITUACOES = { rascunho: 'Rascunho', enviada: 'Enviada', visualizada: 'Visualizada', aguardando_aceite: 'Aguardando aceite', aguardando_pagamento: 'Aguardando pagamento', pagamento_pendente: 'Pagamento pendente', contratada: 'Contratada', em_execucao: 'Em execução', concluida: 'Concluída', expirada: 'Expirada', cancelada: 'Cancelada' };
-const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Marcada como enviada', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
+const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Link liberado', email: 'E-mail enviado ao cliente', visualizada: 'Aberta pelo cliente', codigo: 'Código de aceite enviado ao cliente', aceita: 'Aceita pelo cliente', email_falhou: 'Um e-mail do aceite não saiu', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
 
 // Tudo que vem do banco entra por textContent, nunca por innerHTML.
 function el(tag, props = {}, ...filhos) {
@@ -227,7 +227,8 @@ async function telaProposta(id) {
   };
   prepararForm(async () => {
     const eraEnviada = p.status !== 'rascunho';
-    if (eraEnviada && !confirm('Esta proposta já foi enviada. Salvar abre uma nova versão em rascunho, que precisa ser enviada de novo. Continuar?')) return;
+    const aceita = p.status === 'aguardando_pagamento';
+    if (eraEnviada && !confirm(`Esta proposta já foi ${aceita ? 'aceita' : 'enviada'}. Salvar abre uma nova versão em rascunho: o link do cliente fica em espera até você liberar de novo${aceita ? ', e ele precisa aceitar outra vez' : ''}. Continuar?`)) return;
     await salvar();
     avisar(eraEnviada ? `Versão ${p.versao} aberta em rascunho.` : 'Proposta salva.');
   });
@@ -241,9 +242,31 @@ async function telaProposta(id) {
         el('div', {}, el('dt', { textContent: 'Versão' }), el('dd', { textContent: p.versao })),
         el('div', {}, el('dt', { textContent: 'Válida até' }), el('dd', { textContent: dataBR(p.dados.validade) }))));
     if (p.status === 'rascunho' && p.pendencias.length) $('resumo').append(el('h2', { textContent: 'Falta para enviar' }), el('ul', {}, ...p.pendencias.map((t) => el('li', { textContent: t }))));
+    const [aceite] = p.aceites;
+    if (aceite) {
+      // A opção é a da versão aceita; se o texto mudou depois, só o número da versão identifica.
+      const opcao = aceite.versao === p.versao ? [['Opção', p.dados.opcoes[aceite.opcao].nome]] : [];
+      $('resumo').append(el('h2', { textContent: `Aceite da versão ${aceite.versao}` }), el('dl', {}, ...[
+        ['Quem contrata', aceite.contratante], ['CPF ou CNPJ', aceite.documento], ...opcao, ['E-mail confirmado', aceite.email],
+        ['Data', new Date(aceite.aceito_em).toLocaleString('pt-BR')], ['IP', aceite.ip], ['Registro do conteúdo', aceite.conteudo_hash],
+      ].map(([nome, valor]) => el('div', {}, el('dt', { textContent: nome }), el('dd', { textContent: valor })))));
+    }
+    const link = `${location.origin}/propostas/${p.slug}`;
+    const naRua = ['enviada', 'visualizada', 'aguardando_aceite'].includes(p.situacao);
     const botao = (texto, fn, classe = 'btn btn-outline') => el('button', { type: 'button', className: classe, textContent: texto, onclick: (e) => executar(e.target, fn) });
     $('acoes').replaceChildren(
-      ...(p.status === 'rascunho' ? [botao('Marcar como enviada', async () => { await agir('enviar')(); avisar('Marcada como enviada. Esta versão ficou guardada.'); }, 'btn btn-primary')] : []),
+      ...(p.status === 'rascunho' ? [botao('Liberar link', async () => { await agir('enviar')(); avisar('Link liberado. Copie e envie ao cliente, ou envie por e-mail por aqui.'); }, 'btn btn-primary')] : []),
+      ...(naRua || p.aceites.some((a) => a.versao === p.versao) ? [
+        el('div', { className: 'field' }, el('label', { htmlFor: 'link', textContent: 'Link do cliente' }), el('input', { id: 'link', readOnly: true, value: link })),
+        botao('Copiar link', async () => {
+          try { await navigator.clipboard.writeText(link); avisar('Link copiado.'); } catch { $('link').select(); throw new Error('O navegador não deixou copiar. O link está selecionado: copie por ele.'); }
+        }, 'btn btn-primary')] : []),
+      ...(naRua ? [botao('Enviar por e-mail', async () => {
+        if (!confirm(`Enviar o link para ${p.dados.cliente.email}?`)) return;
+        await agir('email')();
+        avisar(`E-mail enviado para ${p.dados.cliente.email}.`);
+      })] : []),
+      el('a', { className: 'btn btn-outline', href: `/api/painel/propostas/${id}/ver`, target: '_blank', textContent: 'Ver como cliente' }),
       botao('Duplicar', async () => {
         exigirSalvo();
         const nova = await api('POST', 'propostas', { copiarDe: id });

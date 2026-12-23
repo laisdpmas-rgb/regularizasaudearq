@@ -1,13 +1,15 @@
 import { randomBytes } from 'node:crypto';
 import { documentoValido } from './documento.mjs';
+import { CABECALHOS_PAGINA, dataBR, paginaProposta } from './pagina.mjs';
 
 export class Erro extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
 }
 
-const EDITAVEIS = ['rascunho', 'enviada', 'visualizada', 'aguardando_aceite'];
-const COM_VALIDADE = ['enviada', 'visualizada', 'aguardando_aceite'];
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+// Aceita e ainda sem pagamento também muda: abre nova versão, que pede novo aceite.
+const EDITAVEIS = ['rascunho', 'enviada', 'visualizada', 'aguardando_aceite', 'aguardando_pagamento'];
+export const COM_VALIDADE = ['enviada', 'visualizada', 'aguardando_aceite'];
+export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 export const hoje = (dias = 0) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(Date.now() + dias * 864e5);
@@ -96,7 +98,7 @@ export function pendencias(d) {
 }
 
 // ---- Banco
-async function transacao(pool, fn) {
+export async function transacao(pool, fn) {
   const c = await pool.connect();
   try {
     await c.query('BEGIN');
@@ -110,7 +112,7 @@ async function transacao(pool, fn) {
     c.release();
   }
 }
-const evento = (c, p, tipo, autor) =>
+export const evento = (c, p, tipo, autor) =>
   c.query('INSERT INTO eventos (proposta_id, tipo, versao, autor) VALUES ($1, $2, $3, $4)', [p.id, tipo, p.versao, autor]);
 
 async function buscar(c, id, travar = false) {
@@ -122,7 +124,8 @@ async function buscar(c, id, travar = false) {
 async function completa(c, id) {
   const p = await buscar(c, id);
   const { rows: eventos } = await c.query('SELECT tipo, versao, autor, criado_em FROM eventos WHERE proposta_id = $1 ORDER BY id DESC', [id]);
-  return { ...p, situacao: situacao(p), editavel: EDITAVEIS.includes(p.status), pendencias: pendencias(p.dados), eventos };
+  const { rows: aceites } = await c.query('SELECT versao, opcao, contratante, documento, email, ip, conteudo_hash, aceito_em FROM aceites WHERE proposta_id = $1 ORDER BY versao DESC', [id]);
+  return { ...p, aceites, situacao: situacao(p), editavel: EDITAVEIS.includes(p.status), pendencias: pendencias(p.dados), eventos };
 }
 
 async function criar(pool, { modelo, copiarDe }, autor) {
@@ -183,8 +186,28 @@ async function acao(pool, id, nome, corpo, autor) {
   });
 }
 
+async function enviarPorEmail(pool, id, autor, { enviarEmail, origem }) {
+  const p = await buscar(pool, id);
+  if (!COM_VALIDADE.includes(situacao(p))) throw new Erro(409, 'Só dá para enviar por e-mail uma proposta enviada e dentro da validade.');
+  const { cliente, titulo, validade } = p.dados;
+  try {
+    await enviarEmail({
+      para: cliente.email,
+      responder: autor.includes('@') ? autor : null,
+      assunto: `Proposta ${p.numero}: ${titulo}`,
+      paragrafos: [`Olá, ${cliente.nome}.`, `A proposta ${p.numero}, ${titulo}, está pronta. Nela você encontra o escopo, o que não está incluído, o prazo e o investimento.`, `Ela vale até ${dataBR(validade)}. Este endereço é só seu: quem tiver o link consegue ler a proposta.`],
+      botao: { texto: 'Abrir a proposta', url: `${origem}/propostas/${p.slug}` },
+    });
+  } catch (e) {
+    console.error('email da proposta', p.numero, e);
+    throw new Erro(503, 'O e-mail não saiu. O link continua valendo: copie e envie você, ou tente de novo em instantes.');
+  }
+  await evento(pool, p, 'email', autor);
+  return completa(pool, id);
+}
+
 // ---- Rotas de /api/painel/*. Quem chama já passou pela checagem de login.
-export async function rotear(req, pool, autor) {
+export async function rotear(req, pool, autor, enviarEmail) {
   const [recurso, id, verbo, ...resto] = new URL(req.url).pathname.split('/').slice(3);
   let corpo = {};
   if (req.method !== 'GET') {
@@ -210,6 +233,8 @@ export async function rotear(req, pool, autor) {
     }
     case 'POST propostas': return criar(pool, corpo, autor);
     case 'GET propostas/:id': return completa(pool, id);
+    case 'GET propostas/:id/ver': return new Response(paginaProposta(await buscar(pool, id), { previa: true }), { headers: CABECALHOS_PAGINA });
+    case 'POST propostas/:id/email': return enviarPorEmail(pool, id, autor, { enviarEmail, origem: new URL(req.url).origin });
     case 'PUT propostas/:id': return salvar(pool, id, corpo, autor);
     case 'POST propostas/:id/enviar':
     case 'POST propostas/:id/cancelar':
@@ -222,16 +247,17 @@ export async function rotear(req, pool, autor) {
 const CABECALHOS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Content-Type-Options': 'nosniff' };
 const json = (dados, status = 200) => Response.json(dados, { status, headers: CABECALHOS });
 
-// getUser, verificarOrigem e getPool vêm de fora para o teste rodar sem a Netlify.
-export async function atender(req, { getUser, verificarOrigem, getPool }) {
+// Dependências vêm de fora para o teste rodar sem a Netlify e sem enviar e-mail.
+export async function atender(req, { getUser, verificarOrigem, getPool, enviarEmail }) {
   try {
     if (req.method !== 'GET') verificarOrigem(req);
     const usuario = await getUser();
     if (!usuario) throw new Erro(401, 'Entre para continuar.');
     if (!usuario.roles?.includes('admin')) throw new Erro(403, 'Este usuário não tem acesso ao painel.');
-    return json(await rotear(req, getPool(), usuario.email ?? usuario.id));
+    const r = await rotear(req, getPool(), usuario.email ?? usuario.id, enviarEmail);
+    return r instanceof Response ? r : json(r);
   } catch (e) {
-    if (e.status >= 400 && e.status < 500) return json({ erro: e.message }, e.status);
+    if (e instanceof Erro || (e.status >= 400 && e.status < 500)) return json({ erro: e.message }, e.status);
     console.error('painel', req.method, new URL(req.url).pathname, e);
     return json({ erro: 'Algo deu errado do nosso lado. Tente de novo em instantes.' }, 500);
   }

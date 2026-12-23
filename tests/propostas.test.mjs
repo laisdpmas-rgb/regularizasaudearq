@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { NetlifyDB } from '@netlify/database-dev';
 import { getDatabase } from '@netlify/database';
 import { verifyRequestOrigin } from '@netlify/identity';
+import { atenderProposta } from '../netlify/lib/aceite.mjs';
 import { atender, hoje, pendencias } from '../netlify/lib/propostas.mjs';
 import { documentoValido } from '../netlify/lib/documento.mjs';
 import { lerValor, mostrarValor } from '../painel/util.js';
@@ -16,16 +17,33 @@ before(async () => {
 });
 after(async () => { await pool.end(); await servidor.stop(); });
 
+// Nenhum teste envia e-mail de verdade: fica tudo em caixa.
+let caixa = [], falhar = false;
+const enviarEmail = async (m) => { if (falhar) throw new Error('fora do ar'); caixa.push(m); };
 const site = 'https://exemplo.test';
 const admin = { id: '1', email: 'admin@exemplo.test', roles: ['admin'] };
 async function api(metodo, caminho, corpo, { usuario = admin, origem = site } = {}) {
   const r = await atender(new Request(`${site}/api/painel/${caminho}`, { method: metodo, headers: origem ? { origin: origem } : {}, body: metodo === 'GET' ? undefined : JSON.stringify(corpo ?? {}) }),
-    { getUser: async () => usuario, verificarOrigem: verifyRequestOrigin, getPool: () => pool });
+    { getUser: async () => usuario, verificarOrigem: verifyRequestOrigin, getPool: () => pool, enviarEmail });
   return { status: r.status, cabecalhos: r.headers, corpo: await r.json() };
 }
 const completo = (d) => ({ ...d, titulo: 'T', objeto: 'O', prazo: '8 dias úteis', escopo: [{ titulo: 'Etapa 1', texto: '' }], entregaveis: ['Relatório'], exclusoes: ['Obra'],
   cliente: { nome: 'Cliente Teste', email: 'c@exemplo.test' }, opcoes: [{ nome: 'A', valor: 100000, entrada: 50, segundaParcela: 'antes da revisão' }] });
 const nova = async () => (await api('POST', 'propostas', { modelo: 'pba' })).corpo;
+
+async function cliente(slug, campos, { busca = '', origem = site, usuario = null } = {}) {
+  const r = await atenderProposta(new Request(`${site}/propostas/${slug}${busca}`, campos ? { method: 'POST', headers: origem ? { origin: origem, 'user-agent': 'Teste' } : {}, body: new URLSearchParams(campos) } : {}),
+    { getUser: async () => usuario, verificarOrigem: verifyRequestOrigin, getPool: () => pool, enviarEmail, ip: '203.0.113.7' });
+  return { status: r.status, cabecalhos: r.headers, texto: await r.text(), pedido: r.headers.get('location')?.match(/pedido=([^#]+)/)?.[1] };
+}
+async function enviada(extra = {}) {
+  let p = await nova();
+  p = (await api('PUT', `propostas/${p.id}`, { revisao: p.revisao, dados: { ...completo(p.dados), ...extra } })).corpo;
+  return (await api('POST', `propostas/${p.id}/enviar`, { revisao: p.revisao })).corpo;
+}
+const ver = async (p) => (await api('GET', `propostas/${p.id}`)).corpo;
+const dadosAceite = { acao: 'codigo', versao: '1', opcao: '0', contratante: 'Cliente Teste LTDA', documento: '11.222.333/0001-81', aceito: 'sim' };
+const codigoDaCaixa = () => caixa.at(-1).assunto.slice(0, 6);
 
 test('sem login, sem papel de admin ou de outra origem não entra', async () => {
   assert.equal((await api('GET', 'propostas', null, { usuario: null })).status, 401);
@@ -132,4 +150,113 @@ test('valor digitado em reais', () => {
   for (const t of ['abc', '-5', '1.2.3', '2,900,00']) assert.ok(Number.isNaN(lerValor(t)), t);
   assert.equal(mostrarValor(290000), '2.900');
   assert.equal(mostrarValor(290050), '2.900,50');
+});
+
+test('página do cliente: só existe depois de enviada, escapa o texto e não mostra contato nem documento', async () => {
+  const r = await nova();
+  assert.equal((await cliente(r.slug)).status, 404);
+  assert.equal((await cliente('0'.repeat(32))).status, 404);
+  assert.equal((await cliente('x')).status, 404);
+  const p = await enviada({ titulo: '<script>alert(1)</script>', cliente: { nome: 'Ana "A" <b>', email: 'ana.secreta@exemplo.test', telefone: '37 90000-0000', documento: '529.982.247-25', endereco: 'Rua Reservada, 1' } });
+  const pg = await cliente(p.slug);
+  assert.equal(pg.status, 200);
+  assert.doesNotMatch(pg.texto, /<script>alert|<b>"|ana\.secreta|90000-0000|529\.982|Rua Reservada|gtag|config\.js/);
+  assert.match(pg.texto, /&#60;script&#62;alert/);
+  assert.match(pg.cabecalhos.get('x-robots-tag'), /noindex/);
+  assert.match(pg.cabecalhos.get('content-security-policy'), /default-src 'none'/);
+  const previa = await atender(new Request(`${site}/api/painel/propostas/${r.id}/ver`), { getUser: async () => admin, verificarOrigem: verifyRequestOrigin, getPool: () => pool });
+  assert.match(await previa.text(), /só você vê/);
+});
+
+test('visualização: conta uma vez, não conta a abertura simples nem a da dona', async () => {
+  const p = await enviada();
+  await cliente(p.slug);
+  await cliente(p.slug, { acao: 'vista' }, { usuario: admin });
+  assert.equal((await ver(p)).status, 'enviada');
+  await cliente(p.slug, { acao: 'vista' });
+  await cliente(p.slug, { acao: 'vista' });
+  const q = await ver(p);
+  assert.equal(q.status, 'visualizada');
+  assert.equal(q.eventos.filter((e) => e.tipo === 'visualizada').length, 1);
+  assert.equal(q.revisao, p.revisao);
+});
+
+test('aceite: código certo grava a prova, avisa os dois lados e repetir não duplica', async () => {
+  const p = await enviada();
+  caixa = [];
+  const { status, pedido } = await cliente(p.slug, dadosAceite);
+  assert.equal(status, 303);
+  assert.equal(caixa[0].para, 'c@exemplo.test');
+  assert.equal((await ver(p)).status, 'aguardando_aceite');
+  assert.match((await cliente(p.slug, null, { busca: `?pedido=${pedido}` })).texto, /c•••@exemplo\.test/);
+  const codigo = codigoDaCaixa();
+  const errado = await cliente(p.slug, { acao: 'aceitar', pedido, codigo: codigo === '000000' ? '111111' : '000000' });
+  assert.equal(errado.status, 422);
+  assert.match(errado.texto, /Código incorreto/);
+  // Clique repetido: um aceite só. Em sequência porque o banco de teste usa uma sessão única e mistura transações simultâneas.
+  for (let i = 0; i < 2; i++) assert.equal((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).status, 303);
+  const q = await ver(p);
+  assert.equal(q.status, 'aguardando_pagamento');
+  assert.equal(q.eventos.filter((e) => e.tipo === 'aceita').length, 1);
+  assert.deepEqual([q.aceites.length, q.aceites[0].contratante, q.aceites[0].ip, q.aceites[0].email], [1, 'Cliente Teste LTDA', '203.0.113.7', 'c@exemplo.test']);
+  const { rows: [h] } = await pool.query(`SELECT encode(sha256(convert_to(dados::text, 'UTF8')), 'hex') AS h FROM versoes WHERE proposta_id = $1`, [p.id]);
+  assert.equal(q.aceites[0].conteudo_hash, h.h);
+  assert.deepEqual(caixa.slice(1).map((m) => m.para).sort(), ['admin@exemplo.test', 'c@exemplo.test']);
+  assert.match((await cliente(p.slug)).texto, /Proposta aceita em/);
+  // Mudar depois do aceite: versão nova, aceite antigo guardado, link em espera.
+  const n = (await api('PUT', `propostas/${p.id}`, { revisao: q.revisao, dados: { ...q.dados, objeto: 'Outro' } })).corpo;
+  assert.deepEqual([n.versao, n.status, n.aceites.length], [2, 'rascunho', 1]);
+  assert.match((await cliente(p.slug)).texto, /sendo atualizada/);
+  await api('POST', `propostas/${p.id}/enviar`, { revisao: n.revisao });
+  assert.doesNotMatch((await cliente(p.slug)).texto, /Proposta aceita em/);
+});
+
+test('aceite recusado: dados ruins, versão antiga, vencida, código velho, tentativas e outra origem', async () => {
+  const p = await enviada();
+  for (const ruim of [{ opcao: '7' }, { opcao: '__proto__' }, { contratante: '' }, { documento: '123' }, { aceito: '' }]) assert.equal((await cliente(p.slug, { ...dadosAceite, ...ruim })).status, 422, JSON.stringify(ruim));
+  assert.equal((await cliente(p.slug, { ...dadosAceite, versao: '2' })).status, 409);
+  assert.equal((await cliente(p.slug, dadosAceite, { origem: 'https://outro.test' })).status, 403);
+  falhar = true;
+  assert.equal((await cliente(p.slug, dadosAceite)).status, 503);
+  falhar = false;
+  assert.equal((await ver(p)).status, 'enviada');
+  const { pedido } = await cliente(p.slug, dadosAceite);
+  const codigo = codigoDaCaixa();
+  assert.equal((await cliente(p.slug, dadosAceite)).status, 429);
+  // Pedido de uma proposta não serve em outra.
+  const outra = await enviada();
+  assert.equal((await cliente(outra.slug, { acao: 'aceitar', pedido, codigo })).status, 422);
+  for (let i = 0; i < 5; i++) await cliente(p.slug, { acao: 'aceitar', pedido, codigo: 'errado' });
+  assert.match((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).texto, /não vale mais/);
+  await pool.query(`UPDATE codigos SET tentativas = 0, criado_em = now() - interval '16 minutes' WHERE id = $1`, [pedido]);
+  assert.match((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).texto, /não vale mais/);
+  await pool.query(`UPDATE codigos SET criado_em = now() WHERE id = $1`, [pedido]);
+  await pool.query(`UPDATE propostas SET dados = jsonb_set(dados, '{validade}', to_jsonb($2::text)) WHERE id = $1`, [p.id, hoje(-1)]);
+  assert.equal((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).status, 409);
+  assert.match((await cliente(p.slug)).texto, /prazo desta proposta terminou/);
+  assert.equal((await ver(p)).aceites.length, 0);
+});
+
+test('falha de e-mail não desfaz o aceite', async () => {
+  const p = await enviada();
+  const { pedido } = await cliente(p.slug, dadosAceite);
+  const codigo = codigoDaCaixa();
+  falhar = true;
+  assert.equal((await cliente(p.slug, { acao: 'aceitar', pedido, codigo })).status, 303);
+  falhar = false;
+  const q = await ver(p);
+  assert.equal(q.status, 'aguardando_pagamento');
+  assert.equal(q.eventos.filter((e) => e.tipo === 'email_falhou').length, 2);
+});
+
+test('envio da proposta por e-mail só com o link liberado', async () => {
+  const r = await nova();
+  assert.equal((await api('POST', `propostas/${r.id}/email`)).status, 409);
+  const p = await enviada();
+  caixa = [];
+  assert.equal((await api('POST', `propostas/${p.id}/email`)).status, 200);
+  assert.equal(caixa[0].botao.url, `${site}/propostas/${p.slug}`);
+  falhar = true;
+  assert.equal((await api('POST', `propostas/${p.id}/email`)).status, 503);
+  falhar = false;
 });

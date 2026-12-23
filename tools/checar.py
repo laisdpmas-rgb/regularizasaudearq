@@ -6,7 +6,7 @@ os.chdir(raiz)
 erros = []
 paginas = ['index.html', 'privacidade.html'] + sorted(glob.glob('*/index.html'))
 numero = re.search(r"whatsappNumber:\s*'(\d+)'", open('assets/js/config.js').read()).group(1)
-for f in paginas + glob.glob('assets/js/*.js') + ['tools/gerar-paginas.py']:
+for f in paginas + glob.glob('assets/js/*.js') + ['tools/gerar-paginas.py', 'netlify/lib/pagina.mjs']:
     for n in re.findall(r'wa\.me/(\d+)', open(f).read()):
         if n != numero: erros.append(f'{f}: número {n} diferente de {numero}')
 for f in paginas:

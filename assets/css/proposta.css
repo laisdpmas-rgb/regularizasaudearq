@@ -1,0 +1,102 @@
+/* Página da proposta: usa os tokens, .btn e .field de style.css. Não entra nas páginas do site. */
+.proposta{padding-bottom:0!important;--salvia:#DCE0D6;--mata:#4C5B4C}
+.proposta h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin:0}
+.proposta h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.15;margin:0 0 40px;max-width:18em}
+.proposta h3{font-size:1.125rem;line-height:1.35;margin:0}
+.proposta p{margin:0 0 .8em;overflow-wrap:anywhere}
+.proposta p:last-child{margin-bottom:0}
+.proposta section{padding:88px 0}
+.proposta .btn{justify-self:start}
+.proposta dl,.proposta dd{margin:0}
+.proposta dt{font-size:.9375rem;color:var(--rs-mid)}
+.proposta dd{overflow-wrap:anywhere}
+.proposta ul,.proposta ol{list-style:none;margin:0;padding:0}
+.previa{position:sticky;top:0;z-index:2;background:var(--rs-ink);color:var(--rs-paper);padding:12px 24px;margin:0!important;text-align:center}
+.marca{height:44px;width:auto;justify-self:start}
+
+.abertura{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:min(760px,92vh)}
+.abertura>img{width:100%;height:100%;object-fit:cover;min-height:0;position:relative}
+.abertura .texto{display:grid;gap:22px;align-content:center;padding:56px 64px 56px max(24px,calc((100vw - var(--max))/2))}
+.abertura .texto p{max-width:36em;font-size:1.125rem}
+.abertura .numero{color:var(--rs-mid);margin:28px 0 0;font-size:1rem!important}
+.dados{display:flex;flex-wrap:wrap;gap:16px 40px}
+.abertura .dados{border-top:1px solid var(--rs-stone);padding-top:20px}
+
+.salvia{background:var(--salvia)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;align-items:start}
+.corrido{max-width:34em;font-size:1.125rem}
+.duas>.dados{display:grid;gap:0}
+.duas>.dados>div,.filetes>li{padding:14px 0;border-top:1px solid var(--rs-stone)}
+
+.etapas{counter-reset:n}
+.etapas>li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.2fr);gap:8px 24px;padding:24px 0;border-top:1px solid var(--rs-stone)}
+.etapas>li:before,.entregas li:before{content:counter(n);font-family:var(--head);font-size:1.6rem;line-height:1;color:var(--rs-terra)}
+
+.proposta .entregas{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);padding:0;background:var(--mata);color:var(--rs-paper)}
+.entregas>img{width:100%;height:100%;object-fit:cover}
+.entregas>div{padding:80px max(24px,calc((100vw - var(--max))/2)) 80px 64px}
+.entregas h2{color:var(--rs-paper)}
+.entregas ol{counter-reset:n}
+.entregas li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:18px 0;border-top:1px solid var(--rs-stone-faint);font-size:1.125rem}
+.entregas li:before{color:var(--rs-paper)}
+
+.quem .duas{grid-template-columns:200px 1fr;align-items:center;gap:40px}
+.quem img{width:200px;height:auto;border-radius:22px;display:block}
+.quem h3{margin-bottom:8px}
+
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.opcao{padding:36px;background:var(--rs-lift);border:1px solid var(--rs-stone);border-radius:22px}
+.proposta .opcao .preco{font-family:var(--head);font-size:clamp(2rem,4vw,2.75rem);line-height:1.1;letter-spacing:-.02em;color:var(--rs-ink);margin:10px 0 14px;font-variant-numeric:tabular-nums}
+.avista{font-weight:600}
+.opcao ul{margin:18px 0}
+.opcao ul li{padding:9px 0;border-top:1px solid var(--rs-stone)}
+.opcao .forma{padding-top:14px;border-top:1px solid var(--rs-stone)}
+.opcao:last-child:not(:only-child){background:var(--rs-ink);border-color:var(--rs-ink);color:var(--rs-paper)}
+.opcao:last-child:not(:only-child) :is(h3,.preco){color:var(--rs-paper)}
+.opcao:last-child:not(:only-child) :is(li,.forma){border-color:var(--rs-stone-faint)}
+.termos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin-top:48px!important}
+.termos>div{border-top:1px solid var(--rs-stone);padding-top:14px}
+.proposta .termos dt{font-family:var(--head);color:var(--rs-ink);margin-bottom:6px}
+
+.aceitar{max-width:640px;display:grid;gap:22px}
+.aceitar fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:22px}
+.escolha{gap:10px!important}
+.escolha legend{font-weight:600;padding:0;margin-bottom:10px}
+.escolha label,.concordo{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.escolha label{padding:16px 18px;background:var(--rs-lift);border:1px solid var(--rs-mid);border-radius:12px}
+.escolha label:has(:checked){border-color:var(--rs-ink);box-shadow:inset 0 0 0 1px var(--rs-ink)}
+.escolha input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--rs-ink)}
+.concordo{padding:8px 0}
+.aceitar .field input{background:var(--rs-lift);font-size:1rem}
+#codigo{max-width:220px;font-size:1.5rem;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.miudo{font-size:.9375rem;color:var(--rs-mid)}
+.voltar{display:inline-flex;align-items:center;min-height:44px;justify-self:start;text-underline-offset:4px}
+.proposta .erro{max-width:640px;padding:14px 18px;margin-bottom:28px;border:1px solid var(--rs-error);border-radius:12px;background:var(--rs-lift);color:var(--rs-error)}
+.feito .dados{display:grid;gap:0}
+.feito .dados>div{padding:12px 0;border-top:1px solid var(--rs-stone)}
+.feito .ok{font-family:var(--head);font-size:1.25rem;color:var(--rs-ink)}
+.hash{font-size:.875rem;word-break:break-all}
+
+.fecho{background:var(--rs-ink);color:var(--rs-paper);padding:72px 0 40px}
+.fecho .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.fecho h2{color:var(--rs-paper);margin-bottom:12px}
+.fecho .creditos{grid-column:1/-1;border-top:1px solid var(--rs-stone-faint);padding-top:24px;margin-top:24px;font-size:.9375rem}
+.fecho :focus-visible{outline-color:var(--rs-paper)}
+.so-aviso{min-height:100vh;display:grid;align-content:center;gap:20px;max-width:620px}
+
+@media(max-width:800px){
+  .proposta section{padding:60px 0}
+  .proposta h2{margin-bottom:28px}
+  .abertura{grid-template-columns:1fr;min-height:0}
+  .abertura .texto{padding:32px 17px 40px}
+  .abertura>img{height:220px}
+  .duas,.fecho .wrap{grid-template-columns:minmax(0,1fr)}
+  .etapas>li{grid-template-columns:40px minmax(0,1fr)}
+  .etapas>li>div{grid-column:2}
+  .proposta .entregas{grid-template-columns:1fr}
+  .entregas>img{height:220px}
+  .entregas>div{padding:48px 17px 56px}
+  .quem .duas{grid-template-columns:1fr;gap:24px}
+  .opcao{padding:26px 22px}
+}
+@media print{.previa,.abertura>img,.entregas>img,.fecho .btn{display:none}.proposta section{padding:24px 0}}

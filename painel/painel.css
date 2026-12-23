@@ -64,10 +64,11 @@ dialog h2{margin:0 0 16px;font-size:1.4rem}
 .opcao .full{grid-column:1/-1}
 .opcao [data-remover]{justify-self:start}
 
-.lateral{position:sticky;top:106px;display:grid;gap:24px;max-height:calc(100vh - 130px);overflow:auto;padding:4px}
+.lateral{position:sticky;top:106px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-height:calc(100vh - 130px);overflow:auto;padding:4px}
 .lateral dl{margin:0;display:grid;gap:12px}
 .lateral dt{font-size:.875rem;color:var(--rs-mid)}
-.lateral dd{margin:0}
+.lateral dd{margin:0;overflow-wrap:anywhere}
+.lateral>*{min-width:0}
 .lateral h2{font-size:1rem;margin:0 0 8px}
 .lateral dl+h2{margin-top:20px}
 .lateral ul{margin:0;padding:0 0 0 18px}
