@@ -17,7 +17,7 @@ Regulariza Saúde, serviço de Laís Abreu Arquitetura: diagnóstico do projeto,
 Arquiteta com pós-graduação em Arquitetura Hospitalar que aponta o que a norma exige antes de gastar com obra e entrega projeto e documentação que a Vigilância consegue analisar. Fala em primeira pessoa ("eu").
 
 ## Operating Context
-Normas: RDC 50/2002 (Anvisa), RDC 51/2011, RDC 1002/2025, legislação estadual e municipal, que varia por local. Insumos do cliente: planta, fotos, medidas. Deploy: site estático (HTML/CSS/JS), Netlify; páginas internas geradas por `tools/gerar-paginas.py` e validadas por `tools/checar.py`.
+Normas: RDC 50/2002 (Anvisa), RDC 51/2011, RDC 1002/2025, legislação estadual e municipal, que varia por local. Insumos do cliente: planta, fotos, medidas. Deploy: site estático (HTML/CSS/JS), Netlify; páginas internas geradas por `tools/gerar-paginas.py` e validadas por `tools/checar.py`. O que vai ao ar é montado em `dist/` por `tools/publicar.sh`. Painel de propostas em `/painel/` (Netlify Functions, Database e Identity), testado com `npm test`; textos, preços e clientes ficam só no banco, porque este repositório é público.
 
 ## Capabilities and Constraints
 Serviços: Diagnóstico Técnico, PBA, resposta a exigências, parceria técnica para arquitetos, LTA/DCFF. Preço e prazo não são publicados: a proposta é feita por escrito depois do diagnóstico. Conformidade: LGPD (consentimento de analytics no site) e normas de publicidade do CAU.

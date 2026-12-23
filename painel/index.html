@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Propostas | Regulariza Saúde</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/painel/painel.css">
+<script type="module" src="/painel/painel.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#/"><img class="brand-logo" src="/assets/logo/regulariza-saude-verde.svg" alt="Regulariza Saúde, propostas" width="150" height="52"></a>
+    <nav class="menu" id="menu" aria-label="Painel" hidden>
+      <a href="#/">Propostas</a>
+      <a href="#/modelos">Modelos</a>
+      <button type="button" id="sair">Sair</button>
+    </nav>
+  </div>
+</header>
+<p class="wrap aviso" id="aviso" role="status" aria-live="polite"></p>
+<main class="wrap" id="tela" tabindex="-1"><p>Carregando…</p></main>
+<noscript><p class="wrap">O painel precisa de JavaScript.</p></noscript>
+
+<template id="t-entrar">
+  <form class="entrar" id="f-entrar">
+    <h1>Entrar no painel</h1>
+    <div class="field"><label for="e-email">E-mail</label><input id="e-email" name="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="e-senha">Senha</label><input id="e-senha" name="senha" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary">Entrar</button>
+    <button class="link" type="button" id="esqueci">Esqueci a senha</button>
+  </form>
+</template>
+
+<template id="t-senha">
+  <form class="entrar" id="f-senha">
+    <h1>Crie sua senha</h1>
+    <div class="field"><label for="n-senha">Nova senha</label><input id="n-senha" name="senha" type="password" autocomplete="new-password" minlength="12" required aria-describedby="n-dica"><small id="n-dica">Use pelo menos 12 caracteres.</small></div>
+    <button class="btn btn-primary">Salvar senha e entrar</button>
+  </form>
+</template>
+
+<template id="t-lista">
+  <div class="cabeca"><h1>Propostas</h1><button class="btn btn-accent" type="button" id="nova">Nova proposta</button></div>
+  <div class="filtros">
+    <div class="field"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Cliente, clínica, título ou número"></div>
+    <div class="field"><label for="filtro">Situação</label><select id="filtro"><option value="">Todas</option></select></div>
+  </div>
+  <ul class="linhas" id="linhas"></ul>
+  <dialog id="d-nova" aria-labelledby="d-titulo">
+    <h2 id="d-titulo">Escolha o modelo</h2>
+    <ul class="escolhas" id="escolhas"></ul>
+    <button class="btn btn-outline" type="button" id="d-fechar">Fechar</button>
+  </dialog>
+</template>
+
+<template id="t-modelos">
+  <div class="cabeca"><h1>Modelos</h1><label class="btn btn-outline" for="importar">Importar textos<input class="sr-only" id="importar" type="file" accept="application/json,.json"></label></div>
+  <p class="nota">Alterar um modelo vale para as próximas propostas. As que já existem não mudam.</p>
+  <ul class="linhas" id="linhas-modelos"></ul>
+</template>
+
+<template id="t-form">
+  <form class="editor" id="f-proposta" novalidate>
+    <div class="campos">
+      <div class="cabeca"><h1 id="nome-tela"></h1></div>
+      <section class="grupo so-modelo"><h2>Modelo</h2>
+        <div class="field full"><label for="nomeModelo">Nome do modelo</label><input id="nomeModelo"></div>
+      </section>
+      <section class="grupo so-proposta"><h2>Cliente</h2>
+        <div class="field"><label for="c-nome">Nome do cliente</label><input id="c-nome" data-campo="cliente.nome"></div>
+        <div class="field"><label for="c-doc">CPF ou CNPJ</label><input id="c-doc" data-campo="cliente.documento" autocapitalize="characters"></div>
+        <div class="field"><label for="c-email">E-mail</label><input id="c-email" type="email" data-campo="cliente.email"></div>
+        <div class="field"><label for="c-tel">Telefone</label><input id="c-tel" type="tel" data-campo="cliente.telefone"></div>
+        <div class="field"><label for="c-est">Clínica ou estabelecimento</label><input id="c-est" data-campo="cliente.estabelecimento"></div>
+        <div class="field"><label for="c-tipo">Tipo de estabelecimento</label><input id="c-tipo" data-campo="cliente.tipo"></div>
+        <div class="field"><label for="c-end">Endereço</label><input id="c-end" data-campo="cliente.endereco"></div>
+        <div class="field"><label for="c-local">Cidade/UF</label><input id="c-local" data-campo="cliente.local"></div>
+      </section>
+      <section class="grupo"><h2>Apresentação</h2>
+        <div class="field so-proposta"><label for="emissao">Emissão</label><input id="emissao" type="date" data-campo="emissao"></div>
+        <div class="field so-proposta"><label for="validade">Válida até</label><input id="validade" type="date" data-campo="validade"></div>
+        <div class="field full"><label for="titulo">Título</label><input id="titulo" data-campo="titulo"></div>
+        <div class="field full"><label for="apresentacao">Necessidade do cliente</label><textarea id="apresentacao" rows="4" data-campo="apresentacao"></textarea></div>
+        <div class="field full"><label for="objeto">Objeto</label><textarea id="objeto" rows="3" data-campo="objeto"></textarea></div>
+      </section>
+      <section class="grupo"><h2>Escopo</h2>
+        <ol class="etapas full" id="etapas"></ol>
+        <button class="btn btn-outline" type="button" id="mais-etapa">Adicionar etapa</button>
+      </section>
+      <section class="grupo"><h2>Entregas e limites</h2>
+        <div class="field"><label for="entregaveis">Entregáveis, um por linha</label><textarea id="entregaveis" rows="7" data-linhas="entregaveis"></textarea></div>
+        <div class="field"><label for="exclusoes">Não está incluído, um por linha</label><textarea id="exclusoes" rows="7" data-linhas="exclusoes"></textarea></div>
+        <div class="field"><label for="prazo">Prazo</label><textarea id="prazo" rows="3" data-campo="prazo"></textarea></div>
+        <div class="field"><label for="revisoes">Revisões</label><textarea id="revisoes" rows="3" data-campo="revisoes"></textarea></div>
+      </section>
+      <section class="grupo"><h2>Investimento</h2>
+        <p class="nota full">Com mais de uma opção, o cliente escolhe qual contratar.</p>
+        <div class="opcoes full" id="opcoes"></div>
+        <button class="btn btn-outline" type="button" id="mais-opcao">Adicionar opção</button>
+        <div class="field full"><label for="condicoes">Condições de pagamento</label><textarea id="condicoes" rows="3" data-campo="condicoes"></textarea></div>
+        <div class="field full"><label for="observacoes">Observações, visíveis para o cliente</label><textarea id="observacoes" rows="3" data-campo="observacoes"></textarea></div>
+      </section>
+    </div>
+    <aside class="lateral">
+      <div class="so-proposta" id="resumo"></div>
+      <div class="gravar"><button class="btn btn-accent" id="salvar">Salvar</button></div>
+      <div class="so-proposta" id="acoes"></div>
+      <div class="so-proposta" id="historico"></div>
+    </aside>
+  </form>
+</template>
+
+<template id="t-etapa">
+  <li class="etapa">
+    <div class="field"><label>Etapa<input data-e="titulo"></label></div>
+    <div class="field"><label>O que será feito<textarea rows="2" data-e="texto"></textarea></label></div>
+    <div class="ordem"><button class="link" type="button" data-mover>Subir</button><button class="link" type="button" data-remover>Remover</button></div>
+  </li>
+</template>
+
+<template id="t-opcao">
+  <fieldset class="opcao">
+    <legend>Opção</legend>
+    <div class="field"><label>Nome<input data-o="nome"></label></div>
+    <div class="field"><label>Valor total (R$)<input data-o="valor" inputmode="decimal"></label></div>
+    <div class="field"><label>Valor à vista (R$), se houver desconto<input data-o="valorAvista" inputmode="decimal"></label></div>
+    <div class="field"><label>Pagamento<select data-o="entrada"><option value="100">Integral na contratação</option><option value="50">Metade na contratação, metade depois</option></select></label></div>
+    <div class="field full" data-segunda><label>Quando a segunda metade é paga<input data-o="segundaParcela"></label></div>
+    <div class="field full"><label>Descrição<textarea rows="2" data-o="descricao"></textarea></label></div>
+    <div class="field full"><label>O que inclui, um por linha<textarea rows="4" data-o="itens"></textarea></label></div>
+    <button class="link" type="button" data-remover>Remover opção</button>
+  </fieldset>
+</template>
+</body>
+</html>
