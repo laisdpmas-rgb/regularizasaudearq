@@ -4,6 +4,7 @@ import { NetlifyDB } from '@netlify/database-dev';
 import { getDatabase } from '@netlify/database';
 import { verifyRequestOrigin } from '@netlify/identity';
 import { atenderProposta } from '../netlify/lib/aceite.mjs';
+import { paragrafos } from '../netlify/lib/pagina.mjs';
 import { atender, hoje, pendencias } from '../netlify/lib/propostas.mjs';
 import { documentoValido } from '../netlify/lib/documento.mjs';
 import { lerValor, mostrarValor } from '../painel/util.js';
@@ -275,4 +276,9 @@ test('pagamento confirmado à mão: só depois do aceite, uma etapa por vez', as
   // Clique repetido com a revisão antiga não pula etapa.
   assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: antiga })).status, 409);
   assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: q.revisao })).status, 409);
+});
+
+test('linhas com "- " viram lista e o resto continua parágrafo, tudo escapado', () => {
+  assert.equal(paragrafos('Um\n\nEnvie:\n- a <b>\n- c\nFim-de - linha').join(''), '<p>Um</p><p>Envie:</p><ul class="topicos"><li>a &#60;b&#62;</li><li>c</li></ul><p>Fim-de - linha</p>');
+  assert.equal(paragrafos('').length, 0);
 });

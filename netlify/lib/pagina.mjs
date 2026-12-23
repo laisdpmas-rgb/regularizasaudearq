@@ -21,7 +21,10 @@ export const pagamento = (o) => (o.entrada === 50
   : 'No Pix ou em até 6x sem juros no cartão.');
 
 const whats = (numero) => `https://wa.me/5537998287505?text=${encodeURIComponent(numero ? `Olá! É sobre a proposta ${numero}.` : 'Olá! É sobre uma proposta.')}`;
-const paragrafos = (t) => t.split(/\n+/).map((x) => html`<p>${x}</p>`);
+// Linhas seguidas que começam com "- " viram uma lista; as outras, parágrafos.
+export const paragrafos = (t) => (t.match(/(?:^- .*\n?)+|^.+$/gm) ?? []).map((x) => (x.startsWith('- ')
+  ? html`<ul class="topicos">${x.trim().split('\n').map((i) => html`<li>${i.slice(2)}</li>`)}</ul>`
+  : html`<p>${x}</p>`));
 
 const moldura = (titulo, corpo, script = false) => String(html`<!doctype html>
 <html lang="pt-BR">
