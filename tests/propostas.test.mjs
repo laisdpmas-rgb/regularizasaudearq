@@ -4,11 +4,12 @@ import { NetlifyDB } from '@netlify/database-dev';
 import { getDatabase } from '@netlify/database';
 import { verifyRequestOrigin } from '@netlify/identity';
 import { atenderProposta } from '../netlify/lib/aceite.mjs';
-import { paragrafos } from '../netlify/lib/pagina.mjs';
+import { pagamento, paragrafos } from '../netlify/lib/pagina.mjs';
 import { atender, hoje, pendencias } from '../netlify/lib/propostas.mjs';
 import { documentoValido } from '../netlify/lib/documento.mjs';
 import { lerValor, mostrarValor } from '../painel/util.js';
 
+process.env.ACEITE_ONLINE = '1';
 const servidor = new NetlifyDB({ logger: () => {} });
 let pool;
 before(async () => {
@@ -122,7 +123,7 @@ test('entrada inválida é recusada e campo desconhecido não é gravado', async
   const p = await nova();
   const tentar = (extra) => api('PUT', `propostas/${p.id}`, { revisao: p.revisao, dados: { ...completo(p.dados), ...extra } });
   for (const ruim of [{ validade: '2026-02-30' }, { validade: '2020-01-01' }, { titulo: 5 }, { escopo: 'x' }, { opcoes: [{ nome: 'A', valor: -1 }] }, { opcoes: [{ nome: 'A', valor: 1.5 }] },
-    { opcoes: [{ nome: 'A', valor: 100, valorAvista: 200 }] }, { cliente: { documento: '111.111.111-11' } }, { cliente: { email: 'sem-arroba' } }]) {
+    { opcoes: [{ nome: 'A', valor: 100, valorAvista: 200 }] }, { opcoes: [{ nome: 'A', valor: 100, parcelas: 13 }] }, { cliente: { documento: '111.111.111-11' } }, { cliente: { email: 'sem-arroba' } }]) {
     assert.equal((await tentar(ruim)).status, 400, JSON.stringify(ruim));
   }
   const ok = await tentar({ status: 'contratada', extra: 1 });
@@ -262,9 +263,10 @@ test('envio da proposta por e-mail só com o link liberado', async () => {
   falhar = false;
 });
 
-test('pagamento confirmado à mão: só depois do aceite, uma etapa por vez', async () => {
+test('pagamento confirmado à mão: nunca a partir do rascunho, uma etapa por vez', async () => {
+  const r = await nova();
+  assert.equal((await api('POST', `propostas/${r.id}/avancar`, { revisao: r.revisao })).status, 409);
   const p = await enviada();
-  assert.equal((await api('POST', `propostas/${p.id}/avancar`, { revisao: p.revisao })).status, 409);
   const { pedido } = await cliente(p.slug, dadosAceite);
   await cliente(p.slug, { acao: 'aceitar', pedido, codigo: codigoDaCaixa() });
   let q = await ver(p);
@@ -281,4 +283,28 @@ test('pagamento confirmado à mão: só depois do aceite, uma etapa por vez', as
 test('linhas com "- " viram lista e o resto continua parágrafo, tudo escapado', () => {
   assert.equal(paragrafos('Um\n\nEnvie:\n- a <b>\n- c\nFim-de - linha').join(''), '<p>Um</p><p>Envie:</p><ul class="topicos"><li>a &#60;b&#62;</li><li>c</li></ul><p>Fim-de - linha</p>');
   assert.equal(paragrafos('').length, 0);
+});
+
+test('fechamento pelo WhatsApp: sem formulário nem e-mail, e o painel registra', async () => {
+  process.env.ACEITE_ONLINE = '';
+  try {
+    let p = await enviada({ cliente: { nome: 'Ana' }, opcoes: [{ nome: 'Prime', valor: 304000, valorAvista: 290000, parcelas: 4 }] });
+    assert.equal(p.status, 'enviada');
+    const pg = (await cliente(p.slug)).texto;
+    assert.doesNotMatch(pg, /<form/);
+    assert.match(pg, />Em até 4x de R\$\u00a0760 sem juros no cartão, ou R\$\u00a02.900 à vista no Pix\.</);
+    assert.match(decodeURIComponent(pg.match(/href="([^"]*quero[^"]*)"/)[1]), new RegExp(`wa.me/5537998287505.*${p.numero}, versão 1.*Prime`));
+    assert.equal((await cliente(p.slug, dadosAceite)).status, 409);
+    p = (await api('POST', `propostas/${p.id}/avancar`, { revisao: p.revisao })).corpo;
+    assert.deepEqual([p.status, p.eventos[0].tipo], ['aguardando_pagamento', 'fechada']);
+    assert.match((await cliente(p.slug)).texto, /Recebemos a sua confirmação/);
+  } finally { process.env.ACEITE_ONLINE = '1'; }
+});
+
+test('texto do pagamento', () => {
+  const t = (o) => pagamento({ entrada: 100, parcelas: 1, ...o }).replace(/\u00a0/g, ' ');
+  assert.equal(t({ valor: 304000, valorAvista: 290000, parcelas: 4 }), 'R$ 3.040 em até 4x de R$ 760 sem juros no cartão, ou R$ 2.900 à vista no Pix.');
+  assert.equal(t({ valor: 75000, parcelas: 3 }), 'No Pix ou em até 3x de R$ 250 sem juros no cartão.');
+  assert.equal(t({ valor: 75000 }), 'No Pix ou no cartão.');
+  assert.match(t({ valor: 100001, entrada: 50, segundaParcela: 'antes da revisão', parcelas: 3 }), /^Metade na contratação \(R\$ 500,01\) e metade antes da revisão \(R\$ 500\)\. Cada parte no Pix ou em até 3x sem juros no cartão\.$/);
 });

@@ -52,13 +52,12 @@
 .opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .opcao{padding:36px;background:var(--rs-lift);border:1px solid var(--rs-stone);border-radius:22px}
 .proposta .opcao .preco{font-family:var(--head);font-size:clamp(2rem,4vw,2.75rem);line-height:1.1;letter-spacing:-.02em;color:var(--rs-ink);margin:10px 0 14px;font-variant-numeric:tabular-nums}
-.avista{font-weight:600}
 .opcao ul{margin:18px 0}
 .opcao ul li{padding:9px 0;border-top:1px solid var(--rs-stone)}
-.opcao .forma{padding-top:14px;border-top:1px solid var(--rs-stone)}
+.proposta .opcao .forma{font-size:1.125rem;font-weight:600;margin-bottom:18px}
 .opcao:last-child:not(:only-child){background:var(--rs-ink);border-color:var(--rs-ink);color:var(--rs-paper)}
 .opcao:last-child:not(:only-child) :is(h3,.preco){color:var(--rs-paper)}
-.opcao:last-child:not(:only-child) :is(li,.forma){border-color:var(--rs-stone-faint)}
+.opcao:last-child:not(:only-child) :is(li){border-color:var(--rs-stone-faint)}
 .termos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 32px;margin-top:48px!important}
 .termos>div{border-top:1px solid var(--rs-stone);padding-top:14px}
 .proposta .termos dt{font-family:var(--head);color:var(--rs-ink);margin-bottom:6px}

@@ -1,6 +1,6 @@
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { documentoValido } from './documento.mjs';
-import { CABECALHOS_PAGINA, declaracao, momentoBR, paginaAviso, paginaProposta, pagamento, reais } from './pagina.mjs';
+import { CABECALHOS_PAGINA, aceiteOnline, declaracao, momentoBR, paginaAviso, paginaProposta, pagamento, reais } from './pagina.mjs';
 import { COM_VALIDADE, Erro, UUID, evento, situacao, transacao } from './propostas.mjs';
 
 const SLUG = /^[0-9a-f]{32}$/;
@@ -106,7 +106,7 @@ async function montar(pool, slug, { pedido: id = '', erro, valores } = {}) {
     ({ rows: [pedido] } = await pool.query(`SELECT id, opcao, contratante FROM codigos WHERE id = $1 AND proposta_id = $2 AND versao = $3 AND tentativas < 5 AND criado_em > now() - interval '15 minutes'`, [id, p.id, p.versao]));
     if (pedido) pedido.email = mascarar(p.dados.cliente.email);
   }
-  return paginaProposta(p, { aceite, pedido, erro, valores });
+  return paginaProposta(p, { aceite, pedido, erro, valores, aberta: aberta(p) });
 }
 
 // Dependências vêm de fora para o teste rodar sem a Netlify e sem enviar e-mail.
@@ -132,6 +132,7 @@ export async function atenderProposta(req, { getPool, getUser, verificarOrigem, 
       });
       return new Response(null, { status: 204, headers: CABECALHOS_PAGINA });
     }
+    if (!aceiteOnline()) throw new Erro(409, 'Para contratar, fale pelo WhatsApp.');
     if (f.get('acao') === 'codigo') return ir(`?pedido=${await pedirCodigo(pool, slug, f, enviarEmail)}#aceite`);
     if (f.get('acao') === 'aceitar') {
       await aceitar(pool, slug, f, { enviarEmail, ip, navegador: (req.headers.get('user-agent') ?? '').slice(0, 300), origem: url.origin });

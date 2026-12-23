@@ -3,7 +3,7 @@ import { lerValor, mostrarValor } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const SITUACOES = { rascunho: 'Rascunho', enviada: 'Enviada', visualizada: 'Visualizada', aguardando_aceite: 'Aguardando aceite', aguardando_pagamento: 'Aguardando pagamento', pagamento_pendente: 'Pagamento pendente', contratada: 'Contratada', em_execucao: 'Em execução', concluida: 'Concluída', expirada: 'Expirada', cancelada: 'Cancelada' };
-const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Link liberado', email: 'E-mail enviado ao cliente', visualizada: 'Aberta pelo cliente', codigo: 'Código de aceite enviado ao cliente', aceita: 'Aceita pelo cliente', contratada: 'Pagamento confirmado', em_execucao: 'Execução iniciada', concluida: 'Concluída', email_falhou: 'Um e-mail do aceite não saiu', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
+const EVENTOS = { criada: 'Criada', duplicada: 'Criada por duplicação', enviada: 'Link liberado', email: 'E-mail enviado ao cliente', visualizada: 'Aberta pelo cliente', codigo: 'Código de aceite enviado ao cliente', aceita: 'Aceita pelo cliente', fechada: 'Cliente fechou', contratada: 'Pagamento confirmado', em_execucao: 'Execução iniciada', concluida: 'Concluída', email_falhou: 'Um e-mail do aceite não saiu', nova_versao: 'Nova versão aberta', cancelada: 'Cancelada', arquivada: 'Arquivada', desarquivada: 'Desarquivada' };
 
 // Tudo que vem do banco entra por textContent, nunca por innerHTML.
 function el(tag, props = {}, ...filhos) {
@@ -38,7 +38,9 @@ async function executar(botao, fn) {
   try { return await fn(); } catch (e) { avisar(e.message, true); } finally { if (botao) botao.disabled = false; }
 }
 const dataBR = (iso) => iso.split('-').reverse().join('/');
+const FECHOU = ['Cliente fechou', 'O cliente confirmou que quer contratar? A proposta passa para Aguardando pagamento.'];
 const AVANCAR = {
+  enviada: FECHOU, visualizada: FECHOU, aguardando_aceite: FECHOU,
   aguardando_pagamento: ['Confirmar pagamento', 'Confirme só depois de ver o valor na sua conta. A proposta vira Contratada e não pode mais ser alterada nem cancelada. Continuar?'],
   contratada: ['Iniciar execução', 'Marcar o serviço como em execução?'],
   em_execucao: ['Concluir', 'Marcar o serviço como concluído?'],
@@ -163,6 +165,7 @@ function novaOpcao(o = {}) {
   c('itens').value = (o.itens ?? []).join('\n');
   c('valor').value = mostrarValor(o.valor);
   c('valorAvista').value = mostrarValor(o.valorAvista);
+  c('parcelas').value = o.parcelas ?? 1;
   c('entrada').value = o.entrada ?? 100;
   const segunda = () => { f.querySelector('[data-segunda]').hidden = c('entrada').value !== '50'; };
   c('entrada').addEventListener('change', segunda);
@@ -194,7 +197,7 @@ function coletar() {
       return v;
     };
     const entrada = Number(c('entrada').value);
-    return { nome: c('nome').value, descricao: c('descricao').value, itens: emLinhas(c('itens').value), valor: valor('valor'), valorAvista: valor('valorAvista'), entrada, segundaParcela: entrada === 50 ? c('segundaParcela').value : '' };
+    return { nome: c('nome').value, descricao: c('descricao').value, itens: emLinhas(c('itens').value), valor: valor('valor'), valorAvista: valor('valorAvista'), parcelas: Number(c('parcelas').value || 1), entrada, segundaParcela: entrada === 50 ? c('segundaParcela').value : '' };
   }).filter((o) => o.nome.trim() || o.descricao.trim() || o.itens.length || o.valor);
   return d;
 }
@@ -260,13 +263,13 @@ async function telaProposta(id) {
     const naRua = ['enviada', 'visualizada', 'aguardando_aceite'].includes(p.situacao);
     const botao = (texto, fn, classe = 'btn btn-outline') => el('button', { type: 'button', className: classe, textContent: texto, onclick: (e) => executar(e.target, fn) });
     $('acoes').replaceChildren(
-      ...(p.status === 'rascunho' ? [botao('Liberar link', async () => { await agir('enviar')(); avisar('Link liberado. Copie e envie ao cliente, ou envie por e-mail por aqui.'); }, 'btn btn-primary')] : []),
-      ...(naRua || p.aceites.some((a) => a.versao === p.versao) ? [
+      ...(p.status === 'rascunho' ? [botao('Liberar link', async () => { await agir('enviar')(); avisar('Link liberado. Copie e envie ao cliente.'); }, 'btn btn-primary')] : []),
+      ...(!['rascunho', 'cancelada', 'expirada'].includes(p.situacao) ? [
         el('div', { className: 'field' }, el('label', { htmlFor: 'link', textContent: 'Link do cliente' }), el('input', { id: 'link', readOnly: true, value: link })),
         botao('Copiar link', async () => {
           try { await navigator.clipboard.writeText(link); avisar('Link copiado.'); } catch { $('link').select(); throw new Error('O navegador não deixou copiar. O link está selecionado: copie por ele.'); }
         }, 'btn btn-primary')] : []),
-      ...(naRua ? [botao('Enviar por e-mail', async () => {
+      ...(naRua && p.aceiteOnline ? [botao('Enviar por e-mail', async () => {
         if (!confirm(`Enviar o link para ${p.dados.cliente.email}?`)) return;
         await agir('email')();
         avisar(`E-mail enviado para ${p.dados.cliente.email}.`);

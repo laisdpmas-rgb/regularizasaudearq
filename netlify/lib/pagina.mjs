@@ -16,11 +16,15 @@ export const dataBR = (iso) => iso.split('-').reverse().join('/');
 export const momentoBR = (d) => new Date(d).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
 export const declaracao = (p) =>
   `Li e aceito o objeto, o escopo, os entregáveis, o que não está incluído, o prazo, as revisões, o valor e as condições da proposta ${p.numero}, versão ${p.versao}.`;
+const noCartao = (o, valor) => (o.parcelas > 1 ? `em até ${o.parcelas}x${valor ? ` de ${reais(Math.ceil(valor / o.parcelas))}` : ''} sem juros no cartão` : 'no cartão');
 export const pagamento = (o) => (o.entrada === 50
-  ? `Metade na contratação (${reais(Math.ceil(o.valor / 2))}) e metade ${o.segundaParcela || 'depois'} (${reais(Math.floor(o.valor / 2))}). Cada parte no Pix ou em até 6x sem juros no cartão.`
-  : 'No Pix ou em até 6x sem juros no cartão.');
+  ? `Metade na contratação (${reais(Math.ceil(o.valor / 2))}) e metade ${o.segundaParcela || 'depois'} (${reais(Math.floor(o.valor / 2))}). Cada parte no Pix ou ${noCartao(o)}.${o.valorAvista ? ` Tudo no Pix, na contratação: ${reais(o.valorAvista)}.` : ''}`
+  : o.valorAvista ? `${reais(o.valor)} ${noCartao(o, o.valor)}, ou ${reais(o.valorAvista)} à vista no Pix.` : `No Pix ou ${noCartao(o, o.valor)}.`);
+// Aceite com código por e-mail: desligado enquanto o cliente fecha pelo WhatsApp. Para ligar, ACEITE_ONLINE=1 e a chave da Resend.
+export const aceiteOnline = () => process.env.ACEITE_ONLINE === '1';
 
-const whats = (numero) => `https://wa.me/5537998287505?text=${encodeURIComponent(numero ? `Olá! É sobre a proposta ${numero}.` : 'Olá! É sobre uma proposta.')}`;
+const abrirWhats = (texto) => `https://wa.me/5537998287505?text=${encodeURIComponent(texto)}`;
+const whats = (numero) => abrirWhats(numero ? `Olá! É sobre a proposta ${numero}.` : 'Olá! É sobre uma proposta.');
 // Linhas seguidas que começam com "- " viram uma lista; as outras, parágrafos.
 export const paragrafos = (t) => (t.match(/(?:^- .*\n?)+|^.+$/gm) ?? []).map((x) => (x.startsWith('- ')
   ? html`<ul class="topicos">${x.trim().split('\n').map((i) => html`<li>${i.slice(2)}</li>`)}</ul>`
@@ -45,14 +49,16 @@ const logo = html`<img class="marca" src="/assets/logo/regulariza-saude-verde.sv
 
 export const paginaAviso = (titulo, texto, numero) => moldura(titulo, html`<main class="wrap so-aviso">${logo}<h1>${titulo}</h1><p>${texto}</p><a class="btn btn-accent" href="${whats(numero)}">Falar no WhatsApp</a></main>`);
 
+// No cartão da opção o total já está em destaque logo acima.
+const semTotal = (o) => pagamento(o).replace(`${reais(o.valor)} `, '').replace(/^./, (l) => l.toUpperCase());
+
 function opcoes(d) {
   return d.opcoes.map((o) => html`<li class="opcao">
     <h3>${o.nome}</h3>
     <p class="preco">${o.valor ? reais(o.valor) : 'Valor a preencher'}</p>
-    ${o.valorAvista && html`<p class="avista">${reais(o.valorAvista)} à vista no Pix</p>`}
+    ${o.valor && html`<p class="forma">${semTotal(o)}</p>`}
     ${o.descricao && paragrafos(o.descricao)}
     ${o.itens.length > 0 && html`<ul>${o.itens.map((i) => html`<li>${i}</li>`)}</ul>`}
-    ${o.valor && html`<p class="forma">${pagamento(o)}</p>`}
   </li>`);
 }
 
@@ -72,6 +78,14 @@ function formulario(p, { valores = {}, previa }) {
     </fieldset>
   </form>`;
 }
+
+// A mensagem pronta diz o que foi lido e escolhido: é o registro do fechamento enquanto não há aceite na página.
+const contratar = (p) => html`<div class="aceitar">
+    <p>${p.dados.opcoes.length > 1 ? 'Escolha a opção.' : 'Toque no botão.'} O WhatsApp abre com a mensagem pronta e, na conversa, você recebe o link de pagamento.</p>
+    ${p.dados.opcoes.map((o) => html`<a class="btn btn-accent" href="${abrirWhats(`Olá! Li a proposta ${p.numero}, versão ${p.versao}, e quero contratar: ${o.nome}${o.valor ? ` (${pagamento(o).replace(/\.$/, '')})` : ''}. Concordo com o escopo, o que não está incluído, o prazo e as condições.`)}">Contratar ${o.nome}</a>`)}
+  </div>`;
+const fechada = (p) => html`<div class="aceitar feito"><p class="ok">${p.status === 'aguardando_pagamento' ? 'Recebemos a sua confirmação.' : 'Proposta contratada.'}</p>
+    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber o link pelo WhatsApp.</p>`}</div>`;
 
 const formularioCodigo = (p, pedido) => html`<form method="post" action="?pedido=${pedido.id}#aceite" class="aceitar">
     <input type="hidden" name="acao" value="aceitar"><input type="hidden" name="pedido" value="${pedido.id}">
@@ -94,12 +108,13 @@ const comprovante = (p, a) => html`<div class="aceitar feito">
   </div>`;
 
 // aceite: a linha de aceites, se já houve. pedido: código enviado e ainda não digitado.
-export function paginaProposta(p, { aceite, pedido, erro, valores, previa } = {}) {
+export function paginaProposta(p, { aceite, pedido, erro, valores, previa, aberta = true } = {}) {
+  const online = aceiteOnline();
   const d = p.dados, c = d.cliente;
   const bloco = (classe, titulo, corpo, id) => html`<section class="${classe}"${id ? html` id="${id}"` : ''}><div class="wrap"><h2>${titulo}</h2>${corpo}</div></section>`;
   const fato = (nome, valor) => valor && html`<div><dt>${nome}</dt><dd>${valor}</dd></div>`;
   return moldura(`Proposta ${p.numero}`, html`
-${previa && html`<p class="previa">Prévia: só você vê esta página. Para o cliente, o aceite fica liberado.</p>`}
+${previa && html`<p class="previa">Prévia: só você vê esta página.</p>`}
 <header class="abertura"><div class="texto">
   ${logo}
   <p class="numero">Proposta ${p.numero}${p.versao > 1 && `, versão ${p.versao}`}</p>
@@ -117,10 +132,10 @@ ${d.exclusoes.length > 0 && bloco('salvia', 'Não está incluído', html`<div cl
 ${bloco('quem', 'Quem faz', html`<div class="duas"><img src="/assets/img/lais-abreu-480.webp" alt="Laís Abreu" loading="lazy"><div class="corrido"><h3>Laís Abreu</h3><p>Arquiteta e urbanista, CAU A263615-8. Pós-graduação em Arquitetura Hospitalar pelo Albert Einstein (2022).</p></div></div>`)}
 ${bloco('', 'Investimento', html`<ul class="opcoes">${opcoes(d)}</ul>
   <dl class="termos">${fato('Validade', `Até ${dataBR(d.validade)}`)}${d.condicoes && html`<div><dt>Condições</dt><dd>${paragrafos(d.condicoes)}</dd></div>`}${d.prazo && html`<div><dt>Prazo</dt><dd>${paragrafos(d.prazo)}</dd></div>`}${d.revisoes && html`<div><dt>Revisões</dt><dd>${paragrafos(d.revisoes)}</dd></div>`}</dl>`, 'investimento')}
-${bloco('salvia', 'Aceite', html`${erro && html`<p class="erro" role="alert">${erro}</p>`}${aceite ? comprovante(p, aceite) : pedido ? formularioCodigo(p, pedido) : formulario(p, { valores, previa })}`, 'aceite')}
+${bloco('salvia', aceite || online ? 'Aceite' : 'Contratação', html`${erro && html`<p class="erro" role="alert">${erro}</p>`}${aceite ? comprovante(p, aceite) : !aberta ? fechada(p) : !online ? contratar(p) : pedido ? formularioCodigo(p, pedido) : formulario(p, { valores, previa })}`, 'aceite')}
 </main>
 <footer class="fecho"><div class="wrap">
-  <div><h2>Ficou alguma dúvida?</h2><p>Fale com a gente antes de aceitar. Depois do aceite, mudança de escopo ou de valor exige uma nova versão e um novo aceite.</p></div>
+  <div><h2>Ficou alguma dúvida?</h2><p>Fale com a gente antes de contratar. Mudança de escopo ou de valor exige uma nova versão desta proposta.</p></div>
   <a class="btn btn-accent" href="${whats(p.numero)}">Falar no WhatsApp</a>
   <p class="creditos">Laís Abreu Arquitetura LTDA, CNPJ 53.427.967/0001-10, CAU PJ61588-1</p>
 </div></footer>`, !previa);

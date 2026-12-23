@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { documentoValido } from './documento.mjs';
-import { CABECALHOS_PAGINA, dataBR, paginaProposta } from './pagina.mjs';
+import { CABECALHOS_PAGINA, aceiteOnline, dataBR, paginaProposta } from './pagina.mjs';
 
 export class Erro extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
@@ -9,7 +9,7 @@ export class Erro extends Error {
 // Aceita e ainda sem pagamento também muda: abre nova versão, que pede novo aceite.
 const EDITAVEIS = ['rascunho', 'enviada', 'visualizada', 'aguardando_aceite', 'aguardando_pagamento'];
 // O pagamento é combinado fora do site: a dona confirma no painel e avança a proposta até a conclusão.
-const PROXIMO = { aguardando_pagamento: 'contratada', contratada: 'em_execucao', em_execucao: 'concluida' };
+const PROXIMO = { enviada: 'aguardando_pagamento', visualizada: 'aguardando_pagamento', aguardando_aceite: 'aguardando_pagamento', aguardando_pagamento: 'contratada', contratada: 'em_execucao', em_execucao: 'concluida' };
 export const COM_VALIDADE = ['enviada', 'visualizada', 'aguardando_aceite'];
 export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -59,9 +59,11 @@ export function limparConteudo(bruto) {
     opcoes: lista(d.opcoes, 'Opções', 3, (bruta) => {
       const o = objeto(bruta);
       const valor = centavos(o.valor, 'Valor'), valorAvista = centavos(o.valorAvista, 'Valor à vista');
-      if (valorAvista && (!valor || valorAvista > valor)) throw new Erro(400, 'O valor à vista não pode ser maior que o valor da opção.');
+      if (valorAvista && (!valor || valorAvista > valor)) throw new Erro(400, 'O valor no Pix não pode ser maior que o valor da opção.');
       if (![undefined, 50, 100].includes(o.entrada)) throw new Erro(400, 'Forma de pagamento inválida.');
-      return { nome: texto(o.nome, 'Nome da opção', 100), descricao: texto(o.descricao, 'Descrição da opção', 1000), itens: linhas(o.itens, 'Itens da opção'), valor, valorAvista, entrada: o.entrada ?? 100, segundaParcela: texto(o.segundaParcela, 'Segunda parte', 200) };
+      const parcelas = o.parcelas ?? 1;
+      if (!Number.isInteger(parcelas) || parcelas < 1 || parcelas > 12) throw new Erro(400, 'Parcelas no cartão: use de 1 a 12.');
+      return { nome: texto(o.nome, 'Nome da opção', 100), descricao: texto(o.descricao, 'Descrição da opção', 1000), itens: linhas(o.itens, 'Itens da opção'), valor, valorAvista, parcelas, entrada: o.entrada ?? 100, segundaParcela: texto(o.segundaParcela, 'Segunda parte', 200) };
     }),
     condicoes: texto(d.condicoes, 'Condições'),
     observacoes: texto(d.observacoes, 'Observações'),
@@ -84,7 +86,7 @@ export function limparProposta(bruto) {
 export function pendencias(d) {
   return [
     [!d.cliente.nome, 'nome do cliente'],
-    [!d.cliente.email, 'e-mail do cliente'],
+    [aceiteOnline() && !d.cliente.email, 'e-mail do cliente'],
     [!d.titulo, 'título'],
     [!d.objeto, 'objeto'],
     [!d.escopo.length, 'escopo'],
@@ -127,7 +129,7 @@ async function completa(c, id) {
   const p = await buscar(c, id);
   const { rows: eventos } = await c.query('SELECT tipo, versao, autor, criado_em FROM eventos WHERE proposta_id = $1 ORDER BY id DESC', [id]);
   const { rows: aceites } = await c.query('SELECT versao, opcao, contratante, documento, email, ip, conteudo_hash, aceito_em FROM aceites WHERE proposta_id = $1 ORDER BY versao DESC', [id]);
-  return { ...p, aceites, situacao: situacao(p), editavel: EDITAVEIS.includes(p.status), pendencias: pendencias(p.dados), eventos };
+  return { ...p, aceites, aceiteOnline: aceiteOnline(), situacao: situacao(p), editavel: EDITAVEIS.includes(p.status), pendencias: pendencias(p.dados), eventos };
 }
 
 async function criar(pool, { modelo, copiarDe }, autor) {
@@ -186,7 +188,7 @@ async function acao(pool, id, nome, corpo, autor) {
     } else {
       await gravar(`arquivada = ${nome === 'arquivar'}`);
     }
-    await evento(c, p, { enviar: 'enviada', cancelar: 'cancelada', avancar: PROXIMO[p.status], arquivar: 'arquivada', desarquivar: 'desarquivada' }[nome], autor);
+    await evento(c, p, { enviar: 'enviada', cancelar: 'cancelada', avancar: PROXIMO[p.status] === 'aguardando_pagamento' ? 'fechada' : PROXIMO[p.status], arquivar: 'arquivada', desarquivar: 'desarquivada' }[nome], autor);
     return completa(c, id);
   });
 }
