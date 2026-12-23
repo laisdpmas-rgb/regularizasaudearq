@@ -167,7 +167,10 @@ function novaOpcao(o = {}) {
   c('valorAvista').value = mostrarValor(o.valorAvista);
   c('parcelas').value = o.parcelas ?? 1;
   c('entrada').value = o.entrada ?? 100;
-  const segunda = () => { f.querySelector('[data-segunda]').hidden = c('entrada').value !== '50'; };
+  const segunda = () => {
+    f.querySelector('[data-segunda]').hidden = c('entrada').value !== '50';
+    f.querySelectorAll('[data-cartao]').forEach((e) => { e.hidden = c('entrada').value === '30'; });
+  };
   c('entrada').addEventListener('change', segunda);
   segunda();
   const limite = () => { $('mais-opcao').hidden = $('opcoes').children.length >= 3; };
@@ -197,7 +200,7 @@ function coletar() {
       return v;
     };
     const entrada = Number(c('entrada').value);
-    return { nome: c('nome').value, descricao: c('descricao').value, itens: emLinhas(c('itens').value), valor: valor('valor'), valorAvista: valor('valorAvista'), parcelas: Number(c('parcelas').value || 1), entrada, segundaParcela: entrada === 50 ? c('segundaParcela').value : '' };
+    return { nome: c('nome').value, descricao: c('descricao').value, itens: emLinhas(c('itens').value), valor: valor('valor'), valorAvista: entrada === 30 ? null : valor('valorAvista'), parcelas: entrada === 30 ? 1 : Number(c('parcelas').value || 1), entrada, segundaParcela: entrada === 50 ? c('segundaParcela').value : '' };
   }).filter((o) => o.nome.trim() || o.descricao.trim() || o.itens.length || o.valor);
   return d;
 }

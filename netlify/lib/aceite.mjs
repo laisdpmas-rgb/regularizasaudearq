@@ -86,8 +86,8 @@ async function aceitar(pool, slug, f, { enviarEmail, ip, navegador, origem }) {
   const { p, a, dona } = r, o = p.dados.opcoes[a.opcao], url = `${origem}/propostas/${slug}`;
   const linhas = [`Opção: ${o.nome}, ${reais(o.valor)}. ${pagamento(o)}`, `Quem contrata: ${a.contratante}.`, `Aceite em ${momentoBR(a.aceito_em)}, horário de Brasília. Versão ${a.versao}. Código de verificação do texto aceito: ${a.conteudo_hash}`];
   const envios = await Promise.allSettled([
-    enviarEmail({ para: a.email, responder: dona, assunto: `Proposta ${p.numero} aceita`, paragrafos: [`Recebemos o aceite da proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'O próximo passo é o pagamento. Você vai receber o link pelo WhatsApp.'], botao: { texto: 'Ver a proposta', url } }),
-    ...(dona ? [enviarEmail({ para: dona, assunto: `Aceite recebido: proposta ${p.numero}`, paragrafos: [`${p.dados.cliente.nome} aceitou a proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'Falta enviar o link de pagamento pelo WhatsApp. Quando o valor cair, confirme no painel.'], botao: { texto: 'Abrir no painel', url: `${origem}/painel/#/proposta/${p.id}` } })] : []),
+    enviarEmail({ para: a.email, responder: dona, assunto: `Proposta ${p.numero} aceita`, paragrafos: [`Recebemos o aceite da proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'O próximo passo é o pagamento. Você vai receber os dados pelo WhatsApp.'], botao: { texto: 'Ver a proposta', url } }),
+    ...(dona ? [enviarEmail({ para: dona, assunto: `Aceite recebido: proposta ${p.numero}`, paragrafos: [`${p.dados.cliente.nome} aceitou a proposta ${p.numero}, ${p.dados.titulo}.`, ...linhas, 'Falta enviar os dados para o pagamento pelo WhatsApp. Quando o valor cair, confirme no painel.'], botao: { texto: 'Abrir no painel', url: `${origem}/painel/#/proposta/${p.id}` } })] : []),
   ]);
   for (const e of envios) {
     if (e.status === 'rejected') { console.error('aceite', p.numero, e.reason); await evento(pool, p, 'email_falhou', 'sistema').catch(console.error); }

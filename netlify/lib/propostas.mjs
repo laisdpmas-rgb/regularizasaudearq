@@ -60,7 +60,7 @@ export function limparConteudo(bruto) {
       const o = objeto(bruta);
       const valor = centavos(o.valor, 'Valor'), valorAvista = centavos(o.valorAvista, 'Valor à vista');
       if (valorAvista && (!valor || valorAvista > valor)) throw new Erro(400, 'O valor no Pix não pode ser maior que o valor da opção.');
-      if (![undefined, 50, 100].includes(o.entrada)) throw new Erro(400, 'Forma de pagamento inválida.');
+      if (![undefined, 30, 50, 100].includes(o.entrada)) throw new Erro(400, 'Forma de pagamento inválida.');
       const parcelas = o.parcelas ?? 1;
       if (!Number.isInteger(parcelas) || parcelas < 1 || parcelas > 12) throw new Erro(400, 'Parcelas no cartão: use de 1 a 12.');
       return { nome: texto(o.nome, 'Nome da opção', 100), descricao: texto(o.descricao, 'Descrição da opção', 1000), itens: linhas(o.itens, 'Itens da opção'), valor, valorAvista, parcelas, entrada: o.entrada ?? 100, segundaParcela: texto(o.segundaParcela, 'Segunda parte', 200) };

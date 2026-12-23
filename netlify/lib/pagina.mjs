@@ -17,7 +17,9 @@ export const momentoBR = (d) => new Date(d).toLocaleString('pt-BR', { timeZone: 
 export const declaracao = (p) =>
   `Li e aceito o objeto, o escopo, os entregáveis, o que não está incluído, o prazo, as revisões, o valor e as condições da proposta ${p.numero}, versão ${p.versao}.`;
 const noCartao = (o, valor) => (o.parcelas > 1 ? `em até ${o.parcelas}x${valor ? ` de ${reais(Math.ceil(valor / o.parcelas))}` : ''} sem juros no cartão` : 'no cartão');
-export const pagamento = (o) => (o.entrada === 50
+// Entrada de 30% e 2 parcelas iguais: os centavos que sobram ficam na entrada.
+const entradaMais2 = (v) => { const parcela = Math.floor(v * 35 / 100); return `${reais(v)} com entrada de 30% (${reais(v - 2 * parcela)}) e 2 parcelas de ${reais(parcela)}, no Pix.`; };
+export const pagamento = (o) => (o.entrada === 30 ? entradaMais2(o.valor) : o.entrada === 50
   ? `Metade na contratação (${reais(Math.ceil(o.valor / 2))}) e metade ${o.segundaParcela || 'depois'} (${reais(Math.floor(o.valor / 2))}). Cada parte no Pix ou ${noCartao(o)}.${o.valorAvista ? ` Tudo no Pix, na contratação: ${reais(o.valorAvista)}.` : ''}`
   : o.valorAvista ? `${reais(o.valor)} ${noCartao(o, o.valor)}, ou ${reais(o.valorAvista)} à vista no Pix.` : `No Pix ou ${noCartao(o, o.valor)}.`);
 // Aceite com código por e-mail: desligado enquanto o cliente fecha pelo WhatsApp. Para ligar, ACEITE_ONLINE=1 e a chave da Resend.
@@ -81,11 +83,11 @@ function formulario(p, { valores = {}, previa }) {
 
 // A mensagem pronta diz o que foi lido e escolhido: é o registro do fechamento enquanto não há aceite na página.
 const contratar = (p) => html`<div class="aceitar">
-    <p>${p.dados.opcoes.length > 1 ? 'Escolha a opção.' : 'Toque no botão.'} O WhatsApp abre com a mensagem pronta e, na conversa, você recebe o link de pagamento.</p>
+    <p>${p.dados.opcoes.length > 1 ? 'Escolha a opção.' : 'Toque no botão.'} O WhatsApp abre com a mensagem pronta e, na conversa, você recebe os dados para o pagamento.</p>
     ${p.dados.opcoes.map((o) => html`<a class="btn btn-accent" href="${abrirWhats(`Olá! Li a proposta ${p.numero}, versão ${p.versao}, e quero contratar: ${o.nome}${o.valor ? ` (${pagamento(o).replace(/\.$/, '')})` : ''}. Concordo com o escopo, o que não está incluído, o prazo e as condições.`)}">Contratar ${o.nome}</a>`)}
   </div>`;
 const fechada = (p) => html`<div class="aceitar feito"><p class="ok">${p.status === 'aguardando_pagamento' ? 'Recebemos a sua confirmação.' : 'Proposta contratada.'}</p>
-    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber o link pelo WhatsApp.</p>`}</div>`;
+    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber os dados pelo WhatsApp.</p>`}</div>`;
 
 const formularioCodigo = (p, pedido) => html`<form method="post" action="?pedido=${pedido.id}#aceite" class="aceitar">
     <input type="hidden" name="acao" value="aceitar"><input type="hidden" name="pedido" value="${pedido.id}">
@@ -104,7 +106,7 @@ const comprovante = (p, a) => html`<div class="aceitar feito">
       <div><dt>Proposta</dt><dd>${p.numero}, versão ${p.versao}</dd></div>
       <div><dt>Código de verificação do texto aceito</dt><dd class="hash">${a.conteudo_hash}</dd></div>
     </dl>
-    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber o link pelo WhatsApp.</p>`}
+    ${p.status === 'aguardando_pagamento' && html`<p>O próximo passo é o pagamento. Você vai receber os dados pelo WhatsApp.</p>`}
   </div>`;
 
 // aceite: a linha de aceites, se já houve. pedido: código enviado e ainda não digitado.

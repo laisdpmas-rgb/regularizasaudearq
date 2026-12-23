@@ -127,9 +127,9 @@
     <legend>Opção</legend>
     <div class="field"><label>Nome<input data-o="nome"></label></div>
     <div class="field"><label>Valor total (R$)<input data-o="valor" inputmode="decimal"></label></div>
-    <div class="field"><label>Valor à vista no Pix (R$), se for menor<input data-o="valorAvista" inputmode="decimal"></label></div>
-    <div class="field"><label>Parcelas sem juros no cartão<input data-o="parcelas" type="number" min="1" max="12"></label></div>
-    <div class="field"><label>Pagamento<select data-o="entrada"><option value="100">Integral na contratação</option><option value="50">Metade na contratação, metade depois</option></select></label></div>
+    <div class="field" data-cartao><label>Valor à vista no Pix (R$), se for menor<input data-o="valorAvista" inputmode="decimal"></label></div>
+    <div class="field" data-cartao><label>Parcelas sem juros no cartão<input data-o="parcelas" type="number" min="1" max="12"></label></div>
+    <div class="field"><label>Pagamento<select data-o="entrada"><option value="100">Integral na contratação</option><option value="30">Entrada de 30% e 2 parcelas, no Pix</option><option value="50">Metade na contratação, metade depois</option></select></label></div>
     <div class="field full" data-segunda><label>Quando a segunda metade é paga<input data-o="segundaParcela"></label></div>
     <div class="field full"><label>Descrição<textarea rows="2" data-o="descricao"></textarea></label></div>
     <div class="field full"><label>O que inclui, um por linha<textarea rows="4" data-o="itens"></textarea></label></div>

@@ -306,5 +306,7 @@ test('texto do pagamento', () => {
   assert.equal(t({ valor: 304000, valorAvista: 290000, parcelas: 4 }), 'R$ 3.040 em até 4x de R$ 760 sem juros no cartão, ou R$ 2.900 à vista no Pix.');
   assert.equal(t({ valor: 75000, parcelas: 3 }), 'No Pix ou em até 3x de R$ 250 sem juros no cartão.');
   assert.equal(t({ valor: 75000 }), 'No Pix ou no cartão.');
+  assert.equal(t({ valor: 346000, entrada: 30 }), 'R$ 3.460 com entrada de 30% (R$ 1.038) e 2 parcelas de R$ 1.211, no Pix.');
+  assert.equal(t({ valor: 100001, entrada: 30 }), 'R$ 1.000,01 com entrada de 30% (R$ 300,01) e 2 parcelas de R$ 350, no Pix.');
   assert.match(t({ valor: 100001, entrada: 50, segundaParcela: 'antes da revisão', parcelas: 3 }), /^Metade na contratação \(R\$ 500,01\) e metade antes da revisão \(R\$ 500\)\. Cada parte no Pix ou em até 3x sem juros no cartão\.$/);
 });
